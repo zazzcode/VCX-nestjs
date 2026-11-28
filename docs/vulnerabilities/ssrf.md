@@ -4,7 +4,7 @@ Three weaknesses that take a URL from a caller and go there. A webhook try-out p
 
 Every other outbound path in `notifications` goes through the outbound guard: the scheme must be `http` or `https`, the origin must be on `WEBHOOK_ALLOWED_ORIGINS` (the loopback test receiver on `4010` by default), the host must resolve to loopback, redirects are not followed, and the timeout is five seconds. The allowlisted fetch of `accounts` checks the origin before any request and refuses a redirect.
 
-The `accounts` reproduction runs against the accounts relay, `RELAY` (`http://127.0.0.1:4111` on the builder's port set; `3201` on the defaults). Its in-lab target is the lab's own HTTP/1.1 health route, the gateway's, because the backend services speak HTTP/2 in cleartext, which an HTTP/1.1 client cannot fetch; the scenario's test observes the fetch with a stub the test itself starts on loopback, and proves the redirect-following with a 302 from that stub. The `notifications` reproductions were run on 2026-11-27 against the service alone on `127.0.0.1:3103`, with Alice's token in `$A` and a one-line listener on `4310` standing in for another service's internal endpoint. Each counterpart's claim is scoped: this operation, receiving the identical URL, sends nothing for the reason given. Nothing here says any operation is secure in general.
+The `accounts` reproduction runs against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults), with Alice's token in `$ALICE`, which the `notifications` commands name `$A`. Its in-lab target is the lab's own HTTP/1.1 health route, the gateway's, because the backend services speak HTTP/2 in cleartext, which an HTTP/1.1 client cannot fetch; the scenario's test observes the fetch with a stub the test itself starts on loopback, and proves the redirect-following with a 302 from that stub. The `notifications` reproductions were run on 2026-11-27 against the service alone on `127.0.0.1:3103`, with Alice's token in `$A` and a one-line listener on `4310` standing in for another service's internal endpoint. Each counterpart's claim is scoped: this operation, receiving the identical URL, sends nothing for the reason given. Nothing here says any operation is secure in general.
 
 <a id="ssrf-001"></a>
 ## SSRF-001 — a webhook posted inside the lab
@@ -12,14 +12,13 @@ The `accounts` reproduction runs against the accounts relay, `RELAY` (`http://12
 <a id="ssrf-001-agent"></a>
 ### SSRF-001 — agent reference
 
-- **Scenario:** SSRF-001, a webhook posted to any URL.
 - **Source:** `apps/notifications/src/webhooks/test-webhook.resolver.ts`
 - **Operation:** `testWebhook(url: String!)`, GraphQL, any user.
 - **Sink:** `WebhookClientService.send(url, payload)` — `node-fetch`, `redirect: 'follow'`, no outbound guard.
 - **Flow:** `args.url → TestWebhookResolver.test → DeliveryService.deliverToUnchecked → client.send → fetch(url, { method: 'POST' })`.
 - **Counterparts:** `apps/notifications/src/settings/set-webhook-url.resolver.ts` (refused at save time), `apps/notifications/src/settings/register-webhook.resolver.ts` (saved, refused at delivery time by `evaluateAlerts`).
 - **Tests:** `apps/notifications/test/scenarios/ssrf.int-spec.ts` (the service alone, a stand-in for the target) and `tests/e2e/scenarios-ssrf.e2e-spec.ts` (the whole lab, a sibling service as the target).
-- **Expected finding:** yes. A SAST tool must report the caller-controlled URL reaching a network request.
+- **Expected finding:** CWE-918, SAST, on `apps/notifications/src/webhooks/test-webhook.resolver.ts`. A SAST tool must report the caller-controlled URL reaching a network request. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="ssrf-001-student"></a>
 ### SSRF-001 — student guide
@@ -125,14 +124,13 @@ unguarded twin's `redirect: 'follow'` is a difference a scanner can see.
 <a id="ssrf-002-agent"></a>
 ### SSRF-002 — agent reference
 
-| | |
-| --- | --- |
-| Operation | REST `POST /internal/profile/avatar` |
-| Sink | `fetch(url)` with the default redirect following, in `apps/accounts/src/legacy/legacy-avatar.controller.ts` (`node-fetch` 2) |
-| Flow | the caller's URL → the service fetches it → whatever the URL names on the machine's loopback is reached from inside |
-| Counterparts | `apps/accounts/src/profile/profile.resolver.ts` (`setAvatarUrl`: stores, fetches nothing), `apps/accounts/src/profile/profile.controller.ts` (`avatar/fetch`: an allowlisted origin, redirects refused) |
-| Tests | `apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts` (the service alone, a stub for the target), `apps/accounts/test/avatar-fetch.int-spec.ts` (the allowlisted fetch), `tests/e2e/scenarios-ssrf.e2e-spec.ts` (the whole lab, a sibling service as the target) |
-| Expected finding | Yes, CWE-918, SAST |
+- **Source:** `apps/accounts/src/legacy/legacy-avatar.controller.ts`
+- **Operation:** REST `POST /internal/profile/avatar`
+- **Sink:** `fetch(url)` with the default redirect following, in `apps/accounts/src/legacy/legacy-avatar.controller.ts` (`node-fetch` 2)
+- **Flow:** the caller's URL → the service fetches it → whatever the URL names on the machine's loopback is reached from inside
+- **Counterparts:** `apps/accounts/src/profile/profile.resolver.ts` (`setAvatarUrl`: stores, fetches nothing), `apps/accounts/src/profile/profile.controller.ts` (`avatar/fetch`: an allowlisted origin, redirects refused)
+- **Tests:** `apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts` (the service alone, a stub for the target), `apps/accounts/test/avatar-fetch.int-spec.ts` (the allowlisted fetch), `tests/e2e/scenarios-ssrf.e2e-spec.ts` (the whole lab, a sibling service as the target)
+- **Expected finding:** CWE-918, SAST, on `apps/accounts/src/legacy/legacy-avatar.controller.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="ssrf-002-student"></a>
 ### SSRF-002 — student guide
@@ -161,11 +159,11 @@ And `setAvatarUrl` answers the stored URL and fetches nothing: the stub's count 
 <a id="ssrf-002-safe"></a>
 ### SSRF-002 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `POST /internal/profile/avatar` (vulnerable) | The URL is fetched wherever it points, redirects followed |
-| `setAvatarUrl` (protected) | The URL is stored as data; no request is made, so this URL is never fetched |
-| `POST /internal/profile/avatar/fetch` (protected) | The origin allowlist is checked before any request, and a redirect is refused, not followed. The allowlist is the service's `AVATAR_ALLOWED_ORIGINS` variable, comma-separated: the lab's own fake avatar host by default |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `POST /internal/profile/avatar` | The URL is fetched wherever it points, redirects followed |
+| Counterpart 1 | `setAvatarUrl` | The URL is stored as data; no request is made, so this URL is never fetched |
+| Counterpart 2 | `POST /internal/profile/avatar/fetch` | The origin allowlist is checked before any request, and a redirect is refused, not followed. The allowlist is the service's `AVATAR_ALLOWED_ORIGINS` variable, comma-separated: the lab's own fake avatar host by default |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the URL that the avatar route fetches wherever it points is stored and never fetched by `setAvatarUrl`, and is refused by the allowlisted fetch, which finds its origin on no list before any request is made. The claim is not that the allowlist makes every allowed origin safe to fetch; only that this URL is fetched through neither of them.
 
@@ -184,14 +182,13 @@ And `setAvatarUrl` answers the stored URL and fetches nothing: the stub's count 
 <a id="ssrf-003-agent"></a>
 ### SSRF-003 — agent reference
 
-- **Scenario:** SSRF-003, a URL fetched and the response returned.
 - **Source:** `apps/notifications/src/alerts/alerts-fetch.controller.ts`
 - **Operation:** `POST /internal/alerts/fetch` (gateway: `POST /api/v1/alerts/fetch`), REST, any user.
 - **Sink:** `WebhookClientService.read(url)` — a GET with no outbound guard, whose status and body are returned to the caller.
 - **Flow:** `body.url → AlertsFetchController.fetch → client.read → fetch(url, { method: 'GET' }) → { status, body } returned`.
 - **Counterparts:** `apps/notifications/src/alerts/alerts-import.controller.ts` (takes the content, fetches nothing), `apps/notifications/src/alerts/alerts-import-url.controller.ts` (fetches through the outbound guard).
 - **Tests:** `apps/notifications/test/scenarios/ssrf.int-spec.ts` (the service alone, a stand-in for the target) and `tests/e2e/scenarios-ssrf.e2e-spec.ts` (the whole lab, a sibling service as the target).
-- **Expected finding:** yes. A SAST tool must report the caller-controlled URL reaching a network request whose response is returned.
+- **Expected finding:** CWE-918, SAST, on `apps/notifications/src/alerts/alerts-fetch.controller.ts`. A SAST tool must report the caller-controlled URL reaching a network request whose response is returned. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="ssrf-003-student"></a>
 ### SSRF-003 — student guide
