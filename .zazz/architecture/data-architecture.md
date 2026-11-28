@@ -7,7 +7,7 @@
 | Service | Engine | How it runs | Package | What is left after shutdown |
 | --- | --- | --- | --- | --- |
 | `accounts` | MongoDB | A real `mongod` child process on a loopback port, against a temporary data directory | `mongodb-memory-server` 11.4.0, driver `mongodb` 7.9.1 | Nothing. The process ends and the directory is deleted |
-| `trading` | MySQL 8.4 | A real `mysqld` child process on a loopback port, against a temporary data directory | `mysql-memory-server` 1.18.0, driver `mysql2` 3.24.6 | Nothing. The process ends and the directory is deleted |
+| `trading` | MySQL 8.4 | A real `mysqld` child process on a loopback port, against a temporary data directory | `mysql-memory-server` 1.18.0, driver `mysql2` 3.9.3 | Nothing. The process ends and the directory is deleted |
 | `notifications` | SQLite | Inside the service process, through WebAssembly | `sql.js` 1.17.0 | Nothing. It was never on disk |
 
 ### What "in memory" means here

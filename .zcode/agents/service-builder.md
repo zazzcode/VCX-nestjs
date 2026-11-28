@@ -44,6 +44,9 @@ You can be stopped at any moment, by the usage limit most of all. What is pushed
 
 The brief names a run log under `.zazz/ephemeral/`. It is how your progress is seen from outside, line by line. You append to it as you go and never rewrite an earlier line. A line carries the time and says what came of it: when you start a slice, after every test or check with its exit code, after every commit with its hash and its push. Your first line is written before the reading begins, within five minutes of starting: the time, and what you are about to read. A line for a family that took forty minutes comes too late.
 
+- The time of a line comes from `date`, in the same command as the append: `echo "$(date '+%Y-%m-%d %H:%M') — …" >> <run log>`. A time written from memory is a guess.
+- A regression check is done when its line is in the run log: what was removed or set, the file run, how many tests failed, the exploit test's name among them, and the restore.
+
 ## Your final report
 
 It is your last message, and `.zazz/ephemeral/002<letter>-<service>-report.md`, in the form the brief gives.

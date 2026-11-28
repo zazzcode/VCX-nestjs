@@ -1,6 +1,6 @@
 # Repository layout
 
-**Status:** written in Step 0. Versions were read from the npm registry on 2026-11-26; the scaffolding installs them, confirms them and pins them.
+**Status:** written in Step 0, corrected on 2026-11-28 to the tree as built. The versions were read from the npm registry on 2026-11-26; the scaffolding installed them, confirmed them and pinned them, and the section 3 table says what the manifests hold now.
 
 ## 1. Shape
 
@@ -15,20 +15,27 @@ vuln-nestjs/
 │   └── notifications/        Express, HTTP/1.1, SQLite, Apollo subgraph
 ├── libs/                     shared TypeScript libraries, one package each
 │   ├── config/               typed configuration and the service registry
+│   ├── graphql/              the shared scalars, error formatting, pagination
 │   ├── http2/                the HTTP/2 fetch and JSON client
 │   ├── internal-auth/        guards, decorators, the service-token check
 │   ├── lab-data/             the fixed identifiers of the fake users, the markets' starting prices
 │   └── testing/              helpers: start the lab, sign in, call the graph
 ├── catalog/
-│   └── catalog.json          the scenarios. Single source of truth
-├── postman/                  the collection and its environment
-├── scripts/                  the launcher, the scenario and audit checks
+│   ├── catalog.json          the scenarios. Single source of truth
+│   └── catalog.schema.json   what an entry of the catalogue may hold
+├── postman/                  one collection per service, and the environment
+├── scripts/                  the launcher, the HTTP/1.1 relays, the scenario and audit checks
 ├── tests/
-│   ├── e2e/                  whole-lab tests
+│   ├── api/                  the Newman runner and its own tests
+│   ├── e2e/                  the lab's own tests, and the scenarios end to end
+│   ├── manifests.spec.ts     the root's own unit test: the manifests, the Node and pnpm the plan names, what the lab must not contain
 │   └── expected-*.json       generated ground truth
 ├── docs/                     documentation for readers of the lab
-├── .agents/skills/           the spec-builder and handoff skills, vendored from zazz-skills
+├── .agents/skills/           the spec-builder, spec-driven, pr-builder, pr-review, doc-check and handoff skills
 ├── .zazz/                    planning and working documents
+├── .zcode/agents/            the definitions of the agents that build here
+├── .githooks/
+│   └── pre-push              lint, the format check and the unit tests before a push leaves
 ├── .github/
 │   ├── workflows/ci.yml
 │   └── pull_request_template.md
@@ -45,18 +52,24 @@ apps/accounts/
 ├── src/
 │   ├── main.ts
 │   ├── app.module.ts
+│   ├── platform.module.ts    the cross-cutting providers: pipes, guards, the rate limit
 │   ├── config/               the service's typed environment
 │   ├── database/             the MongoDB client, the store's start and stop
+│   ├── graphql/              the GraphQL driver module
 │   ├── seed/                 the fake data
 │   ├── health/               /internal/health and /internal/lab/reset
-│   └── users/                one feature module
-│       ├── users.module.ts
-│       ├── user.model.ts     GraphQL object type
-│       ├── user.input.ts     GraphQL input types
-│       ├── users.repository.ts   the users collection, through the native driver
-│       ├── users.resolver.ts
-│       ├── users.service.ts
-│       └── users.controller.ts   internal REST
+│   ├── users/                a feature module of the safe core
+│   │   ├── users.module.ts
+│   │   ├── user.document.ts  the plain JSON document
+│   │   ├── user.model.ts     GraphQL object type
+│   │   ├── passwords.ts      scrypt, one salt per user
+│   │   ├── users.repository.ts   the users collection, through the native driver
+│   │   ├── users.resolver.ts
+│   │   ├── users.service.ts  with users.service.spec.ts beside it
+│   │   └── users.controller.ts   internal REST
+│   ├── auth/, sessions/      sign-in, sessions and tokens: the rest of the safe core
+│   ├── admin/, documents/, profile/   the safe core's REST and admin surface
+│   └── legacy/               the old clients' paths, one file per operation
 ├── test/                     integration tests
 ├── nest-cli.json
 ├── tsconfig.json
@@ -87,7 +100,7 @@ The versions are the latest published on 2026-11-26, checked against each other'
 | --- | --- | --- |
 | Runtime | Node.js | 24 (24.21.0 was used for the checks). `engines: ">=24.11.0"`: TypeORM 1.1.3 requires 24.11 or later on that line |
 | Package manager | pnpm | 12.23.0, declared in `packageManager`. Continuous integration installs it with `pnpm/action-setup`; the tests do not depend on how it was installed |
-| Framework | `@nestjs/common`, `@nestjs/core`, `@nestjs/platform-fastify`, `@nestjs/platform-express`, `@nestjs/testing` | 12.6.3 |
+| Framework | `@nestjs/common`, `@nestjs/core`, `@nestjs/platform-express`, `@nestjs/testing` | 12.6.3 |
 | | `@nestjs/cli` | 12.0.15 |
 | | `@nestjs/schematics` | 12.0.17 |
 | | `@nestjs/config` | 12.1.1 |
@@ -99,18 +112,19 @@ The versions are the latest published on 2026-11-26, checked against each other'
 | | `@as-integrations/express5` | 1.1.2 |
 | | `graphql` | 16.15.0 |
 | | `ts-morph` | 28.0.0 |
-| Web framework | `fastify`, through `@nestjs/platform-fastify` | 5.12.8 |
+| Web framework | `fastify`, through `@nestjs/platform-fastify` | 5.12.8 in `accounts` and the `gateway` (development); `trading` pins 5.12.1 in production |
+| | `@nestjs/platform-fastify` | 12.6.3; `trading` pins 12.0.1 in production (SCA-008) |
 | | `express`, through `@nestjs/platform-express` | 5.3.0 |
 | Data | `typeorm` | 1.1.3. In `trading` and `notifications` only |
 | | `@nestjs/typeorm` | 12.0.3. The same two |
 | | `mongodb`, `mongodb-memory-server` | 7.9.1, 11.4.0. In `accounts` only, through the native driver ([ADR-011](decisions/ADR-011-native-mongodb-driver-for-accounts.md)) |
-| | `mysql2`, `mysql-memory-server` | 3.24.6, 1.18.0 |
+| | `mysql2`, `mysql-memory-server` | 3.9.3 pinned in production (`trading`, SCA-005), 1.18.0 |
 | | `sql.js` | 1.17.0 |
 | Validation | `class-validator`, `class-transformer` | 0.15.1, 0.5.1 |
-| Tokens | `@nestjs/jwt` (which brings `jsonwebtoken` 9.0.3) | 12.0.5 |
+| Tokens | `@nestjs/jwt` (which brings `jsonwebtoken` 9.0.3) | 12.0.5. `accounts` also pins `jsonwebtoken` 8.5.1 (SCA-001), `lodash` 4.17.20 (SCA-002) and `node-serialize` 0.0.4 (SCA-007); `notifications` pins `node-fetch` 2.6.6, `ejs` 3.1.6 and `dot-prop` 4.1.0 |
 | Language | `typescript` | 6.0.3. The NestJS scaffold asks for `^6.0.2`. If the code-first schema generator does not work with it, 5.9.3, as in the official federation sample |
 | Quality | `oxlint` (type-aware), `prettier` | The scaffold's versions |
-| Tests | `vitest`, `supertest` | 5.1.2, 7.3.2 |
+| Tests | `vitest` | 5.1.2. The lab's tests call a started service; `supertest` is not used |
 | | `newman` | 6.2.3 |
 
 Three facts about these versions that the table alone does not show:
@@ -145,10 +159,11 @@ Planned names. The scaffolding confirms them and records them in `docs/setup-and
 | `pnpm lint`, `pnpm format` | oxlint, Prettier |
 | `pnpm test` | Unit tests |
 | `pnpm test:int` | Integration tests |
-| `pnpm test:e2e` | End-to-end tests: the whole lab in the test process |
+| `pnpm test:e2e` | End-to-end tests: the whole lab as four processes, one lab run per file |
 | `pnpm test:api` | Newman against a running stack |
 | `pnpm scenario:check`, `pnpm scenario:update` | Ground truth for scenarios |
 | `pnpm audit:check`, `pnpm audit:update` | Ground truth for dependencies |
+| `pnpm audit:lab` | The raw production audit. A nonzero exit is the lab working, once it has its pins |
 
 ## 6. Branches
 

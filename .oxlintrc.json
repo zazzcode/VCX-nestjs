@@ -7,5 +7,39 @@
   "rules": {
     "typescript/no-explicit-any": "off",
     "typescript/no-floating-promises": "error"
-  }
+  },
+  "overrides": [
+    {
+      "files": ["apps/accounts/**", "apps/trading/**", "apps/notifications/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@zazzles/exchange-http2",
+                "message": "A subgraph does not import the HTTP client: services never call each other, and the gateway is the only client (SC10, ADR-010)."
+              },
+              {
+                "name": "@zazzles/exchange-accounts",
+                "message": "A service does not import another service's package: the federated schema is the only contract between them."
+              },
+              {
+                "name": "@zazzles/exchange-trading",
+                "message": "A service does not import another service's package: the federated schema is the only contract between them."
+              },
+              {
+                "name": "@zazzles/exchange-notifications",
+                "message": "A service does not import another service's package: the federated schema is the only contract between them."
+              },
+              {
+                "name": "@zazzles/exchange-gateway",
+                "message": "A service does not import another service's package: the federated schema is the only contract between them."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }

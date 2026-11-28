@@ -74,7 +74,9 @@ One module per upstream feature, under `apps/gateway/src/passthrough/`. The path
 | `trading` | `admin`, `wallets`, `orders`, `reports` | [trading.md, section 4](trading.md#4-api) |
 | `notifications` | `webhooks`, `alerts`, `announcements`, `deliveries` | [notifications.md, section 4](notifications.md#4-api) |
 
-**Counts.** 13 scenarios on 8 vulnerable endpoints and one deployment-level setting. 13 safe endpoints of its own. The pass-through routes are counted in the service specifications. The gateway is the one place where the ratio is about one to one, because five of its scenarios are settings a process cannot have twice.
+**Counts.** 13 scenarios: 8 vulnerable endpoints, 4 process-wide GraphQL settings and 1 deployment-level setting. 14 safe endpoints of its own are built: 12 protected counterparts and 2 others, one and three-quarters safe endpoints for every vulnerable one; the settings have hardened values instead of counterparts, so the ratio counts endpoints only. The pass-through routes are counted in the three service specifications. Nothing is left out: [the deliverable specification](../../specifications/002d-gateway.md), D-8, built all thirteen the contract lists, and the fourteenth is `GET /api/v1/profile/preferences/csrf`, the token issuer beside its counterpart. See [ADR-013](../../architecture/decisions/ADR-013-counterpart-and-one-and-a-half-safe-per-vulnerable.md).
+
+**Dependency versions this service is built with.** None: the gateway's `package.json` carries no pin and no control, and `tests/expected-audit.json` attributes no advisory to it.
 
 ## 5. Scenarios
 

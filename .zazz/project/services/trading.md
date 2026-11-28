@@ -139,7 +139,9 @@ input UpdateOrderInput { memo: String }
 | `GET /api/v1/reports/files/:name` → `GET /internal/reports/files/:name` | vulnerable | user | FS-004 |
 | `GET /api/v1/reports/trades-raw.csv` → `GET /internal/reports/trades-raw.csv` | vulnerable | user | INJECT-001 |
 
-**Counts.** 21 scenarios on 20 vulnerable operations. 38 safe operations: 29 GraphQL, the four `User` fields included, and 9 REST. About two safe for every vulnerable one (1.9).
+**Counts.** 21 scenarios on 20 vulnerable operations. 31 safe operations are built: 29 protected counterparts and 2 others, about one and a half for every vulnerable one (1.55). Seven more were designed and are not built: the owner decided on 2026-11-26 to fewer safe routes, and [the deliverable specification](../../specifications/002b-trading.md), D-8 with its section 13, names the seven and why. How the 31 are reached: a script over the resolvers and routes of the service finds 32 safe operations; `Order.user`, the federation reference field in `apps/trading/src/orders/orders.resolver.ts`, is no operation of this service's API and is not counted; and `orders` is an extra by D-8, not a counterpart, the second of the two others with `cancelOrder`. The 29 counterparts are D-8's, `ledger` included: the catalogue registers it since pull request #8. See [ADR-013](../../architecture/decisions/ADR-013-counterpart-and-one-and-a-half-safe-per-vulnerable.md).
+
+**Dependency versions this service is built with.** `mysql2` 3.9.3, `@nestjs/platform-fastify` 12.0.1 and `fastify` 5.12.1: three vulnerable pins, each an exact production version and each reached at run time — `mysql2` by the seven SQL scenarios, the adapter by every route it serves, and `fastify` because the adapter's pin holds it at 5.12.1, whose advisories the audit reaches through it. They are SCA-005 and SCA-008 in the [dependency document](../../../docs/vulnerabilities/dependencies.md). This service holds no control: SCA-005 has none.
 
 ## 5. Scenarios
 

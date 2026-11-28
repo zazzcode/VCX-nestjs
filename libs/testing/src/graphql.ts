@@ -7,12 +7,15 @@ export interface GraphQLErrorShape {
 }
 
 export interface GraphQLResponse {
-  status: number;
   data?: Record<string, unknown> | null;
   errors?: GraphQLErrorShape[];
 }
 
-/** One GraphQL operation over HTTP: a `POST` with `query` and `variables`. */
+/**
+ * One GraphQL operation over HTTP: a `POST` with `query` and `variables`. The
+ * HTTP status is not in the answer; `request()` returns the `Response` for a
+ * test that needs it.
+ */
 export async function graphql(
   url: string,
   query: string,
