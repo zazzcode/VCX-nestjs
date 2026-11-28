@@ -56,7 +56,7 @@ Every vulnerable operation has its protected counterpart, and the lab keeps abou
 
 "Counterpart files" counts the files the catalogue names as `safeControl` or `safeControls` under each service's directory: one file can be the counterpart of several scenarios and hold several operations, and one scenario can name two counterparts that share a file. Five `gateway` scenarios are settings and record a hardened value; four of them have no counterpart, and GQL-007 has both.
 
-The safe operations are what a scanner must leave alone. A report against one, for the weakness it is the counterpart of, is a false positive.
+The protected counterparts are what a scanner must leave alone. A report against one, for the weakness it is the counterpart of, is a false positive.
 
 ## How each scenario is documented
 
@@ -67,7 +67,7 @@ One module per family under `docs/vulnerabilities/`, with the same linkable sect
 | Scenario | `#<id>` | The heading |
 | Agent reference | `#<id>-agent` | A compact, self-contained block: source path, operation, sink, flow, counterpart paths, tests, the expected finding |
 | Student guide | `#<id>-student` | The flaw explained: the mechanism, the code, why it works |
-| Exploit lab | `#<id>-exploit` | Reproduction with curl, Postman and Burp, and the observation that proves exploitation |
+| Exploit lab | `#<id>-exploit` | Reproduction with curl and the observation that proves exploitation; the Postman request and the Burp steps where the scenario gives them |
 | Vulnerable and protected | `#<id>-safe` | The operations side by side, and *why* each counterpart works |
 | Tests | `#<id>-tests` | The automated coverage of both directions, and the Postman request |
 
