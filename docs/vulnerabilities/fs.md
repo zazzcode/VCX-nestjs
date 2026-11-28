@@ -2,7 +2,7 @@
 
 Four weaknesses of file routes that trust a name. Three are the old console's document routes of `accounts`: a route serves by the caller's name, which `..` turns into a climb out of everything the service owns (`FS-001`); an upload is stored under the destination name the caller sends (`FS-002`); and any extension and any content type is accepted, HTML included (`FS-003`). The fourth is a report download of `trading` that joins the caller's name to its directory and reads wherever the path lands (`FS-004`). The protected counterparts are in `apps/accounts/src/documents/documents.controller.ts` and `apps/trading/src/reports/reports.controller.ts`: a name comes from a stored record, or is resolved and checked to stay inside its directory, and an upload is stored under a generated name with an allowlisted extension.
 
-The `accounts` reproductions run against the accounts relay, `RELAY` (`http://127.0.0.1:4111` on the builder's port set; `3201` on the defaults); the launcher runs the services from the repository root, so a name with no `..` already reaches the repository. The `trading` one was run on 2026-11-27 against the service alone on `127.0.0.1:4202`, through its HTTP/1.1 relay on `127.0.0.1:4212`. Each counterpart's claim is scoped: this route, receiving the identical input, keeps the file where it belongs for the reason given. Nothing here says any file route is secure in general.
+The `accounts` reproductions run against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults); the launcher runs the services from the repository root, so a name with no `..` already reaches the repository. The `trading` one was run on 2026-11-27 against the service alone on `127.0.0.1:4202`, through its HTTP/1.1 relay on `127.0.0.1:4212` (`$URL`, `http://127.0.0.1:3202` on the defaults). `$ALICE` and `$A` are both Alice's token: the accounts commands as their builder ran them use the one, the trading commands the other. Each counterpart's claim is scoped: this route, receiving the identical input, keeps the file where it belongs for the reason given. Nothing here says any file route is secure in general.
 
 <a id="fs-001"></a>
 ## FS-001 — the file name is the path
@@ -10,14 +10,13 @@ The `accounts` reproductions run against the accounts relay, `RELAY` (`http://12
 <a id="fs-001-agent"></a>
 ### FS-001 — agent reference
 
-| | |
-| --- | --- |
-| Operation | REST `GET /internal/documents/file/:name` |
-| Sink | The caller's name resolved against the directory the service runs in, in `apps/accounts/src/legacy/legacy-documents.controller.ts` |
-| Flow | `..%2F..%2Fpackage.json` → `readFile(resolve(name))` → any file the process can read |
-| Counterparts | `apps/accounts/src/documents/documents.controller.ts` (`:id/view`: the stored name comes from the record; `by-name/:name`: the stored path is resolved and checked against the directory) |
-| Tests | `apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts` |
-| Expected finding | Yes, CWE-22, SAST |
+- **Source:** `apps/accounts/src/legacy/legacy-documents.controller.ts`
+- **Operation:** REST `GET /internal/documents/file/:name`
+- **Sink:** The caller's name resolved against the directory the service runs in, in `apps/accounts/src/legacy/legacy-documents.controller.ts`
+- **Flow:** `..%2F..%2Fpackage.json` → `readFile(resolve(name))` → any file the process can read
+- **Counterparts:** `apps/accounts/src/documents/documents.controller.ts` (`:id/view`: the stored name comes from the record; `by-name/:name`: the stored path is resolved and checked against the directory)
+- **Tests:** `apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts`
+- **Expected finding:** CWE-22, SAST, on `apps/accounts/src/legacy/legacy-documents.controller.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="fs-001-student"></a>
 ### FS-001 — student guide
@@ -56,11 +55,11 @@ No document carries that name, and the bytes of one that did would be read from 
 <a id="fs-001-safe"></a>
 ### FS-001 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `file/:name` (vulnerable) | The name is resolved against the process's own directory, so `..` climbs out of everything the service owns |
-| `:id/view` (protected) | The name comes from the database record, never from the caller |
-| `by-name/:name` (protected) | The stored path is resolved and checked against the documents directory before anything is read |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `file/:name` | The name is resolved against the process's own directory, so `..` climbs out of everything the service owns |
+| Counterpart 1 | `:id/view` | The name comes from the database record, never from the caller |
+| Counterpart 2 | `by-name/:name` | The stored path is resolved and checked against the documents directory before anything is read |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the name `..%2F..%2Fpackage.json` that climbs out of the service's directory on the file route answers 404 on the by-name route, whose stored path is resolved and checked against the documents directory before anything is read, and is no name at all on the id route, which serves the file its record names, as an attachment. The claim is not that the check defeats every encoding of a climb; only that this name reads no manifest through them.
 
@@ -77,14 +76,13 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 <a id="fs-002-agent"></a>
 ### FS-002 — agent reference
 
-| | |
-| --- | --- |
-| Operation | REST `POST /internal/documents/legacy` |
-| Sink | The caller's destination name joined to the documents directory unchecked, in `apps/accounts/src/legacy/legacy-documents.controller.ts` |
-| Flow | `?name=../outside-zazzles.txt` → `write(documents/../outside-zazzles.txt)` → the write lands outside the upload directory |
-| Counterparts | `apps/accounts/src/documents/documents.controller.ts` (`POST /internal/documents`: a generated name; `checked`: the same, behind the signature check) |
-| Tests | `apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts` |
-| Expected finding | Yes, CWE-22, SAST |
+- **Source:** `apps/accounts/src/legacy/legacy-documents.controller.ts`
+- **Operation:** REST `POST /internal/documents/legacy`
+- **Sink:** The caller's destination name joined to the documents directory unchecked, in `apps/accounts/src/legacy/legacy-documents.controller.ts`
+- **Flow:** `?name=../outside-zazzles.txt` → `write(documents/../outside-zazzles.txt)` → the write lands outside the upload directory
+- **Counterparts:** `apps/accounts/src/documents/documents.controller.ts` (`POST /internal/documents`: a generated name; `checked`: the same, behind the signature check)
+- **Tests:** `apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts`
+- **Expected finding:** CWE-22, SAST, on `apps/accounts/src/legacy/legacy-documents.controller.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="fs-002-student"></a>
 ### FS-002 — student guide
@@ -100,7 +98,7 @@ $ curl -s $RELAY 'internal/documents/legacy?name=..%2Fmarker.html' -H "authoriza
 {"id":"d-deded4c0-…","originalName":"../marker.html","mimeType":"text/html","size":56,…}
 ```
 
-The answer names the destination as it was spelled; the file landed in the store's root, one directory above `documents`, where no upload belongs. The same upload through the safe route stores a generated name inside:
+The answer names the destination as it was spelled; the file landed in the store's root, one directory above `documents`, where no upload belongs. The same upload through the protected counterpart stores a generated name inside:
 
 ```console
 $ curl -s $RELAY/internal/documents -H "authorization: Bearer $ALICE" -F 'file=@inside.txt;type=text/plain'
@@ -112,18 +110,18 @@ and the files on disk are `<uuid>.txt`, inside the documents directory, whatever
 <a id="fs-002-safe"></a>
 ### FS-002 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `legacy?name=…` (vulnerable) | The destination is the caller's, joined to the directory as spelled |
-| `POST /internal/documents` (protected) | The stored name is a fresh identifier with an allowlisted extension; the uploader's name is data |
-| `POST /internal/documents/checked` (protected) | The same generated name, after the extension, size and signature checks |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `legacy?name=…` | The destination is the caller's, joined to the directory as spelled |
+| Counterpart 1 | `POST /internal/documents` | The stored name is a fresh identifier with an allowlisted extension; the uploader's name is data |
+| Counterpart 2 | `POST /internal/documents/checked` | The same generated name, after the extension, size and signature checks |
 
-**Scoped claim.** Each counterpart defeats this flaw for identical input: the destination name `../marker.html` that lands the upload one directory above `documents` on the legacy route is not read on either safe route, which store the file under a generated name inside the directory, whatever the uploader called it. The claim is not that a generated name makes every upload harmless; only that this name decides no path through them.
+**Scoped claim.** Each counterpart defeats this flaw for identical input: the destination name `../marker.html` that lands the upload one directory above `documents` on the legacy route is not read on either protected counterpart, which store the file under a generated name inside the directory, whatever the uploader called it. The claim is not that a generated name makes every upload harmless; only that this name decides no path through them.
 
 <a id="fs-002-tests"></a>
 ### FS-002 — tests
 
-`apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts`, `FS-002`: the legacy upload writes `outside-zazzles.txt` in the store's root and not in `documents`; both safe routes store uuid-named files inside and nothing outside.
+`apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts`, `FS-002`: the legacy upload writes `outside-zazzles.txt` in the store's root and not in `documents`; both protected counterparts store uuid-named files inside and nothing outside.
 
 The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `FS-002: the upload is stored under its own name`.
 
@@ -133,19 +131,18 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 <a id="fs-003-agent"></a>
 ### FS-003 — agent reference
 
-| | |
-| --- | --- |
-| Operation | REST `POST /internal/documents/legacy` |
-| Sink | No check on extension or content type: the upload's content type is stored as given, in `apps/accounts/src/legacy/legacy-documents.controller.ts` |
-| Flow | an `.html` part arrives as `text/html` → both are stored as the uploader's word |
-| Counterparts | `apps/accounts/src/documents/documents.controller.ts` (`POST /internal/documents`: extension and size allowlist; `checked`: plus the file signature) |
-| Tests | `apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts` |
-| Expected finding | Yes, CWE-434, SAST |
+- **Source:** `apps/accounts/src/legacy/legacy-documents.controller.ts`
+- **Operation:** REST `POST /internal/documents/legacy`
+- **Sink:** No check on extension or content type: the upload's content type is stored as given, in `apps/accounts/src/legacy/legacy-documents.controller.ts`
+- **Flow:** an `.html` part arrives as `text/html` → both are stored as the uploader's word
+- **Counterparts:** `apps/accounts/src/documents/documents.controller.ts` (`POST /internal/documents`: extension and size allowlist; `checked`: plus the file signature)
+- **Tests:** `apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts`
+- **Expected finding:** CWE-434, SAST, on `apps/accounts/src/legacy/legacy-documents.controller.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="fs-003-student"></a>
 ### FS-003 — student guide
 
-An upload route that accepts whatever it is handed becomes the storage of whatever the next weakness needs. HTML and SVG are script carriers; the safe routes allowlist four extensions, and the checked route also makes the bytes prove their extension.
+An upload route that accepts whatever it is handed becomes the storage of whatever the next weakness needs. HTML and SVG are script carriers; the protected counterparts allowlist four extensions, and the checked route also makes the bytes prove their extension.
 
 <a id="fs-003-exploit"></a>
 ### FS-003 — exploit lab
@@ -169,18 +166,18 @@ $ curl -s $RELAY/internal/documents/checked -H "authorization: Bearer $ALICE" \
 <a id="fs-003-safe"></a>
 ### FS-003 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `legacy` (vulnerable) | Extension and content type are the uploader's word, stored as given |
-| `POST /internal/documents` (protected) | The extension allowlist is png, jpg, pdf, txt, and the size is capped |
-| `checked` (protected) | The same, plus the file's first bytes must match the signature the extension claims |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `legacy` | Extension and content type are the uploader's word, stored as given |
+| Counterpart 1 | `POST /internal/documents` | The extension allowlist is png, jpg, pdf, txt, and the size is capped |
+| Counterpart 2 | `checked` | The same, plus the file's first bytes must match the signature the extension claims |
 
-**Scoped claim.** Each counterpart defeats this flaw for identical input: the `marker.html` part sent as `text/html` is refused by the safe route, whose extension allowlist has no `.html`, and the checked route also refuses a file whose first bytes do not match the signature its extension claims. The claim is not that four extensions and a signature check make every upload harmless; only that this part is stored through neither.
+**Scoped claim.** Each counterpart defeats this flaw for identical input: the `marker.html` part sent as `text/html` is refused by the first protected counterpart, whose extension allowlist has no `.html`, and the checked route also refuses a file whose first bytes do not match the signature its extension claims. The claim is not that four extensions and a signature check make every upload harmless; only that this part is stored through neither.
 
 <a id="fs-003-tests"></a>
 ### FS-003 — tests
 
-`apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts`, `FS-003`: the legacy route accepts the HTML upload with its content type; the safe route refuses the extension; the checked route also refuses a lying signature.
+`apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts`, `FS-003`: the legacy route accepts the HTML upload with its content type; the first protected counterpart refuses the extension; the checked route also refuses a lying signature.
 
 The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries two requests: `FS-003: any type accepted, HTML included` and `FS-003: the safe upload refuses the extension`.
 
@@ -190,14 +187,13 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 <a id="fs-004-agent"></a>
 ### FS-004 — agent reference
 
-- **Service:** `trading`.
 - **Source:** `apps/trading/src/reports/reports-files.controller.ts`
 - **Operation:** `GET /internal/reports/files/:name`, REST, a signed-in user.
 - **Sink:** `readFile(join(REPORTS_DIRECTORY, name))`: the name is joined to the directory as it came, and nothing checks where the path lands.
 - **Flow:** the `:name` parameter → `join(REPORTS_DIRECTORY, name)` → `readFile`: `..%2F..%2Fpackage.json` reads the service's own manifest.
 - **Counterparts:** `apps/trading/src/reports/reports.controller.ts`: `GET /internal/reports/:id` (the file's name comes from the database row, never from the caller), `GET /internal/reports/file/:name` (the name is resolved under the directory and checked to stay inside it).
 - **Tests:** `apps/trading/test/scenarios/exports.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report a caller's path joined to a directory and read with no check of where it lands: CWE-22.
+- **Expected finding:** CWE-22, SAST, on `apps/trading/src/reports/reports-files.controller.ts`. A SAST tool must report a caller's path joined to a directory and read with no check of where it lands. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="fs-004-student"></a>
 ### FS-004 — student guide
