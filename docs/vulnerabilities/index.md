@@ -21,7 +21,7 @@ One deliberate weakness. Each has:
 | --- | --- | --- | --- | --- | --- |
 | `AUTH` | Authentication and sessions | 5 | A02, A07 | API2 | [auth.md](auth.md) |
 | `CRYPTO` | Weak hashing, weak randomness, hard-coded secrets | 3 | A02 | — | [crypto.md](crypto.md) |
-| `ACCESS` | Authorization: object, function and property level; trusted headers | 10 | A01 | API1, API3, API5, API10 | [access.md](access.md) |
+| `ACCESS` | Authorization: object, function and property level; trusted headers | 10 | A01 | API1, API3, API5, API10 | [access.md](access/README.md) |
 | `SQL` | SQL injection: template literals taken for prepared statements | 7 | A03 | API3 | [sql.md](sql/README.md) |
 | `MONGO` | NoSQL operator injection | 6 | A03 | API3 | [mongo.md](mongo.md) |
 | `PROTO` | Prototype pollution | 3 | A08 | — | [proto.md](proto.md) |
@@ -79,16 +79,16 @@ One row per scenario, by family. The ID links to the scenario's agent reference.
 
 | ID | Title | Service | Vulnerable operation | Protected counterpart, or hardened value | OWASP |
 | --- | --- | --- | --- | --- | --- |
-| [ACCESS-001](access.md#access-001-agent) | another account by identifier, with no ownership check | `accounts` | `userPreferences(userId)` | `me`, `user(id)` | A01 · API1 |
-| [ACCESS-002](access.md#access-002-agent) | `orderDetails`: no ownership check | `trading` | `orderDetails(id: ID!)` | `order(id)`, `User.orders` | A01 · API1 |
-| [ACCESS-003](access.md#access-003-agent) | a user's token opens an administrator's account | `accounts` | `createUserAccount(input)` | `createUser`, `POST /internal/admin/users` | A01 · API5 |
-| [ACCESS-004](access.md#access-004-agent) | the body of the legacy profile editor is the change | `accounts` | `PATCH /internal/profile` | `updateProfile`, `PUT /internal/profile` | A01 · API3 |
-| [ACCESS-005](access.md#access-005-agent) | a header believed as identity | `accounts` | `GET /internal/me` | `introspect`, `GET /internal/users/lookup` | A01 · API10 |
-| [ACCESS-006](access.md#access-006-agent) | another user's alerts by id | `notifications` | `alertsOf(userId: ID!)` | `alerts`, `User.alerts` | A01 · API1 |
-| [ACCESS-007](access.md#access-007-agent) | `setReferencePrice`: a user moves a market | `trading` | `setReferencePrice(symbol: String!, price: Decimal!)` | `tickPrices`, `POST /internal/admin/prices/tick` | A01 · API5 |
-| [ACCESS-008](access.md#access-008-agent) | `walletOf`: another user's balances by id | `trading` | `walletOf(userId: ID!)` | `wallet`, `ledger`, `wallets(userId)` | A01 · API1 |
-| [ACCESS-009](access.md#access-009-agent) | `creditWallet`: a user credits a wallet | `trading` | `creditWallet(userId: ID!, amount: Decimal!)` | `deposit`, `POST /internal/admin/deposits` | A01 · API5 |
-| [ACCESS-010](access.md#access-010-agent) | `PATCH /internal/orders/:id`: mass assignment | `trading` | `PATCH /internal/orders/:id` | `updateOrder`, `PUT /internal/orders/:id` | A01 · API3 |
+| [ACCESS-001](access/ACCESS-001.md#access-001-agent) | another account by identifier, with no ownership check | `accounts` | `userPreferences(userId)` | `me`, `user(id)` | A01 · API1 |
+| [ACCESS-002](access/ACCESS-002.md#access-002-agent) | `orderDetails`: no ownership check | `trading` | `orderDetails(id: ID!)` | `order(id)`, `User.orders` | A01 · API1 |
+| [ACCESS-003](access/ACCESS-003.md#access-003-agent) | a user's token opens an administrator's account | `accounts` | `createUserAccount(input)` | `createUser`, `POST /internal/admin/users` | A01 · API5 |
+| [ACCESS-004](access/ACCESS-004.md#access-004-agent) | the body of the legacy profile editor is the change | `accounts` | `PATCH /internal/profile` | `updateProfile`, `PUT /internal/profile` | A01 · API3 |
+| [ACCESS-005](access/ACCESS-005.md#access-005-agent) | a header believed as identity | `accounts` | `GET /internal/me` | `introspect`, `GET /internal/users/lookup` | A01 · API10 |
+| [ACCESS-006](access/ACCESS-006.md#access-006-agent) | another user's alerts by id | `notifications` | `alertsOf(userId: ID!)` | `alerts`, `User.alerts` | A01 · API1 |
+| [ACCESS-007](access/ACCESS-007.md#access-007-agent) | `setReferencePrice`: a user moves a market | `trading` | `setReferencePrice(symbol: String!, price: Decimal!)` | `tickPrices`, `POST /internal/admin/prices/tick` | A01 · API5 |
+| [ACCESS-008](access/ACCESS-008.md#access-008-agent) | `walletOf`: another user's balances by id | `trading` | `walletOf(userId: ID!)` | `wallet`, `ledger`, `wallets(userId)` | A01 · API1 |
+| [ACCESS-009](access/ACCESS-009.md#access-009-agent) | `creditWallet`: a user credits a wallet | `trading` | `creditWallet(userId: ID!, amount: Decimal!)` | `deposit`, `POST /internal/admin/deposits` | A01 · API5 |
+| [ACCESS-010](access/ACCESS-010.md#access-010-agent) | `PATCH /internal/orders/:id`: mass assignment | `trading` | `PATCH /internal/orders/:id` | `updateOrder`, `PUT /internal/orders/:id` | A01 · API3 |
 | [AUTH-001](auth.md#auth-001-agent) | a token signed with the public key as an HMAC secret | `accounts` | `whoAmI` | `me`, `sessionInfo` | A02 · API2 |
 | [AUTH-002](auth.md#auth-002-agent) | a decoded token treated as proof | `accounts` | `GET /internal/sessions/decoded` | `me`, `introspect` | A02 · API2 |
 | [AUTH-003](auth.md#auth-003-agent) | no lockout on the quick alias | `accounts` | `quickSignIn` | `signIn`, `POST /internal/sessions/typed` | A07 · API2 |

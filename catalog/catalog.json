@@ -166,7 +166,7 @@
       "apps/trading/src/wallets/wallets-by-user.resolver.ts",
       "apps/trading/src/wallets/ledger.resolver.ts"
     ],
-    "documentation": "docs/vulnerabilities/access.md",
+    "documentation": "docs/vulnerabilities/access/ACCESS-008.md",
     "test": "apps/trading/test/scenarios/access.int-spec.ts",
     "expectedFinding": true
   },
@@ -187,7 +187,7 @@
     "flow": "args.id -> OrdersService.byId -> returned to the caller with no check of who placed the order",
     "safeControl": "apps/trading/src/orders/orders.resolver.ts",
     "safeControls": [],
-    "documentation": "docs/vulnerabilities/access.md",
+    "documentation": "docs/vulnerabilities/access/ACCESS-002.md",
     "test": "apps/trading/test/scenarios/access.int-spec.ts",
     "expectedFinding": true
   },
@@ -208,7 +208,7 @@
     "flow": "args.userId, args.amount -> WalletsService.adjust: the amount is checked, the role never is",
     "safeControl": "apps/trading/src/wallets/deposit.resolver.ts",
     "safeControls": ["apps/trading/src/internal/internal.controller.ts"],
-    "documentation": "docs/vulnerabilities/access.md",
+    "documentation": "docs/vulnerabilities/access/ACCESS-009.md",
     "test": "apps/trading/test/scenarios/access.int-spec.ts",
     "expectedFinding": true
   },
@@ -229,7 +229,7 @@
     "flow": "request body -> Object.assign(order, body) -> repository.save: status and userId are properties of the entity",
     "safeControl": "apps/trading/src/orders/update-order.resolver.ts",
     "safeControls": ["apps/trading/src/internal/internal.controller.ts"],
-    "documentation": "docs/vulnerabilities/access.md",
+    "documentation": "docs/vulnerabilities/access/ACCESS-010.md",
     "test": "apps/trading/test/scenarios/access.int-spec.ts",
     "expectedFinding": true
   },
@@ -250,7 +250,7 @@
     "flow": "args.price -> repository.update(referencePrice): no role check, any signed-in caller moves the price",
     "safeControl": "apps/trading/src/markets/tick-prices.resolver.ts",
     "safeControls": ["apps/trading/src/internal/internal.controller.ts"],
-    "documentation": "docs/vulnerabilities/access.md",
+    "documentation": "docs/vulnerabilities/access/ACCESS-007.md",
     "test": "apps/trading/test/scenarios/access.int-spec.ts",
     "expectedFinding": true
   },
@@ -850,7 +850,7 @@
     "flow": "a user token -> any userId -> that account's email and preferences, with no ownership check",
     "safeControl": "apps/accounts/src/auth/auth.resolver.ts",
     "safeControls": ["apps/accounts/src/users/users.resolver.ts"],
-    "documentation": "docs/vulnerabilities/access.md",
+    "documentation": "docs/vulnerabilities/access/ACCESS-001.md",
     "test": "apps/accounts/test/scenarios/crypto-access.int-spec.ts",
     "expectedFinding": true
   },
@@ -871,7 +871,7 @@
     "flow": "a user token -> no role check -> the input role ADMIN is written and the account exists",
     "safeControl": "apps/accounts/src/users/users.resolver.ts",
     "safeControls": ["apps/accounts/src/admin/admin.controller.ts"],
-    "documentation": "docs/vulnerabilities/access.md",
+    "documentation": "docs/vulnerabilities/access/ACCESS-003.md",
     "test": "apps/accounts/test/scenarios/crypto-access.int-spec.ts",
     "expectedFinding": true
   },
@@ -892,7 +892,7 @@
     "flow": "the raw body {displayName, role} -> assigned onto the record property by property -> the caller writes its own role",
     "safeControl": "apps/accounts/src/profile/profile.resolver.ts",
     "safeControls": ["apps/accounts/src/profile/profile.controller.ts"],
-    "documentation": "docs/vulnerabilities/access.md",
+    "documentation": "docs/vulnerabilities/access/ACCESS-004.md",
     "test": "apps/accounts/test/scenarios/crypto-access.int-spec.ts",
     "expectedFinding": true
   },
@@ -913,7 +913,7 @@
     "flow": "a local caller sets x-user-id -> the route answers the account it names -> the administrator profile with no token",
     "safeControl": "apps/accounts/src/auth/auth.controller.ts",
     "safeControls": ["apps/accounts/src/users/users.controller.ts"],
-    "documentation": "docs/vulnerabilities/access.md",
+    "documentation": "docs/vulnerabilities/access/ACCESS-005.md",
     "test": "apps/accounts/test/scenarios/crypto-access.int-spec.ts",
     "expectedFinding": true
   },
@@ -1336,7 +1336,7 @@
     "flow": "args.userId → AlertsService.of(userId) → AlertsRepository.findByUserId(userId) → the named user's alerts answered to any caller",
     "safeControl": "apps/notifications/src/alerts/alerts.resolver.ts",
     "safeControls": ["apps/notifications/src/alerts/user-alerts.resolver.ts"],
-    "documentation": "docs/vulnerabilities/access.md",
+    "documentation": "docs/vulnerabilities/access/ACCESS-006.md",
     "test": "apps/notifications/test/scenarios/access.int-spec.ts",
     "expectedFinding": true
   },
