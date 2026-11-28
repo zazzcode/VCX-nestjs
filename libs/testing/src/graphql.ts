@@ -35,7 +35,10 @@ export async function graphql(
     headers,
     body: JSON.stringify({ query, variables: options.variables }),
   });
-  return (await response.json()) as GraphQLResponse;
+  return {
+    status: response.status,
+    ...(await response.json()),
+  } as GraphQLResponse;
 }
 
 /** The `extensions.code` of the first error, which is how the lab says why an operation was refused. */
