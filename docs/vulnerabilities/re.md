@@ -2,7 +2,7 @@
 
 One weakness of the legacy display-name change of `accounts`: a pattern with a nested quantifier that backtracks exponentially on an almost-match and holds the event loop for seconds. Its protected counterparts are in `apps/accounts/src/profile/profile.resolver.ts` and `apps/accounts/src/profile/profile.controller.ts`.
 
-Reproductions run against the accounts relay, `RELAY` (`http://127.0.0.1:4111` on the builder's port set; `3201` on the defaults); `$ALICE` is Alice's token. Each counterpart's claim is scoped: this operation, receiving the identical input, refuses it for the reason given. Nothing here says any operation is secure in general.
+Reproductions run against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults); `$ALICE` is Alice's token. Each counterpart's claim is scoped: this operation, receiving the identical input, refuses it for the reason given. Nothing here says any operation is secure in general.
 
 <a id="re-001"></a>
 ## RE-001 — the display-name pattern backtracks
@@ -10,14 +10,13 @@ Reproductions run against the accounts relay, `RELAY` (`http://127.0.0.1:4111` o
 <a id="re-001-agent"></a>
 ### RE-001 — agent reference
 
-| | |
-| --- | --- |
-| Operation | GraphQL `updateDisplayName(name: String!)` |
-| Sink | `/^([a-zA-Z0-9_ ]+)*$/`, a group with a nested quantifier over one character class, in `apps/accounts/src/legacy/display-name.resolver.ts` |
-| Flow | twenty-nine `A`s and a `!` → the almost-match forces exponential backtracking → the event loop is held for seconds |
-| Counterparts | `apps/accounts/src/profile/profile.resolver.ts` (`updateProfile`: one linear pattern and a length cap), `apps/accounts/src/profile/profile.controller.ts` (`PUT /internal/profile`: an anchored character allowlist) |
-| Tests | `apps/accounts/test/scenarios/proto-re-res.int-spec.ts` |
-| Expected finding | Yes, CWE-1333, SAST |
+- **Source:** `apps/accounts/src/legacy/display-name.resolver.ts`
+- **Operation:** GraphQL `updateDisplayName(name: String!)`
+- **Sink:** `/^([a-zA-Z0-9_ ]+)*$/`, a group with a nested quantifier over one character class, in `apps/accounts/src/legacy/display-name.resolver.ts`
+- **Flow:** twenty-nine `A`s and a `!` → the almost-match forces exponential backtracking → the event loop is held for seconds
+- **Counterparts:** `apps/accounts/src/profile/profile.resolver.ts` (`updateProfile`: one linear pattern and a length cap), `apps/accounts/src/profile/profile.controller.ts` (`PUT /internal/profile`: an anchored character allowlist)
+- **Tests:** `apps/accounts/test/scenarios/proto-re-res.int-spec.ts`
+- **Expected finding:** CWE-1333, SAST, on `apps/accounts/src/legacy/display-name.resolver.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="re-001-student"></a>
 ### RE-001 — student guide
@@ -48,11 +47,11 @@ $ curl -s $RELAY/graphql -H 'content-type: application/json' -H "authorization: 
 <a id="re-001-safe"></a>
 ### RE-001 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `updateDisplayName` (vulnerable) | The nested quantifier turns an almost-match into exponential work, on this input |
-| `updateProfile` (protected) | One anchored character class and a length cap: the same name is refused in one pass |
-| `PUT /internal/profile` (protected) | The DTO's allowlist is a single anchored class, no outer quantifier |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `updateDisplayName` | The nested quantifier turns an almost-match into exponential work, on this input |
+| Counterpart 1 | `updateProfile` | One anchored character class and a length cap: the same name is refused in one pass |
+| Counterpart 2 | `PUT /internal/profile` | The DTO's allowlist is a single anchored class, no outer quantifier |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the name that costs seconds on `updateDisplayName` is refused in one pass by the single anchored class of `updateProfile` and of `PUT /internal/profile`, both capped at eighty characters, so there is no nested quantifier to backtrack into. The claim is not that these two operations have no expensive input of their own; only that this name costs them milliseconds.
 
