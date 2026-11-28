@@ -2,7 +2,7 @@
 
 Three weaknesses, two of the legacy settings paths of `accounts` and one of `notifications`. A dotted preference path is walked without checks, a settings string is parsed and deep-merged without checks, and a channel is written by a path the caller brings, which the library that walks it follows like any other segment. Each is observed through the service itself: after the pollution, a field another caller omitted gains a value. The protected counterparts are in `apps/accounts/src/profile/profile.resolver.ts`, `apps/notifications/src/settings/set-channel.resolver.ts` and `apps/notifications/src/settings/set-channels.resolver.ts`; they name a key with an enum or a typed input, so no path exists to walk. The notifications scenario needs the `dot-prop` 4.1.0 pin ([SCA-006](dependencies.md)): from 4.2.1 the walk refuses `__proto__`.
 
-The `accounts` reproductions run against the accounts relay, `RELAY` (`http://127.0.0.1:4111` on the builder's port set; `3201` on the defaults), with Alice's token in `$ALICE`; the `notifications` one was run on 2026-11-27 against the service alone on `127.0.0.1:3103`. Each counterpart's claim is scoped: this operation, receiving the identical input, writes nothing outside the caller's own document for the reason given. Nothing here says any operation is secure in general.
+The `accounts` reproductions run against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults), with Alice's token in `$ALICE`; the `notifications` one was run on 2026-11-27 against the service alone on `127.0.0.1:3103`, with the same token in `$A`. Each counterpart's claim is scoped: this operation, receiving the identical input, writes nothing outside the caller's own document for the reason given. Nothing here says any operation is secure in general.
 
 <a id="proto-001"></a>
 ## PROTO-001 — the dotted path is walked without checks
@@ -10,14 +10,13 @@ The `accounts` reproductions run against the accounts relay, `RELAY` (`http://12
 <a id="proto-001-agent"></a>
 ### PROTO-001 — agent reference
 
-| | |
-| --- | --- |
-| Operation | GraphQL `setPreferenceByPath(path: String!, value: String!)` |
-| Sink | Every path segment followed as written, in `apps/accounts/src/legacy/preferences-path.resolver.ts` |
-| Flow | `__proto__.theme` → the walk leaves the preferences document → `Object.prototype.theme` is set for the whole process |
-| Counterparts | `apps/accounts/src/profile/profile.resolver.ts` (`setPreference`: an enum names the one key; `setPreferencePath`: allowlisted segments, own-property checks, a null-prototype map) |
-| Tests | `apps/accounts/test/scenarios/proto-re-res.int-spec.ts` |
-| Expected finding | Yes, CWE-1321, SAST |
+- **Source:** `apps/accounts/src/legacy/preferences-path.resolver.ts`
+- **Operation:** GraphQL `setPreferenceByPath(path: String!, value: String!)`
+- **Sink:** Every path segment followed as written, in `apps/accounts/src/legacy/preferences-path.resolver.ts`
+- **Flow:** `__proto__.theme` → the walk leaves the preferences document → `Object.prototype.theme` is set for the whole process
+- **Counterparts:** `apps/accounts/src/profile/profile.resolver.ts` (`setPreference`: an enum names the one key; `setPreferencePath`: allowlisted segments, own-property checks, a null-prototype map)
+- **Tests:** `apps/accounts/test/scenarios/proto-re-res.int-spec.ts`
+- **Expected finding:** CWE-1321, SAST, on `apps/accounts/src/legacy/preferences-path.resolver.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="proto-001-student"></a>
 ### PROTO-001 — student guide
@@ -52,11 +51,11 @@ And `setPreference(name: THEME, …)` writes the caller's own theme and nothing 
 <a id="proto-001-safe"></a>
 ### PROTO-001 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `setPreferenceByPath` (vulnerable) | Each segment is followed unchecked, so the walk reaches `Object.prototype` |
-| `setPreference` (protected) | An enum names the single key; no path exists to walk |
-| `setPreferencePath` (protected) | Segments are allowlisted, only own properties are followed, and the walk runs over a map with no prototype |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `setPreferenceByPath` | Each segment is followed unchecked, so the walk reaches `Object.prototype` |
+| Counterpart 1 | `setPreference` | An enum names the single key; no path exists to walk |
+| Counterpart 2 | `setPreferencePath` | Segments are allowlisted, only own properties are followed, and the walk runs over a map with no prototype |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the path `__proto__.theme` is refused by name by `setPreferencePath`, whose segments are allowlisted and followed only as own properties over a map with no prototype, and the enum of `setPreference` has no such name, so that mutation writes only the caller's own theme. The claim is not that a dotted path can be made harmless in general; only that this path writes no prototype through them.
 
@@ -73,14 +72,13 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 <a id="proto-002-agent"></a>
 ### PROTO-002 — agent reference
 
-| | |
-| --- | --- |
-| Operation | GraphQL `updateNotificationSettings(settings: String!)` |
-| Sink | `JSON.parse` followed by an unchecked recursive merge, in `apps/accounts/src/legacy/notification-settings.resolver.ts` |
-| Flow | `'{"__proto__":{"userId":"u-admin"}}'` → parsed (the parser defines the key, it does not follow it) → the merge follows it → `Object.prototype.userId` is set |
-| Counterparts | `apps/accounts/src/profile/profile.resolver.ts` (`updatePreferences`: a typed input; `importSettings`: parsed, then a DTO whose transformation drops the key) |
-| Tests | `apps/accounts/test/scenarios/proto-re-res.int-spec.ts` |
-| Expected finding | Yes, CWE-1321, SAST |
+- **Source:** `apps/accounts/src/legacy/notification-settings.resolver.ts`
+- **Operation:** GraphQL `updateNotificationSettings(settings: String!)`
+- **Sink:** `JSON.parse` followed by an unchecked recursive merge, in `apps/accounts/src/legacy/notification-settings.resolver.ts`
+- **Flow:** `'{"__proto__":{"userId":"u-admin"}}'` → parsed (the parser defines the key, it does not follow it) → the merge follows it → `Object.prototype.userId` is set
+- **Counterparts:** `apps/accounts/src/profile/profile.resolver.ts` (`updatePreferences`: a typed input; `importSettings`: parsed, then a DTO whose transformation drops the key)
+- **Tests:** `apps/accounts/test/scenarios/proto-re-res.int-spec.ts`
+- **Expected finding:** CWE-1321, SAST, on `apps/accounts/src/legacy/notification-settings.resolver.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="proto-002-student"></a>
 ### PROTO-002 — student guide
@@ -108,11 +106,11 @@ The user came from the prototype. The same document as `updatePreferences` input
 <a id="proto-002-safe"></a>
 ### PROTO-002 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `updateNotificationSettings` (vulnerable) | Every key of the parsed document is followed, `__proto__` included |
-| `updatePreferences` (protected) | A typed input of four fields; the document's extra key cannot even be handed to it |
-| `importSettings` (protected) | The same text parses, and the DTO's transformation drops the key before any merge |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `updateNotificationSettings` | Every key of the parsed document is followed, `__proto__` included |
+| Counterpart 1 | `updatePreferences` | A typed input of four fields; the document's extra key cannot even be handed to it |
+| Counterpart 2 | `importSettings` | The same text parses, and the DTO's transformation drops the key before any merge |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the document with its `__proto__` key cannot be handed to `updatePreferences` at all, the body parser refusing it, and at `importSettings` the parsed document is turned into a typed input whose transformation drops the key before any merge runs, so the preferences are as they were. The claim is not that every merge in the service is safe; only that this key reaches no merge through them.
 
@@ -129,14 +127,13 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 <a id="proto-003-agent"></a>
 ### PROTO-003 — agent reference
 
-- **Scenario:** PROTO-003, prototype pollution through a settings path.
 - **Source:** `apps/notifications/src/settings/set-channel-by-path.resolver.ts`
 - **Operation:** GraphQL `setChannelByPath(path: String!, enabled: Boolean!)`, user.
 - **Sink:** `dotProp.set(row, path, enabled)` in `dot-prop` 4.1.0, whose walk follows `__proto__` as a segment.
 - **Flow:** `path = "__proto__.webhook"` → the walk leaves the caller's row → the row's prototype gains the channel, and every settings entity inherits it.
 - **Counterparts:** `apps/notifications/src/settings/set-channel.resolver.ts` (an enum names the channel), `apps/notifications/src/settings/set-channels.resolver.ts` (a typed input of fixed properties).
 - **Tests:** `apps/notifications/test/scenarios/proto.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report a caller-supplied dotted path reaching a deep-set.
+- **Expected finding:** CWE-1321, SAST, on `apps/notifications/src/settings/set-channel-by-path.resolver.ts`. A SAST tool must report a caller-supplied dotted path reaching a deep-set. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="proto-003-student"></a>
 ### PROTO-003 — student guide
