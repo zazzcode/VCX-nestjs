@@ -2,7 +2,7 @@
 
 Two queries that take a page size from the caller and do not bound it. The console's user export of `accounts` reads whatever `limit` the caller names (`RES-001`); `allTrades` of `trading` passes its `limit` straight to the store (`RES-002`). The protected counterparts are in `apps/accounts/src/users/users.resolver.ts`, `apps/accounts/src/users/users.controller.ts`, `apps/trading/src/trades/trades.resolver.ts` and `apps/trading/src/trades/trades-named.resolver.ts`: two refuse a limit above a ceiling, two clamp it before the store is asked.
 
-The `accounts` reproduction runs against the accounts relay, `RELAY` (`http://127.0.0.1:4111` on the builder's port set; `3201` on the defaults); the `trading` one was run on 2026-11-27 against the service alone on `127.0.0.1:4202`, through its HTTP/1.1 relay on `127.0.0.1:4212`. Each counterpart's claim is scoped: this query, receiving the identical limit, bounds the answer for the reason given. Nothing here says any query is secure in general.
+The `accounts` reproduction runs against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults), with `$ALICE` Alice's token and `$ADMIN` the administrator's; the `trading` one was run on 2026-11-27 against the service alone on `127.0.0.1:4202`, through its HTTP/1.1 relay on `127.0.0.1:4212` (`$URL`, `http://127.0.0.1:3202` on the defaults). Each counterpart's claim is scoped: this query, receiving the identical limit, bounds the answer for the reason given. Nothing here says any query is secure in general.
 
 <a id="res-001"></a>
 ## RES-001 — no ceiling on the page the caller asks for
@@ -10,14 +10,13 @@ The `accounts` reproduction runs against the accounts relay, `RELAY` (`http://12
 <a id="res-001-agent"></a>
 ### RES-001 — agent reference
 
-| | |
-| --- | --- |
-| Operation | GraphQL `usersAll(limit: Int)` |
-| Sink | The caller's `limit` passed to the store unbounded, in `apps/accounts/src/legacy/users-lookup.resolver.ts` |
-| Flow | `limit: 100000` → accepted → the store reads whatever the number names |
-| Counterparts | `apps/accounts/src/users/users.resolver.ts` (`users`: a limit above the cap is refused), `searchUsers` (capped through the same check), `apps/accounts/src/users/users.controller.ts` (the REST search caps it in its DTO) |
-| Tests | `apps/accounts/test/scenarios/proto-re-res.int-spec.ts` |
-| Expected finding | Yes, CWE-770, SAST |
+- **Source:** `apps/accounts/src/legacy/users-lookup.resolver.ts`
+- **Operation:** GraphQL `usersAll(limit: Int)`
+- **Sink:** The caller's `limit` passed to the store unbounded, in `apps/accounts/src/legacy/users-lookup.resolver.ts`
+- **Flow:** `limit: 100000` → accepted → the store reads whatever the number names
+- **Counterparts:** `apps/accounts/src/users/users.resolver.ts` (`users`: a limit above the cap is refused), `searchUsers` (capped through the same check), `apps/accounts/src/users/users.controller.ts` (the REST search caps it in its DTO)
+- **Tests:** `apps/accounts/test/scenarios/proto-re-res.int-spec.ts`
+- **Expected finding:** CWE-770, SAST, on `apps/accounts/src/legacy/users-lookup.resolver.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="res-001-student"></a>
 ### RES-001 — student guide
@@ -47,11 +46,11 @@ $ curl -s -o /dev/null -w '%{http_code}\n' "$RELAY/internal/users/search?q=&limi
 <a id="res-001-safe"></a>
 ### RES-001 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `usersAll(limit)` (vulnerable) | Whatever is asked for is read; no cap exists on this operation |
-| `users(limit)` (protected) | A limit above the cap is refused, not clamped: the caller learns the ceiling |
-| `GET /internal/users/search` (protected) | The DTO caps the limit at one hundred |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `usersAll(limit)` | Whatever is asked for is read; no cap exists on this operation |
+| Counterpart 1 | `users(limit)` | A limit above the cap is refused, not clamped: the caller learns the ceiling |
+| Counterpart 2 | `GET /internal/users/search` | The DTO caps the limit at one hundred |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the limit of 100000 that `usersAll` accepts is refused by `users`, which will not answer a page above its ceiling, and by the search route, whose DTO caps the limit at one hundred. The claim is not that a page under the ceiling is cheap; only that this limit is not read through them.
 
@@ -68,14 +67,13 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 <a id="res-002-agent"></a>
 ### RES-002 — agent reference
 
-- **Service:** `trading`.
 - **Source:** `apps/trading/src/trades/all-trades.resolver.ts`
 - **Operation:** GraphQL `allTrades(symbol: String!, limit: Int!)`, open: the reproduction sends no token.
 - **Sink:** `@Args('limit', { type: () => Int }) limit: number`, passed to the store uncapped.
 - **Flow:** the caller's `limit` → the repository's `take` → the caller's number sizes the answer.
 - **Counterparts:** `apps/trading/src/trades/trades.resolver.ts` (`trades(symbol, orderBy, limit, offset)`: the limit is clamped to 200 before the store is asked), `apps/trading/src/trades/trades-named.resolver.ts` (`tradesNamed(symbol, side, limit, offset)`: the same cap, on a page).
 - **Tests:** `apps/trading/test/scenarios/graph.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report a caller's limit passed to the store unbounded: CWE-770.
+- **Expected finding:** CWE-770, SAST, on `apps/trading/src/trades/all-trades.resolver.ts`. A SAST tool must report a caller's limit passed to the store unbounded. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="res-002-student"></a>
 ### RES-002 — student guide
@@ -92,7 +90,7 @@ The line (`apps/trading/src/trades/all-trades.resolver.ts`):
 <a id="res-002-exploit"></a>
 ### RES-002 — exploit lab
 
-Run on 2026-11-28 against the whole lab, started by `pnpm start` on the port set 4600, 4601 to 4603, 4611, 4612. `$URL` is trading's relay, `http://127.0.0.1:4612` there (`3202` on the defaults): `trading` speaks HTTP/2 in cleartext, which curl cannot send, and the relay changes nothing in a request. The store held the seed's three trades of BTC-USD.
+Run on 2026-11-28 against the whole lab, started by `pnpm start` on the port set 4600, 4601 to 4603, 4611, 4612. `$URL` is trading's relay, `http://127.0.0.1:4612` there (`http://127.0.0.1:3202` on the defaults); why the lab opens one is in [setup-and-testing.md](../setup-and-testing.md#4-why-there-are-relays). The store held the seed's three trades of BTC-USD.
 
 ```console
 $ curl -s $URL/graphql -H 'content-type: application/json' \
