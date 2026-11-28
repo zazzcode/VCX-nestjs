@@ -2,7 +2,7 @@
 
 Two weaknesses that hand out what an operator alone should read. The legacy token route of `accounts` writes the password and the issued token into its log (`INFO-001`); the public diagnostics page of the `gateway` answers a dependency's failure in full, the message and the stack (`INFO-002`). The protected counterparts are in `apps/accounts/src/auth/auth.resolver.ts`, `apps/accounts/src/auth/auth.controller.ts` and `apps/gateway/src/markets/markets.controller.ts`.
 
-The `accounts` reproduction runs against the accounts relay, `RELAY` (`http://127.0.0.1:4111` on the builder's port set; `3201` on the defaults), with the lab's own output as the log to read. `INFO-002` was reproduced on 2026-11-27 against the gateway alone on `127.0.0.1:4400`, with stand-ins for the three subgraphs and the trading service unreachable, which is the failure its three pages answer. Each counterpart's claim is scoped: this operation, receiving the identical input, keeps the detail out of the answer or the log for the reason given. Nothing here says any operation is secure in general.
+The `accounts` reproduction runs against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults), with the lab's own output as the log to read. `INFO-002` was reproduced on 2026-11-27 against the gateway alone on `127.0.0.1:4400`, with stand-ins for the three subgraphs and the trading service unreachable, which is the failure its three pages answer. Each counterpart's claim is scoped: this operation, receiving the identical input, keeps the detail out of the answer or the log for the reason given. Nothing here says any operation is secure in general.
 
 <a id="info-001"></a>
 ## INFO-001 — the password and the token reach the log
@@ -10,14 +10,13 @@ The `accounts` reproduction runs against the accounts relay, `RELAY` (`http://12
 <a id="info-001-agent"></a>
 ### INFO-001 — agent reference
 
-| | |
-| --- | --- |
-| Operation | REST `POST /internal/sessions/token` |
-| Sink | `logger.log(... password ... token)`, in `apps/accounts/src/legacy/legacy-sessions.controller.ts` |
-| Flow | the credentials of the request → a `Logger` call that interpolates the password and the token → both are in the service's output |
-| Counterparts | `apps/accounts/src/auth/auth.resolver.ts` (`signIn` logs the user id only), `apps/accounts/src/auth/auth.controller.ts` (`typed`, behind an interceptor that redacts named fields) |
-| Tests | `apps/accounts/test/scenarios/auth.int-spec.ts` |
-| Expected finding | Yes, CWE-532, SAST |
+- **Source:** `apps/accounts/src/legacy/legacy-sessions.controller.ts`
+- **Operation:** REST `POST /internal/sessions/token`
+- **Sink:** `logger.log(... password ... token)`, in `apps/accounts/src/legacy/legacy-sessions.controller.ts`
+- **Flow:** the credentials of the request → a `Logger` call that interpolates the password and the token → both are in the service's output
+- **Counterparts:** `apps/accounts/src/auth/auth.resolver.ts` (`signIn` logs the user id only), `apps/accounts/src/auth/auth.controller.ts` (`typed`, behind an interceptor that redacts named fields)
+- **Tests:** `apps/accounts/test/scenarios/auth.int-spec.ts`
+- **Expected finding:** CWE-532, SAST, on `apps/accounts/src/legacy/legacy-sessions.controller.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="info-001-student"></a>
 ### INFO-001 — student guide
@@ -50,11 +49,11 @@ The email, and no more: `signIn` logs the identity, and the typed route's interc
 <a id="info-001-safe"></a>
 ### INFO-001 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `POST /internal/sessions/token` (vulnerable) | The password and the issued token are interpolated into the log call |
-| `signIn` (protected) | The log line carries the user id only, for the same credentials |
-| `POST /internal/sessions/typed` (protected) | An interceptor redacts named fields before the logger sees the body |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `POST /internal/sessions/token` | The password and the issued token are interpolated into the log call |
+| Counterpart 1 | `signIn` | The log line carries the user id only, for the same credentials |
+| Counterpart 2 | `POST /internal/sessions/typed` | An interceptor redacts named fields before the logger sees the body |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the same credentials that put the password and the token in the log through the token route put the user's identity there and nothing else at `signIn`, and at the typed route an interceptor redacts the named fields before the logger sees the body. The claim is not that their logs hold nothing a reader should not see; only that this password and this token are not in them.
 
@@ -77,7 +76,7 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 - **Flow:** the trading service is unreachable → the ticker call fails → the diagnostics page answers the failure itself, message and stack.
 - **Counterparts:** `apps/gateway/src/markets/ticker.service.ts` and `markets.controller.ts` — `GET /api/v1/markets/ticker` (one masked sentence), `GET /api/v1/partner/ticker` (a request id; the stack logged, not returned).
 - **Tests:** `apps/gateway/test/scenarios/edge.int-spec.ts` (the gateway alone, against stand-ins) and `tests/e2e/scenarios-edge.e2e-spec.ts` (the whole lab).
-- **Expected finding:** CWE-209 on the public diagnostics controller. A report on the two counterpart routes for this CWE is a false positive.
+- **Expected finding:** CWE-209, SAST, on `apps/gateway/src/public-api/public-diagnostics.controller.ts`. A report on the two counterpart routes for this CWE is a false positive.
 
 <a id="info-002-student"></a>
 ### INFO-002 — student guide
@@ -131,11 +130,11 @@ Repeater.
 <a id="info-002-safe"></a>
 ### INFO-002 — vulnerable and protected
 
-| | What it does with the same failure | Why that holds |
-| --- | --- | --- |
-| `public/diagnostics` (vulnerable) | Answers it: the message and the stack, 503, to anyone | The catch returns the error as it was seen |
-| `markets/ticker` (protected) | Answers one chosen sentence — nothing of the reason, no stack anywhere in the body | The failure is masked before the answer is built; there is no place in the sentence for the reason to appear |
-| `partner/ticker` (protected) | Answers the same sentence plus a request id; the stack goes to the log | The handler catches, logs with the id, and returns only what it chose to say |
+| | Operation | What it does with the same failure | Why that holds |
+| --- | --- | --- | --- |
+| Vulnerable | `public/diagnostics` | Answers it: the message and the stack, 503, to anyone | The catch returns the error as it was seen |
+| Counterpart 1 | `markets/ticker` | Answers one chosen sentence — nothing of the reason, no stack anywhere in the body | The failure is masked before the answer is built; there is no place in the sentence for the reason to appear |
+| Counterpart 2 | `partner/ticker` | Answers the same sentence plus a request id; the stack goes to the log | The handler catches, logs with the id, and returns only what it chose to say |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the
 failure whose reason and stack cross on the first route answers one masked
