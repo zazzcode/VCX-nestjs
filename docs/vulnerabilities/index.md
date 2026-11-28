@@ -30,7 +30,7 @@ One deliberate weakness. Each has:
 | `SSRF` | Server-side request forgery | 3 | A10 | API7 | [ssrf.md](ssrf.md) |
 | `OS` | Command and argument injection | 2 | A03 | — | [os.md](os.md) |
 | `DESER` | Unsafe deserialization, `eval`, template injection | 3 | A03, A08 | — | [deser.md](deser.md) |
-| `LOGIC` | Business logic: negative amounts, races, precision | 5 | A04 | API6 | [logic.md](logic.md) |
+| `LOGIC` | Business logic: negative amounts, races, precision | 5 | A04 | API6 | [logic.md](logic/README.md) |
 | `GQL` | GraphQL itself | 7 | A01, A05, A07 | API1, API3, API4, API6, API8, API9 | [gql.md](gql.md) |
 | `CONFIG` | Security misconfiguration | 4 | A05 | API8, API9 | [config.md](config.md) |
 | `COOKIE` | Cookie attributes and CSRF | 3 | A05 | — | [cookie.md](cookie.md) |
@@ -122,11 +122,11 @@ One row per scenario, by family. The ID links to the scenario's agent reference.
 | [INFO-002](info.md#info-002-agent) | the public diagnostics page answers a failure in full | `gateway` | `GET /api/v1/public/diagnostics` | `GET /api/v1/markets/ticker`, `GET /api/v1/partner/ticker` | A05 · API8 |
 | [INJECT-001](inject.md#inject-001-agent) | spreadsheet-formula injection in a CSV export | `trading` | `GET /internal/reports/trades-raw.csv` | `GET /internal/reports/trades.csv`, `GET /internal/reports/trades.json` | A03 |
 | [INJECT-002](inject.md#inject-002-agent) | a label that forges a log line | `notifications` | `createLabeledAlert(label: String!, symbol: String!, direction: AlertDirection!, threshold: Decimal!)` | `createAlert`, the label-record interceptor | A09 |
-| [LOGIC-001](logic.md#logic-001-agent) | `payout`: a negative amount credits the wallet | `trading` | `payout(amount: Decimal!)` | `withdraw`, `POST /internal/wallets/withdraw` | A04 · API6 |
-| [LOGIC-002](logic.md#logic-002-agent) | `payout`: the balance is read, then written | `trading` | `payout(amount: Decimal!)` | `withdraw`, `POST /internal/wallets/withdraw` | A04 · API6 |
-| [LOGIC-003](logic.md#logic-003-agent) | `quickBuy`: the caller's price is the price | `trading` | `quickBuy(symbol: String!, quantity: Decimal!, price: Decimal!)` | `placeOrder`, `buyAtMarket` | A04 · API6 |
-| [LOGIC-004](logic.md#logic-004-agent) | `convert`: money in a float | `trading` | `convert(asset: Asset!, amount: Float!)` | `convertExact`, `placeOrder` | A04 |
-| [LOGIC-005](logic.md#logic-005-agent) | `matchOrder`: an order filled twice | `trading` | `matchOrder(orderId: ID!)` | `tickPrices`, `settleOrder` | A04 · API6 |
+| [LOGIC-001](logic/LOGIC-001.md#logic-001-agent) | `payout`: a negative amount credits the wallet | `trading` | `payout(amount: Decimal!)` | `withdraw`, `POST /internal/wallets/withdraw` | A04 · API6 |
+| [LOGIC-002](logic/LOGIC-002.md#logic-002-agent) | `payout`: the balance is read, then written | `trading` | `payout(amount: Decimal!)` | `withdraw`, `POST /internal/wallets/withdraw` | A04 · API6 |
+| [LOGIC-003](logic/LOGIC-003.md#logic-003-agent) | `quickBuy`: the caller's price is the price | `trading` | `quickBuy(symbol: String!, quantity: Decimal!, price: Decimal!)` | `placeOrder`, `buyAtMarket` | A04 · API6 |
+| [LOGIC-004](logic/LOGIC-004.md#logic-004-agent) | `convert`: money in a float | `trading` | `convert(asset: Asset!, amount: Float!)` | `convertExact`, `placeOrder` | A04 |
+| [LOGIC-005](logic/LOGIC-005.md#logic-005-agent) | `matchOrder`: an order filled twice | `trading` | `matchOrder(orderId: ID!)` | `tickPrices`, `settleOrder` | A04 · API6 |
 | [MONGO-001](mongo.md#mongo-001-agent) | the request body is the query filter | `accounts` | `POST /internal/sessions` | `signIn`, `POST /internal/sessions/typed` | A03 · API3 |
 | [MONGO-002](mongo.md#mongo-002-agent) | a JSON filter forwarded to `find` | `accounts` | `findUsers(filter)` | `users(role, q)`, `searchUsers` | A03 · API3 |
 | [MONGO-003](mongo.md#mongo-003-agent) | the bracketed query string is the filter | `accounts` | `GET /internal/users/filter` | `GET /internal/users`, `GET /internal/users/search` | A03 · API3 |
