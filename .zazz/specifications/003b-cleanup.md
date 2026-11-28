@@ -20,7 +20,7 @@
 
 ## 0. Capability
 
-After it: every scaffold dependency nothing imports is gone from the manifests, and no vulnerable pin and no required peer moved; the contracts of accounts, trading and the gateway count their operations as built and record what they left out, as the notifications contract already does and invariant 4 asks; each contract names the dependency versions its service is built with; a lint rule refuses a subgraph's importing the HTTP client, which success criterion SC10 of the project plan promises; the builder's definition carries the two run-log rules every brief had to repeat; the foundation's specification has the change log of its build; `repository-layout.md` describes the tree as it is; and the descriptions of #2 and #5 say what was merged unfinished and which pull request finished it. **No code changes beyond the lint configuration; no flaw is touched.**
+After it: every scaffold dependency nothing imports is gone from the manifests, and no vulnerable pin and no required peer moved; the contracts of accounts, trading and the gateway count their operations as built and record what they left out, as the notifications contract already does and invariant 4 asks; each contract names the dependency versions its service is built with; a lint rule refuses a subgraph's importing the HTTP client, which success criterion SC10 of the project plan promises; the builder's definition carries the two run-log rules every brief had to repeat; the foundation's specification has the change log of its build; `repository-layout.md` describes the tree as it is; and the descriptions of #2 and #5 say what was merged unfinished and which pull request finished it. Two test names of accounts that say more than the code does are made true to it (D-6). **No code changes beyond the lint configuration; no flaw is touched; no assertion changes.**
 
 ---
 
@@ -54,7 +54,7 @@ One pull request.
 
 ### Strict scope constraint
 
-Every file this deliverable changes is `apps/*/package.json`, `pnpm-lock.yaml`, `tests/expected-audit.json` (by command only), `libs/testing/src/graphql.ts`, `libs/testing/src/graphql.spec.ts`, `.oxlintrc.json`, `.zcode/agents/service-builder.md`, `.zazz/specifications/001-foundation.md`, `.zazz/specifications/003b-cleanup.md`, `.zazz/specifications/README.md`, `.zazz/architecture/repository-layout.md`, `.zazz/project/services/{accounts,trading,gateway}.md`, or — outside the repository — the description of pull request #2 and of #5. Anything else stops the work.
+Every file this deliverable changes is `apps/*/package.json`, `pnpm-lock.yaml`, `tests/expected-audit.json` (by command only), `libs/testing/src/graphql.ts`, `libs/testing/src/graphql.spec.ts`, `apps/accounts/test/scenarios/auth.int-spec.ts` and `apps/accounts/test/scenarios/proto-re-res.int-spec.ts` (one test name each, D-6), `.oxlintrc.json`, `.zcode/agents/service-builder.md`, `.zazz/specifications/001-foundation.md`, `.zazz/specifications/003b-cleanup.md`, `.zazz/specifications/README.md`, `.zazz/architecture/repository-layout.md`, `.zazz/project/services/{accounts,trading,gateway}.md`, or — outside the repository — the description of pull request #2 and of #5. Anything else stops the work.
 
 ### In scope
 
@@ -65,6 +65,7 @@ Every file this deliverable changes is `apps/*/package.json`, `pnpm-lock.yaml`, 
 | `.oxlintrc.json` | modified | SC10's rule: a subgraph does not import `@zazzles/exchange-http2`, nor another service's package (AC3) |
 | `.zcode/agents/service-builder.md` | modified | The two run-log rules (AC4) |
 | `libs/testing/src/graphql.ts`, `libs/testing/src/graphql.spec.ts` | modified, new | `graphql()` returns the HTTP status its type declares, with the test that fails before (D-4, AC11) |
+| `apps/accounts/test/scenarios/auth.int-spec.ts`, `apps/accounts/test/scenarios/proto-re-res.int-spec.ts` | modified | One test name in each, made true to the code; no assertion changes (D-6, AC12) |
 | `.zazz/project/services/accounts.md`, `trading.md`, `gateway.md` | modified | Their counts as built and what they left out; their dependency versions as built (AC5) |
 | `.zazz/specifications/001-foundation.md` | modified | The change log of the build (AC6) |
 | `.zazz/architecture/repository-layout.md` | modified | The tree as it is (AC7) |
@@ -75,7 +76,7 @@ Every file this deliverable changes is `apps/*/package.json`, `pnpm-lock.yaml`, 
 
 - `docs/setup-and-testing.md`, `README.md`, `docs/*.md`: the release step, which runs every command from a clean clone and writes what it printed.
 - `docs/vulnerabilities/**` and `dependencies.md`: the documentation pass (#9).
-- Every file of a service's code or tests, `libs/`, `scripts/`, `catalog/`, the two scenario snapshots, `postman/`.
+- Every file of a service's code or tests but the two names of D-6; the rest of `libs/`; `scripts/`, `catalog/`, the two scenario snapshots, `postman/`.
 - The package scope `@zazzles/exchange-*`: open with the Project Owner (open issue 5 of the handoff).
 - The gateway contract's section 3 (the public scope): corrected on #6 (`af1b003`).
 
@@ -113,6 +114,17 @@ Every file this deliverable changes is `apps/*/package.json`, `pnpm-lock.yaml`, 
 
 **Why.** Invariant 9: its numbers can be replaced only by a run's, and the run that counts is the one from a clean clone that the release step makes. Writing them twice is a command run twice for one line.
 
+### D-6 — Two test names of accounts are made true to the code; nothing else in them changes
+
+**Decision.** One line in each of two files of accounts, the name of one test:
+
+- `apps/accounts/test/scenarios/auth.int-spec.ts`, the test named "sessionInfo refuses the same token: JwtModule is configured the same way": it is named "sessionInfo refuses the same token: the algorithm is pinned", as its twin above it is.
+- `apps/accounts/test/scenarios/proto-re-res.int-spec.ts`, the test named "PUT /internal/profile refuses it too, with a character allowlist and no regex": it is named "PUT /internal/profile refuses it too, with a linear pattern and a length cap", as its twin above it is.
+
+No assertion, no fixture and no line of code changes.
+
+**Why.** Finding 9 of the documentation pass: `sessionInfo` (`apps/accounts/src/auth/auth.resolver.ts`) has no `JwtModule` of its own — it is reached through the global authentication guard, whose verifier pins `algorithms: ['HS256']` (`libs/internal-auth/src/token-verifier.ts`); and the DTO of `PUT /internal/profile` uses `@Matches(/^[a-zA-Z0-9_ ]{1,80}$/)` (`apps/accounts/src/profile/profile.controller.ts`), which is a regular expression — a linear one, with no nested quantifier, so "no regex" is not what the code holds. In both the code is right and the modules of the documentation pass describe it; only the names are loose. A name that gives the wrong reason teaches the wrong thing about why the counterpart holds. The third name the finding could have named — "sessionInfo refuses it too, from the same configured JwtModule" (`auth.int-spec.ts`, CRYPTO-003) — stays: the `JwtModule` is the internal-auth library's (`libs/internal-auth/src/auth.module.ts`), and that name is true.
+
 ---
 
 ## 5. Agent implementation rules
@@ -142,6 +154,7 @@ Commit and push to `phase-2-cleanup` only; never merge, never touch another bran
 - **AC9 — Scope.** `git diff abead16..HEAD --name-only` lists only the paths of section 3. `tests/expected-hashes.json` and `tests/expected-scanner-findings.json` are unchanged. Verified by that command.
 - **AC10 — Clean.** `pnpm lint` (0 warnings), `pnpm format:check`, `pnpm test`: each exit 0 on the tip. Verified by each exit code.
 - **AC11 — `graphql()` returns its status.** A unit test in `libs/testing/src/graphql.spec.ts` fails before the change (`status` is `undefined`) and passes after; every service's suite is unchanged by it (AC2). Verified by the test run before and after, both in the run log.
+- **AC12 — The two test names say what the code does.** `apps/accounts/test/scenarios/auth.int-spec.ts` and `apps/accounts/test/scenarios/proto-re-res.int-spec.ts` each hold one test name as D-6 gives it; `git diff abead16..HEAD -- <the two files>` shows one changed line in each and no line added or removed; neither file is in `tests/expected-hashes.json`, so no snapshot moves; accounts' `test:int` exits 0 on the tree with the change, with the same number of tests as on the tree without it — both runs in the run log. Verified by that diff, by `pnpm --filter @zazzles/exchange-accounts test:int` before and after, and by reading the names against `libs/internal-auth/src/token-verifier.ts` and `apps/accounts/src/profile/profile.controller.ts`.
 
 ---
 
@@ -161,14 +174,15 @@ No new test of the repository: the rule of AC3 is the linter's, proven by breaki
 6. The three contracts (D-2): one commit each, each count from its script.
 7. `001-foundation.md`'s change log; `repository-layout.md`: one commit each.
 8. When the Lead Agent says the machine is the agent's: `pnpm build` and the four `test:int`, each exit code in the run log (AC2). If one fails, the removal that caused it is reverted in its own commit and named in the report.
-9. The descriptions of #2 and #5 (AC8).
-10. The report; "Where I stopped".
+9. The two test names (D-6): one commit, one changed line in each file; accounts' `test:int` before it and after it, each exit code and test count in the run log (AC12).
+10. The descriptions of #2 and #5 (AC8).
+11. The report; "Where I stopped".
 
 ---
 
 ## 9. Definition of done
 
-- [ ] AC1 to AC11 verified, each with what verifies it.
+- [ ] AC1 to AC12 verified, each with what verifies it.
 - [ ] The four services' `test:int` exit 0 on the tip, each exit code in the run log.
 - [ ] `git diff abead16..HEAD --name-only` lists only the paths of section 3.
 - [ ] The report written; the run log current.
@@ -195,7 +209,7 @@ You are the Contributor Agent of .zazz/specifications/003b-cleanup.md of vuln-ne
 Worktree: /Users/michael/Dev/zazzcode/vuln-nestjs-wt/cleanup — every command and file path is inside it.
 Branch: phase-2-cleanup. Commit and push there only. Never merge, never touch another branch or worktree.
 Specification: .zazz/specifications/003b-cleanup.md. Read AGENTS.md, then the specification whole.
-You change no file of a service's code or tests, no pin, no snapshot by hand; the one library file you change is libs/testing/src/graphql.ts, with its test.
+You change no file of a service's code or tests but the two test names of D-6; no pin, no snapshot by hand; the one library file you change is libs/testing/src/graphql.ts, with its test.
 The lab's ports are not yours until the lead says so: do everything that needs no port first; run the four services' test:int only on the lead's word.
 One slice, one commit, one push. Before every push: pnpm lint (read its summary line), pnpm format:check, pnpm test, and pnpm audit:check once a manifest changed; each exit code read.
 Your run log is .zazz/ephemeral/003b-cleanup-run-log.md: append-only, a line at every event, its time from date in the same command.
@@ -206,7 +220,7 @@ Before you stop, for any reason: commit and push everything, and append "Where I
 
 ## 13. Implementation and review changes
 
-- No changes recorded.
+- 2026-11-28 — **Scope amendment, by the Lead Agent, before any work of the build.** Finding 9 of the documentation pass (its report is `.zazz/ephemeral/003a-docs-report.md` in the worktree of pull request #9): two test names of accounts say more than the code does. Added D-6 and AC12; section 3 gains the two files, one test name each; section 8 gains its step 9. No assertion and no line of code changes. Routed to this deliverable by the Lead Agent's handoff of 2026-11-28 ("the two names only, with the accounts suite re-run"), under the Project Owner's instruction of 2026-11-28 to complete the implementation, testing and documentation of VCX; the Project Owner sees it in the pull request and may set it aside.
 
 ---
 
