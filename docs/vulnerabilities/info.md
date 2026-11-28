@@ -4,6 +4,11 @@ Two weaknesses that hand out what an operator alone should read. The legacy toke
 
 The `accounts` reproduction runs against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults), with the lab's own output as the log to read. `INFO-002` was reproduced on 2026-11-27 against the gateway alone on `127.0.0.1:4400`, with stand-ins for the three subgraphs and the trading service unreachable, which is the failure its three pages answer. Each counterpart's claim is scoped: this operation, receiving the identical input, keeps the detail out of the answer or the log for the reason given. Nothing here says any operation is secure in general.
 
+## Contents
+
+- [INFO-001 — the password and the token reach the log](#info-001)
+- [INFO-002 — the public diagnostics page answers a failure in full](#info-002)
+
 <a id="info-001"></a>
 ## INFO-001 — the password and the token reach the log
 

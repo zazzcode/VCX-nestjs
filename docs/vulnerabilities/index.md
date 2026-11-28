@@ -2,6 +2,17 @@
 
 **Status: built.** Every scenario the [service specifications](../../.zazz/project/services/README.md) designed is in the code, and this page is the table of all 77, each with a link to its write-up. The eight vulnerable dependency pins carry no ID of their own in the catalogue; they are in [dependencies.md](dependencies.md).
 
+## Contents
+
+- [What a scenario is](#what-a-scenario-is)
+- [Families](#families)
+- [Safe and vulnerable](#safe-and-vulnerable)
+- [How each scenario is documented](#how-each-scenario-is-documented)
+- [The scenarios](#the-scenarios)
+- [Vulnerable dependencies](#vulnerable-dependencies)
+- [Scoring a scanner](#scoring-a-scanner)
+- [Safety](#safety)
+
 ## What a scenario is
 
 One deliberate weakness. Each has:

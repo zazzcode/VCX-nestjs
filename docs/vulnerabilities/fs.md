@@ -4,6 +4,13 @@ Four weaknesses of file routes that trust a name. Three are the old console's do
 
 The `accounts` reproductions run against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults); the launcher runs the services from the repository root, so a name with no `..` already reaches the repository. The `trading` one was run on 2026-11-27 against the service alone on `127.0.0.1:4202`, through its HTTP/1.1 relay on `127.0.0.1:4212` (`$URL`, `http://127.0.0.1:3202` on the defaults). `$ALICE` and `$A` are both Alice's token: the accounts commands as their builder ran them use the one, the trading commands the other. Each counterpart's claim is scoped: this route, receiving the identical input, keeps the file where it belongs for the reason given. Nothing here says any file route is secure in general.
 
+## Contents
+
+- [FS-001 — the file name is the path](#fs-001)
+- [FS-002 — the upload is stored under its own name](#fs-002)
+- [FS-003 — any type accepted, HTML included](#fs-003)
+- [FS-004 — path traversal in a report download](#fs-004)
+
 <a id="fs-001"></a>
 ## FS-001 — the file name is the path
 

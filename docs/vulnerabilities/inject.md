@@ -4,6 +4,11 @@ Two weaknesses that write a caller's string into something a machine parses. An 
 
 The `trading` reproduction was run on 2026-11-27 against the service alone on `127.0.0.1:4202`, through the HTTP/1.1 relay on `127.0.0.1:4212` (`$URL`, `http://127.0.0.1:3202` on the defaults), with Alice's token in `$A`; the `notifications` one the same day, against the service alone on `127.0.0.1:3103`, with `$A` Alice's token. Each counterpart's claim is scoped: this operation, receiving the identical input, keeps the string data for the reason given. Nothing here says any export or log is secure in general.
 
+## Contents
+
+- [INJECT-001 — spreadsheet-formula injection in a CSV export](#inject-001)
+- [INJECT-002 — a label that forges a log line](#inject-002)
+
 <a id="inject-001"></a>
 ## INJECT-001 — spreadsheet-formula injection in a CSV export
 
