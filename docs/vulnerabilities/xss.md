@@ -2,7 +2,7 @@
 
 Four weaknesses, each a caller's string written into an answer as markup or as a page. An announcement's body is written into an HTML page as it was stored (`notifications`, `XSS-001`). A stored upload is served inline as the type its uploader declared, and a stored display name is concatenated into the old console's page (`accounts`, `XSS-002` and `XSS-004`). The public status page of the `gateway` greets the caller with their own markup, from a scope that sets no security headers (`XSS-003`). The protected counterparts are in `apps/notifications/src/announcements/announcement-by-id.controller.ts`, `apps/notifications/src/announcements/announcement-page.controller.ts`, `apps/accounts/src/documents/documents.controller.ts`, `apps/accounts/src/admin/admin.controller.ts` and `apps/gateway/src/status/status.controller.ts`.
 
-The `accounts` reproductions run against the accounts relay, `RELAY` (`http://127.0.0.1:4111` on the builder's port set; `3201` on the defaults). `XSS-001` was reproduced on 2026-11-27 against the service alone on `127.0.0.1:3103`, and `XSS-003` the same day against the gateway alone on `127.0.0.1:4400`, with stand-ins for the three subgraphs. Each counterpart's claim is scoped: this operation, receiving the identical input, keeps the string out of the reader's DOM for the reason given. Nothing here says any page is secure in general.
+The `accounts` reproductions run against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults), with `$ALICE` Alice's token and `$ADMIN` the administrator's. `XSS-001` was reproduced on 2026-11-27 against the service alone on `127.0.0.1:3103`, and `XSS-003` the same day against the gateway alone on `127.0.0.1:4400`, with stand-ins for the three subgraphs. Each counterpart's claim is scoped: this operation, receiving the identical input, keeps the string out of the reader's DOM for the reason given. Nothing here says any page is secure in general.
 
 <a id="xss-001"></a>
 ## XSS-001 — an announcement page that serves script
@@ -10,14 +10,13 @@ The `accounts` reproductions run against the accounts relay, `RELAY` (`http://12
 <a id="xss-001-agent"></a>
 ### XSS-001 — agent reference
 
-- **Scenario:** XSS-001, script in an announcement page.
 - **Source:** `apps/notifications/src/announcements/announcement-html.controller.ts`
 - **Operation:** `GET /internal/announcements/:id/html` (gateway: `GET /api/v1/announcements/:id.html`), REST, public.
 - **Sink:** `response.render('announcement-html', { body })`, whose template writes the body with `<%- %>` — unescaped — and no content security policy.
 - **Flow:** `stored body → AnnouncementHtmlController.html → res.render → <%- body %> → text/html to any reader`.
 - **Counterparts:** `apps/notifications/src/announcements/announcement-by-id.controller.ts` (JSON, `nosniff`), `apps/notifications/src/announcements/announcement-page.controller.ts` (escaped, with a policy).
 - **Tests:** `apps/notifications/test/scenarios/xss.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report stored caller text written into an HTML response unescaped.
+- **Expected finding:** CWE-79, SAST, on `apps/notifications/src/announcements/announcement-html.controller.ts`. A SAST tool must report stored caller text written into an HTML response unescaped. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="xss-001-student"></a>
 ### XSS-001 — student guide
@@ -79,9 +78,9 @@ Repeater and read the page.
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input:
 the body that executes as markup on the first is a JSON value on the second
-and escaped text on the third, where the policy would refuse a script even
-if one slipped through. The claim is not that the policy makes every page
-safe; only that this stored script reaches no reader's DOM through them.
+and escaped text on the third, where for this payload the policy is a second
+refusal. The claim is not that the policy makes every page safe; only that
+this stored script reaches no reader's DOM through them.
 
 <a id="xss-001-tests"></a>
 ### XSS-001 — tests
@@ -106,14 +105,13 @@ The collection `postman/notifications/vuln-nestjs.notifications.postman_collecti
 <a id="xss-002-agent"></a>
 ### XSS-002 — agent reference
 
-| | |
-| --- | --- |
-| Operation | REST `GET /internal/documents/file/:name/view` |
-| Sink | The stored bytes served inline with the content type the record carries, in `apps/accounts/src/legacy/legacy-documents.controller.ts` |
-| Flow | the FS-003 upload (`marker.html`, `text/html`) → served inline as `text/html` → the script runs on the service's origin in the administrator's browser |
-| Counterparts | `apps/accounts/src/documents/documents.controller.ts` (`:id/view`: an attachment with `nosniff`; `:id/image`: images only) |
-| Tests | `apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts` |
-| Expected finding | Yes, CWE-79, SAST |
+- **Source:** `apps/accounts/src/legacy/legacy-documents.controller.ts`
+- **Operation:** REST `GET /internal/documents/file/:name/view`
+- **Sink:** The stored bytes served inline with the content type the record carries, in `apps/accounts/src/legacy/legacy-documents.controller.ts`
+- **Flow:** the FS-003 upload (`marker.html`, `text/html`) → served inline as `text/html` → the script runs on the service's origin in the administrator's browser
+- **Counterparts:** `apps/accounts/src/documents/documents.controller.ts` (`:id/view`: an attachment with `nosniff`; `:id/image`: images only)
+- **Tests:** `apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts`
+- **Expected finding:** CWE-79, SAST, on `apps/accounts/src/legacy/legacy-documents.controller.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="xss-002-student"></a>
 ### XSS-002 — student guide
@@ -146,11 +144,11 @@ $ curl -s -o /dev/null -w '%{http_code}\n' $RELAY/internal/documents/<id>/image 
 <a id="xss-002-safe"></a>
 ### XSS-002 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `file/:name/view` (vulnerable) | The bytes go out inline, typed by the record the uploader wrote |
-| `:id/view` (protected) | An attachment with `nosniff`: downloaded, not rendered |
-| `:id/image` (protected) | Images only — an HTML document is a 415 |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `file/:name/view` | The bytes go out inline, typed by the record the uploader wrote |
+| Counterpart 1 | `:id/view` | An attachment with `nosniff`: downloaded, not rendered |
+| Counterpart 2 | `:id/image` | Images only — an HTML document is a 415 |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the same stored HTML upload that is served inline as `text/html` by the name route is served by id as an attachment with `nosniff`, which a browser downloads and does not render, and is refused by the image route, 415, which serves images only. The claim is not that an attachment or an image route is harmless in every browser; only that this document runs as no page through them.
 
@@ -173,7 +171,7 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 - **Flow:** `?name=<img onerror> → the greeting line → the caller's markup is the page's markup`.
 - **Counterparts:** `apps/gateway/src/status/status.controller.ts` — `GET /api/v1/status` (the same name escaped into a fixed template, a policy set by hand), `GET /api/v1/status.json` (the name as a JSON value, `nosniff`).
 - **Tests:** `apps/gateway/test/scenarios/edge.int-spec.ts` (the gateway alone, against stand-ins) and `tests/e2e/scenarios-edge.e2e-spec.ts` (the whole lab).
-- **Expected finding:** CWE-79 on the public status controller. A report on the two counterpart routes for this CWE is a false positive.
+- **Expected finding:** CWE-79, SAST, on `apps/gateway/src/public-api/public-status.controller.ts`. A report on the two counterpart routes for this CWE is a false positive.
 
 <a id="xss-003-student"></a>
 ### XSS-003 — student guide
@@ -232,11 +230,11 @@ proxy.
 <a id="xss-003-safe"></a>
 ### XSS-003 — vulnerable and protected
 
-| | What it does with the same `name` | Why that holds |
-| --- | --- | --- |
-| `public/status` (vulnerable) | Writes it into the greeting unescaped, as `text/html`, no policy | The template interpolates the caller's markup into the page |
-| `status` (protected) | Escapes it — `<` becomes `&lt;`, quotes become entities — behind `content-security-policy: default-src 'self'` and `x-frame-options: DENY` | The name is data in a fixed template, and the policy would refuse a script even if one slipped through |
-| `status.json` (protected) | Answers it as a JSON value with `nosniff` | JSON is not a document to run markup in, and `nosniff` keeps a browser from reading it as one |
+| | Operation | What it does with the same `name` | Why that holds |
+| --- | --- | --- | --- |
+| Vulnerable | `public/status` | Writes it into the greeting unescaped, as `text/html`, no policy | The template interpolates the caller's markup into the page |
+| Counterpart 1 | `status` | Escapes it — `<` becomes `&lt;`, quotes become entities — behind `content-security-policy: default-src 'self'` and `x-frame-options: DENY` | The name is data in a fixed template, and for this payload the policy is a second refusal |
+| Counterpart 2 | `status.json` | Answers it as a JSON value with `nosniff` | JSON is not a document to run markup in, and `nosniff` keeps a browser from reading it as one |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the
 `name` that is markup on the first route is escaped text on the second and a
@@ -261,14 +259,13 @@ why each was refused.
 <a id="xss-004-agent"></a>
 ### XSS-004 — agent reference
 
-| | |
-| --- | --- |
-| Operation | REST `GET /internal/admin/users-html` |
-| Sink | Stored display names concatenated into HTML unescaped, in `apps/accounts/src/legacy/admin-html.controller.ts` |
-| Flow | a display name carrying `<script>` is stored (the raw-body profile route accepts it) → the console's page renders it as markup |
-| Counterparts | `apps/accounts/src/admin/admin.controller.ts` (`GET /internal/admin/users`: JSON with `nosniff`; `GET /internal/admin/directory`: a fixed template, escaped, CSP) |
-| Tests | `apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts` |
-| Expected finding | Yes, CWE-79, SAST |
+- **Source:** `apps/accounts/src/legacy/admin-html.controller.ts`
+- **Operation:** REST `GET /internal/admin/users-html`
+- **Sink:** Stored display names concatenated into HTML unescaped, in `apps/accounts/src/legacy/admin-html.controller.ts`
+- **Flow:** a display name carrying `<script>` is stored (the raw-body profile route accepts it) → the console's page renders it as markup
+- **Counterparts:** `apps/accounts/src/admin/admin.controller.ts` (`GET /internal/admin/users`: JSON with `nosniff`; `GET /internal/admin/directory`: a fixed template, escaped, CSP)
+- **Tests:** `apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts`
+- **Expected finding:** CWE-79, SAST, on `apps/accounts/src/legacy/admin-html.controller.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="xss-004-student"></a>
 ### XSS-004 — student guide
@@ -300,11 +297,11 @@ And the directory page's CSP allows nothing: `default-src 'none'; style-src 'non
 <a id="xss-004-safe"></a>
 ### XSS-004 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `users-html` (vulnerable) | Every stored value goes into the page as it is stored |
-| `GET /internal/admin/users` (protected) | The names are data in JSON, and `nosniff` says the browser may not read the answer as a page |
-| `GET /internal/admin/directory` (protected) | A fixed template escapes every value, and the page's CSP allows no script |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `users-html` | Every stored value goes into the page as it is stored |
+| Counterpart 1 | `GET /internal/admin/users` | The names are data in JSON, and `nosniff` says the browser may not read the answer as a page |
+| Counterpart 2 | `GET /internal/admin/directory` | A fixed template escapes every value, and the page's CSP allows no script |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the same stored display name that renders as script in the users-html page is a value in JSON with `nosniff` on the users route, and is escaped by the fixed template of the directory page, whose policy allows no script. The claim is not that escaping or a policy makes every page safe; only that this name reaches no DOM as markup through them.
 
