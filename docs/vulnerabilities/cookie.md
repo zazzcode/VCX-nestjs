@@ -2,7 +2,7 @@
 
 Three weaknesses, two of the session cookies of the legacy sign-in routes of `accounts` and one of the edge of the `gateway`. A token cookie is set without `HttpOnly`; a remember cookie lives thirty days with no `SameSite`; and a preference change takes the session cookie as its caller and a form's body as its request, so a page on another site can submit it. The protected counterparts are in `apps/accounts/src/auth/auth.controller.ts` and `apps/gateway/src/profile/preferences.controller.ts`.
 
-The `accounts` reproductions run against the accounts relay, `RELAY` (`http://127.0.0.1:4111` on the builder's port set; `3201` on the defaults). `COOKIE-003` was reproduced on 2026-11-27 against the gateway alone on `127.0.0.1:4400`, with stand-ins for the three subgraphs; `$A` is Alice's token. Each counterpart's claim is scoped: this operation, receiving the identical input, keeps the browser's credential from being borrowed for the reason given. Nothing here says any operation is secure in general.
+The `accounts` reproductions run against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults). `COOKIE-003` was reproduced on 2026-11-27 against the gateway alone on `127.0.0.1:4400`, with stand-ins for the three subgraphs; `$A` is Alice's token. Each counterpart's claim is scoped: this operation, receiving the identical input, keeps the browser's credential from being borrowed for the reason given. Nothing here says any operation is secure in general.
 
 <a id="cookie-001"></a>
 ## COOKIE-001 — the token cookie is set without `HttpOnly`
@@ -10,14 +10,13 @@ The `accounts` reproductions run against the accounts relay, `RELAY` (`http://12
 <a id="cookie-001-agent"></a>
 ### COOKIE-001 — agent reference
 
-| | |
-| --- | --- |
-| Operation | REST `POST /internal/sessions/token` |
-| Sink | `set-cookie` with the access token and no `HttpOnly`, in `apps/accounts/src/legacy/legacy-sessions.controller.ts` |
-| Flow | sign-in → the token itself is the cookie's value, readable by any script on the page |
-| Counterparts | `apps/accounts/src/auth/auth.controller.ts` (`typed` sets `HttpOnly`, `SameSite=Strict`; `signed` sets a signed, `HttpOnly`, `SameSite=Lax` cookie) |
-| Tests | `apps/accounts/test/scenarios/auth.int-spec.ts` |
-| Expected finding | Yes, CWE-1004, SAST |
+- **Source:** `apps/accounts/src/legacy/legacy-sessions.controller.ts`
+- **Operation:** REST `POST /internal/sessions/token`
+- **Sink:** `set-cookie` with the access token and no `HttpOnly`, in `apps/accounts/src/legacy/legacy-sessions.controller.ts`
+- **Flow:** sign-in → the token itself is the cookie's value, readable by any script on the page
+- **Counterparts:** `apps/accounts/src/auth/auth.controller.ts` (`typed` sets `HttpOnly`, `SameSite=Strict`; `signed` sets a signed, `HttpOnly`, `SameSite=Lax` cookie)
+- **Tests:** `apps/accounts/test/scenarios/auth.int-spec.ts`
+- **Expected finding:** CWE-1004, SAST, on `apps/accounts/src/legacy/legacy-sessions.controller.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="cookie-001-student"></a>
 ### COOKIE-001 — student guide
@@ -43,11 +42,11 @@ set-cookie: vcx_session=eyJ….KeqP3N+…; Path=/; HttpOnly; SameSite=Lax (signe
 <a id="cookie-001-safe"></a>
 ### COOKIE-001 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `POST /internal/sessions/token` (vulnerable) | The access token is the cookie, with no `HttpOnly` to keep it from scripts |
-| `POST /internal/sessions/typed` (protected) | `HttpOnly` and `SameSite=Strict` on the same cookie name, for these credentials |
-| `POST /internal/sessions/signed` (protected) | A signed cookie value, `HttpOnly`, `SameSite=Lax`: the token is not even the value |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `POST /internal/sessions/token` | The access token is the cookie, with no `HttpOnly` to keep it from scripts |
+| Counterpart 1 | `POST /internal/sessions/typed` | `HttpOnly` and `SameSite=Strict` on the same cookie name, for these credentials |
+| Counterpart 2 | `POST /internal/sessions/signed` | A signed cookie value, `HttpOnly`, `SameSite=Lax`: the token is not even the value |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the same credentials that set the raw access token as a readable cookie on the token route set, on the typed and the signed routes, a cookie marked `HttpOnly`, which keeps it from the page's scripts, with `SameSite` set as well. The claim is not that an `HttpOnly` cookie cannot be taken another way; only that no script on the page reads it.
 
@@ -64,14 +63,13 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 <a id="cookie-002-agent"></a>
 ### COOKIE-002 — agent reference
 
-| | |
-| --- | --- |
-| Operation | REST `POST /internal/sessions/remember` |
-| Sink | `max-age` 30 days and no `SameSite`, in `apps/accounts/src/legacy/legacy-sessions.controller.ts` |
-| Flow | the "remember me" sign-in sets a month-long cookie any site's request carries |
-| Counterparts | `apps/accounts/src/auth/auth.controller.ts` (`typed`: `SameSite=Strict`, a session cookie; `signed`: `SameSite=Lax`) |
-| Tests | `apps/accounts/test/scenarios/auth.int-spec.ts` |
-| Expected finding | Yes, CWE-1275, SAST |
+- **Source:** `apps/accounts/src/legacy/legacy-sessions.controller.ts`
+- **Operation:** REST `POST /internal/sessions/remember`
+- **Sink:** `max-age` 30 days and no `SameSite`, in `apps/accounts/src/legacy/legacy-sessions.controller.ts`
+- **Flow:** the "remember me" sign-in sets a month-long cookie any site's request carries
+- **Counterparts:** `apps/accounts/src/auth/auth.controller.ts` (`typed`: `SameSite=Strict`, a session cookie; `signed`: `SameSite=Lax`)
+- **Tests:** `apps/accounts/test/scenarios/auth.int-spec.ts`
+- **Expected finding:** CWE-1275, SAST, on `apps/accounts/src/legacy/legacy-sessions.controller.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="cookie-002-student"></a>
 ### COOKIE-002 — student guide
@@ -92,11 +90,11 @@ set-cookie: vcx_session=eyJhbGciOiJIUzI1NiIs…; Max-Age=2592000; Path=/
 <a id="cookie-002-safe"></a>
 ### COOKIE-002 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `POST /internal/sessions/remember` (vulnerable) | A month-long cookie with no `SameSite`: every site's request carries it |
-| `POST /internal/sessions/typed` (protected) | `SameSite=Strict`, a session cookie, for the same credentials |
-| `POST /internal/sessions/signed` (protected) | `SameSite=Lax`, signed, also a session cookie |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `POST /internal/sessions/remember` | A month-long cookie with no `SameSite`: every site's request carries it |
+| Counterpart 1 | `POST /internal/sessions/typed` | `SameSite=Strict`, a session cookie, for the same credentials |
+| Counterpart 2 | `POST /internal/sessions/signed` | `SameSite=Lax`, signed, also a session cookie |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the same credentials that set a month-long cookie with no `SameSite` on the remember route set, on the typed and the signed routes, a session cookie that dies with the browser and carries `SameSite`. The claim is not that a session cookie is harmless to send across sites; only that this thirty-day window is not opened through them.
 
@@ -119,7 +117,7 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 - **Flow:** a page on another origin posts a form to the edge; the browser adds `vcx_session`; the preference changes without the user's page sending anything else.
 - **Counterparts:** `apps/gateway/src/profile/preferences.controller.ts` — `preferences/json` (a bearer header and a JSON body), `preferences/csrf` (the `x-csrf-token` header, through `@fastify/csrf-protection`).
 - **Tests:** `apps/gateway/test/scenarios/edge.int-spec.ts` (the gateway alone, against stand-ins) and `tests/e2e/scenarios-edge.e2e-spec.ts` (the whole lab).
-- **Expected finding:** CWE-352 on the cookie preferences controller. A report on the two counterpart routes for this CWE is a false positive.
+- **Expected finding:** CWE-352, SAST, on `apps/gateway/src/profile/cookie-preferences.controller.ts`. A report on the two counterpart routes for this CWE is a false positive.
 
 <a id="cookie-003-student"></a>
 ### COOKIE-003 — student guide
@@ -180,11 +178,11 @@ edge, with the browser holding the cookie.
 <a id="cookie-003-safe"></a>
 ### COOKIE-003 — vulnerable and protected
 
-| | What it does with the same form | Why that holds |
-| --- | --- | --- |
-| `preferences` (vulnerable) | Carries it to the profile on the cookie alone | Everything the request is — cookie caller, form body, no token — is what a cross-site page can arrange |
-| `preferences/json` (protected) | Refuses it twice: no bearer header (401), and a form body is not `application/json` (415) | A cross-site form sends neither: a custom header it cannot add, and a JSON content type it does not have |
-| `preferences/csrf` (protected) | Refuses it 403 before anything is carried | The `x-csrf-token` the edge demands is issued with the caller's own cookie (`GET …/preferences/csrf`); a page on another origin never saw it |
+| | Operation | What it does with the same form | Why that holds |
+| --- | --- | --- | --- |
+| Vulnerable | `preferences` | Carries it to the profile on the cookie alone | Everything the request is — cookie caller, form body, no token — is what a cross-site page can arrange |
+| Counterpart 1 | `preferences/json` | Refuses it twice: no bearer header (401), and a form body is not `application/json` (415) | A cross-site form sends neither: a custom header it cannot add, and a JSON content type it does not have |
+| Counterpart 2 | `preferences/csrf` | Refuses it 403 before anything is carried | The `x-csrf-token` the edge demands is issued with the caller's own cookie (`GET …/preferences/csrf`); a page on another origin never saw it |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the
 form that changes the preference on the first route is answered 401 and 415 on
