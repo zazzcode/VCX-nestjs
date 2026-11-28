@@ -29,7 +29,7 @@ Severity is the advisory's own rating. "Fixed in" is the first version without t
 
 The audit returns three of the four for 8.5.1: GHSA-8cf7-32gw-wr33, GHSA-hjrf-2m68-5959 and GHSA-qwph-4952-7xr6. GHSA-27h2-hvpr-p74q is the database's and is not returned; the answer key has three.
 
-**Control:** `jsonwebtoken` 9.0.3, which `@nestjs/jwt` 12.0.5 brings into every workspace, `accounts` included, beside the pin. The safe guard of every service verifies through it. No advisory.
+**Control:** `jsonwebtoken` 9.0.3, which `@nestjs/jwt` 12.0.5 brings into every workspace, `accounts` included, beside the pin. The authentication guard of every service — the mechanism of the protected counterparts that refuse a forged token — verifies through it. No advisory.
 
 ### SCA-002 — `lodash` 4.17.20 in `apps/accounts`
 
