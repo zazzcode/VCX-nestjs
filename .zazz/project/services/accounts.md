@@ -3,6 +3,26 @@
 **Adapter:** Fastify, HTTP/2 on `127.0.0.1:3101` · **Store:** MongoDB, database `vcx_accounts`
 **Status:** design agreed with the Project Owner on 2026-11-26. Ready to build.
 
+## Contents
+
+- [1. What it owns](#1-what-it-owns)
+- [2. Data](#2-data)
+- [3. Fake data](#3-fake-data)
+- [4. API](#4-api)
+  - [GraphQL types](#graphql-types)
+  - [GraphQL operations](#graphql-operations)
+  - [REST endpoints](#rest-endpoints)
+- [5. Scenarios](#5-scenarios)
+  - [`AUTH` — authentication and sessions](#auth--authentication-and-sessions)
+  - [`CRYPTO` — cryptographic failures](#crypto--cryptographic-failures)
+  - [`ACCESS` — authorization](#access--authorization)
+  - [`MONGO` — NoSQL operator injection](#mongo--nosql-operator-injection)
+  - [`PROTO` — prototype pollution](#proto--prototype-pollution)
+  - [`FS` — files, and `XSS` — cross-site scripting](#fs--files-and-xss--cross-site-scripting)
+  - [`SSRF`, `COOKIE`, `DESER`, `RE`, `RES`, `INFO`, `GQL`](#ssrf-cookie-deser-re-res-info-gql)
+- [6. API tests](#6-api-tests)
+- [7. Out of scope](#7-out-of-scope)
+
 ## 1. What it owns
 
 Users, passwords, sign-in, sessions, profile, preferences and uploaded documents. It owns the `User` entity of the federated graph. It does not own money: wallets, deposits and orders are in [`trading`](trading.md).

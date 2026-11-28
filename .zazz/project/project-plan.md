@@ -5,6 +5,24 @@
 **Written:** 2026-11-26 (Phase 0)
 **Status:** reviewed by the Project Owner on 2026-11-26. The design and the services are approved. Revised the same day: services no longer call each other, and every service has a [specification](services/README.md)
 
+## Contents
+
+- [1. Objective](#1-objective)
+- [2. Background](#2-background)
+- [3. Goals and non-goals](#3-goals-and-non-goals)
+  - [Goals](#goals)
+  - [Non-goals](#non-goals)
+- [4. Success criteria](#4-success-criteria)
+- [5. Constraints and assumptions](#5-constraints-and-assumptions)
+  - [Constraints given by the Project Owner](#constraints-given-by-the-project-owner)
+  - [Assumptions made in this plan](#assumptions-made-in-this-plan)
+- [6. The solution in one page](#6-the-solution-in-one-page)
+- [7. Build order](#7-build-order)
+  - [Milestones](#milestones)
+- [8. Branch and PR workflow](#8-branch-and-pr-workflow)
+- [9. Risks and mitigations](#9-risks-and-mitigations)
+- [10. Open questions](#10-open-questions)
+
 ## 1. Objective
 
 Build a deliberately vulnerable NestJS application that a vulnerability scanner can be measured against. It must behave like real software — a fake cryptocurrency exchange with several services — so that the weaknesses sit where scanners meet them in practice, and every weakness must be labelled so a scanner's report can be scored.

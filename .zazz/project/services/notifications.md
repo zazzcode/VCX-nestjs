@@ -3,6 +3,24 @@
 **Adapter:** Express, HTTP/1.1 on `127.0.0.1:3103` · **Store:** SQLite in memory, database `vcx_notifications`
 **Status:** design agreed with the Project Owner on 2026-11-26. Ready to build.
 
+## Contents
+
+- [1. What it owns](#1-what-it-owns)
+- [2. Data](#2-data)
+  - [How an alert is delivered](#how-an-alert-is-delivered)
+- [3. Fake data](#3-fake-data)
+- [4. API](#4-api)
+  - [GraphQL types](#graphql-types)
+  - [GraphQL operations](#graphql-operations)
+  - [REST endpoints](#rest-endpoints)
+- [5. Scenarios](#5-scenarios)
+  - [`SSRF` — server-side request forgery](#ssrf--server-side-request-forgery)
+  - [`OS` — command and argument injection](#os--command-and-argument-injection)
+  - [`DESER` — code and template injection](#deser--code-and-template-injection)
+  - [`XSS`, `PROTO`, `INJECT`, `ACCESS`](#xss-proto-inject-access)
+- [6. API tests](#6-api-tests)
+- [7. Out of scope](#7-out-of-scope)
+
 ## 1. What it owns
 
 Price alerts, the deliveries they cause, the webhook settings of a user, and announcements. It adds `alerts`, `deliveries`, `webhookUrl` and `notificationSettings` to the `User` entity owned by [`accounts`](accounts.md).

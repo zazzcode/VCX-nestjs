@@ -6,6 +6,26 @@ The design of each scenario — the vulnerable operation, its sink, and its prot
 
 IDs are final in the design. They become permanent when a scenario ships and gets its entry in `catalog/catalog.json`.
 
+## Contents
+
+- [Conventions](#conventions)
+- [Families](#families)
+- [`AUTH` — accounts](#auth--accounts)
+- [`CRYPTO` — accounts](#crypto--accounts)
+- [`ACCESS`](#access)
+- [`SQL` — trading](#sql--trading)
+- [`MONGO` — accounts](#mongo--accounts)
+- [`PROTO` — prototype pollution](#proto--prototype-pollution)
+- [`XSS` — cross-site scripting](#xss--cross-site-scripting)
+- [`FS` — files](#fs--files)
+- [`SSRF`, `OS`, `DESER`](#ssrf-os-deser)
+- [`LOGIC` — trading](#logic--trading)
+- [`GQL` — GraphQL itself](#gql--graphql-itself)
+- [`CONFIG`, `COOKIE`, `REDIR`, `INJECT`, `RE`, `RES`, `INFO`](#config-cookie-redir-inject-re-res-info)
+- [`SCA` — vulnerable dependencies](#sca--vulnerable-dependencies)
+- [What the ratio is, and where it falls short](#what-the-ratio-is-and-where-it-falls-short)
+- [Catalogue file schema](#catalogue-file-schema)
+
 ## Conventions
 
 - **ID:** `<FAMILY>-<number>`. One scenario can share an operation with another, when one operation carries two weaknesses.
