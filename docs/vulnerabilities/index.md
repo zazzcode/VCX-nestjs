@@ -31,7 +31,7 @@ One deliberate weakness. Each has:
 | `OS` | Command and argument injection | 2 | A03 | — | [os.md](os.md) |
 | `DESER` | Unsafe deserialization, `eval`, template injection | 3 | A03, A08 | — | [deser.md](deser.md) |
 | `LOGIC` | Business logic: negative amounts, races, precision | 5 | A04 | API6 | [logic.md](logic/README.md) |
-| `GQL` | GraphQL itself | 7 | A01, A05, A07 | API1, API3, API4, API6, API8, API9 | [gql.md](gql.md) |
+| `GQL` | GraphQL itself | 7 | A01, A05, A07 | API1, API3, API4, API6, API8, API9 | [gql.md](gql/README.md) |
 | `CONFIG` | Security misconfiguration | 4 | A05 | API8, API9 | [config.md](config.md) |
 | `COOKIE` | Cookie attributes and CSRF | 3 | A05 | — | [cookie.md](cookie.md) |
 | `REDIR` | Open redirect | 1 | A01 | — | [redir.md](redir.md) |
@@ -111,13 +111,13 @@ One row per scenario, by family. The ID links to the scenario's agent reference.
 | [FS-002](fs.md#fs-002-agent) | the upload is stored under its own name | `accounts` | `POST /internal/documents/legacy?name=` | `POST /internal/documents`, `POST /internal/documents/checked` | A01 |
 | [FS-003](fs.md#fs-003-agent) | any type accepted, HTML included | `accounts` | `POST /internal/documents/legacy` | `POST /internal/documents`, `POST /internal/documents/checked` | A04 |
 | [FS-004](fs.md#fs-004-agent) | path traversal in a report download | `trading` | `GET /internal/reports/files/:name` | `GET /internal/reports/:id`, `GET /internal/reports/file/:name` | A01 |
-| [GQL-001](gql.md#gql-001-agent) | introspection and the GraphiQL IDE, served to anyone | `gateway` | `introspection: true, graphiql: true (POST /graphql, GET /graphql with Accept: text/html)` | Hardened value: `introspection: false`, `graphiql: false` | A05 · API8 |
-| [GQL-002](gql.md#gql-002-agent) | no depth or complexity limit | `gateway` | `no validationRules (POST /graphql)` | Hardened value: a depth rule with a limit of 5 in `validationRules` | A05 · API4 |
-| [GQL-003](gql.md#gql-003-agent) | batched requests: many operations in one call | `gateway` | `allowBatchedHttpRequests: true (POST /graphql)` | Hardened value: `allowBatchedHttpRequests: false` | A07 · API6 |
-| [GQL-004](gql.md#gql-004-agent) | a stack trace in every error | `gateway` | `includeStacktraceInErrorResponses: true (POST /graphql)` | Hardened value: `includeStacktraceInErrorResponses: false` | A05 · API8 |
-| [GQL-005](gql.md#gql-005-agent) | the password hash is a field of the record | `accounts` | `whoAmI: UserRecord` | `me`, `user(id)` | A01 · API3 |
-| [GQL-006](gql.md#gql-006-agent) | an entity reference built from the caller's input | `trading` | `giftOrder(toUserId: ID!, input: PlaceOrderInput!)` | `placeOrder`, `User.orders` | A01 · API1 |
-| [GQL-007](gql.md#gql-007-agent) | the federation queries of the backend services answer any caller | `gateway` | `accounts and notifications ask no credential on _entities and _service; the gateway presents x-internal-token on every subgraph fetch` | The `gateway`'s subgraph data source, which presents `x-internal-token`; the GraphQL module of `trading`. Hardened value: a subgraph requires the token on `_entities` and `_service` | A05 · API9 |
+| [GQL-001](gql/GQL-001.md#gql-001-agent) | introspection and the GraphiQL IDE, served to anyone | `gateway` | `introspection: true, graphiql: true (POST /graphql, GET /graphql with Accept: text/html)` | Hardened value: `introspection: false`, `graphiql: false` | A05 · API8 |
+| [GQL-002](gql/GQL-002.md#gql-002-agent) | no depth or complexity limit | `gateway` | `no validationRules (POST /graphql)` | Hardened value: a depth rule with a limit of 5 in `validationRules` | A05 · API4 |
+| [GQL-003](gql/GQL-003.md#gql-003-agent) | batched requests: many operations in one call | `gateway` | `allowBatchedHttpRequests: true (POST /graphql)` | Hardened value: `allowBatchedHttpRequests: false` | A07 · API6 |
+| [GQL-004](gql/GQL-004.md#gql-004-agent) | a stack trace in every error | `gateway` | `includeStacktraceInErrorResponses: true (POST /graphql)` | Hardened value: `includeStacktraceInErrorResponses: false` | A05 · API8 |
+| [GQL-005](gql/GQL-005.md#gql-005-agent) | the password hash is a field of the record | `accounts` | `whoAmI: UserRecord` | `me`, `user(id)` | A01 · API3 |
+| [GQL-006](gql/GQL-006.md#gql-006-agent) | an entity reference built from the caller's input | `trading` | `giftOrder(toUserId: ID!, input: PlaceOrderInput!)` | `placeOrder`, `User.orders` | A01 · API1 |
+| [GQL-007](gql/GQL-007.md#gql-007-agent) | the federation queries of the backend services answer any caller | `gateway` | `accounts and notifications ask no credential on _entities and _service; the gateway presents x-internal-token on every subgraph fetch` | The `gateway`'s subgraph data source, which presents `x-internal-token`; the GraphQL module of `trading`. Hardened value: a subgraph requires the token on `_entities` and `_service` | A05 · API9 |
 | [INFO-001](info.md#info-001-agent) | the password and the token reach the log | `accounts` | `POST /internal/sessions/token` | `signIn`, `POST /internal/sessions/typed` | A09 · API8 |
 | [INFO-002](info.md#info-002-agent) | the public diagnostics page answers a failure in full | `gateway` | `GET /api/v1/public/diagnostics` | `GET /api/v1/markets/ticker`, `GET /api/v1/partner/ticker` | A05 · API8 |
 | [INJECT-001](inject.md#inject-001-agent) | spreadsheet-formula injection in a CSV export | `trading` | `GET /internal/reports/trades-raw.csv` | `GET /internal/reports/trades.csv`, `GET /internal/reports/trades.json` | A03 |

@@ -436,7 +436,7 @@
     "flow": "args.toUserId -> { ...order, user: { id: toUserId } }: the reference the gateway resolves is the caller's choice",
     "safeControl": "apps/trading/src/orders/place-order.resolver.ts",
     "safeControls": ["apps/trading/src/orders/orders.resolver.ts"],
-    "documentation": "docs/vulnerabilities/gql.md",
+    "documentation": "docs/vulnerabilities/gql/GQL-006.md",
     "test": "apps/trading/test/scenarios/graph.int-spec.ts",
     "expectedFinding": true
   },
@@ -703,7 +703,7 @@
     "flow": "any token -> whoAmI -> the stored passwordHash is selected and returned",
     "safeControl": "apps/accounts/src/auth/auth.resolver.ts",
     "safeControls": ["apps/accounts/src/users/users.resolver.ts"],
-    "documentation": "docs/vulnerabilities/gql.md",
+    "documentation": "docs/vulnerabilities/gql/GQL-005.md",
     "test": "apps/accounts/test/scenarios/auth.int-spec.ts",
     "expectedFinding": true
   },
@@ -1356,7 +1356,7 @@
     "source": "apps/gateway/src/graphql/graphql.module.ts",
     "flow": "any caller -> POST /graphql __schema -> the whole composed graph; any browser -> GET /graphql Accept: text/html -> the GraphiQL IDE page",
     "hardenedValue": "introspection: false and graphiql: false",
-    "documentation": "docs/vulnerabilities/gql.md",
+    "documentation": "docs/vulnerabilities/gql/GQL-001.md",
     "test": "apps/gateway/test/scenarios/gql.int-spec.ts",
     "expectedFinding": true
   },
@@ -1376,7 +1376,7 @@
     "source": "apps/gateway/src/graphql/graphql.module.ts",
     "flow": "a document nested to any depth -> no depth rule -> the planner walks me { orders { user { orders { ... } } } } without bound",
     "hardenedValue": "a depth rule with a limit of 5 in validationRules",
-    "documentation": "docs/vulnerabilities/gql.md",
+    "documentation": "docs/vulnerabilities/gql/GQL-002.md",
     "test": "apps/gateway/test/scenarios/gql.int-spec.ts",
     "expectedFinding": true
   },
@@ -1396,7 +1396,7 @@
     "source": "apps/gateway/src/graphql/graphql.module.ts",
     "flow": "a JSON array of operations -> one HTTP request -> every operation executed, answered as an array: a brute force fits in one call",
     "hardenedValue": "allowBatchedHttpRequests: false",
-    "documentation": "docs/vulnerabilities/gql.md",
+    "documentation": "docs/vulnerabilities/gql/GQL-003.md",
     "test": "apps/gateway/test/scenarios/gql.int-spec.ts",
     "expectedFinding": true
   },
@@ -1416,7 +1416,7 @@
     "source": "apps/gateway/src/graphql/graphql.module.ts",
     "flow": "an invalid document -> the error formatter -> extensions.stacktrace carries the server's frames and file paths to the client",
     "hardenedValue": "includeStacktraceInErrorResponses: false",
-    "documentation": "docs/vulnerabilities/gql.md",
+    "documentation": "docs/vulnerabilities/gql/GQL-004.md",
     "test": "apps/gateway/test/scenarios/gql.int-spec.ts",
     "expectedFinding": true
   },
@@ -1437,7 +1437,7 @@
     "flow": "a direct POST /graphql to a subgraph's own port with _entities -> no credential asked -> any user read by key, where user(id) is admin only",
     "safeControl": "apps/gateway/src/graphql/subgraph-data.source.ts",
     "hardenedValue": "a subgraph requires x-internal-token on _entities and _service: trading registers a plugin that answers both only to the service token and refuses any other caller with 403",
-    "documentation": "docs/vulnerabilities/gql.md",
+    "documentation": "docs/vulnerabilities/gql/GQL-007.md",
     "test": "tests/e2e/scenarios-graphql.e2e-spec.ts",
     "expectedFinding": true,
     "safeControls": ["apps/trading/src/graphql/graphql.module.ts"]
