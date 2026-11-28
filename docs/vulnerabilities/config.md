@@ -16,7 +16,7 @@ The reproductions were run on 2026-11-27 against the gateway alone on `127.0.0.1
 - **Flow:** a page on `http://127.0.0.1:4020` fetches the ticker with `credentials: 'include'`; the edge echoes its origin; the browser hands the answer over.
 - **Counterparts:** `apps/gateway/src/markets/markets.controller.ts` (no CORS at all), the same file's partner route (a static allowlist).
 - **Tests:** `apps/gateway/test/scenarios/config.int-spec.ts` (the gateway alone, against stand-ins) and `tests/e2e/scenarios-config.e2e-spec.ts` (the whole lab).
-- **Expected finding:** CWE-942 on `edge.ts`. A report on the two counterpart controllers for this CWE is a false positive.
+- **Expected finding:** CWE-942, SAST, on `apps/gateway/src/edge/edge.ts`. A report on the two counterpart controllers for this CWE is a false positive.
 
 <a id="config-001-student"></a>
 ### CONFIG-001 — student guide
@@ -59,10 +59,10 @@ the response headers.
 The public scope reflects; the counterparts refuse by two different
 techniques. The markets ticker serves no CORS header at all, so the browser
 refuses the cross-origin read whatever the page does — the absence of the
-mechanism is the control. The partner ticker serves CORS only for origins in
-`PARTNER_ORIGINS`: an origin not in the list is not echoed, so the browser
-refuses that origin's read. Each claim is scoped: this input, this route, this
-refusal.
+mechanism is what makes it the protected counterpart. The partner ticker
+serves CORS only for origins in `PARTNER_ORIGINS`: an origin not in the list
+is not echoed, so the browser refuses that origin's read. Each claim is
+scoped: this input, this route, this refusal.
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the origin `http://127.0.0.1:4020`, sent with the same request, is answered with no CORS header at all by the markets ticker and is not echoed by the partner ticker, so a browser refuses the cross-origin read that the public scope allows. The claim is not that the two routes are harmless to call from any page; only that this origin's page cannot read their answers.
 
@@ -89,7 +89,7 @@ and assert no CORS header is present.
 - **Flow:** the scope's hook strips the headers helmet set; the page reaches a browser with nothing that constrains what may be done with it.
 - **Counterparts:** `apps/gateway/src/lab/lab.controller.ts` (helmet's headers), `apps/gateway/src/status/status.controller.ts` (the same three headers set by hand).
 - **Tests:** `apps/gateway/test/scenarios/config.int-spec.ts` (the gateway alone, against stand-ins) and `tests/e2e/scenarios-config.e2e-spec.ts` (the whole lab).
-- **Expected finding:** CWE-693 on `edge.ts`. A report on the two counterpart controllers for this CWE is a false positive.
+- **Expected finding:** CWE-693, SAST, on `apps/gateway/src/edge/edge.ts`. A report on the two counterpart controllers for this CWE is a false positive.
 
 <a id="config-002-student"></a>
 ### CONFIG-002 — student guide
@@ -153,7 +153,7 @@ on health, the hand-set values on the status page).
 - **Flow:** no token is asked; the whole surface is read in one request.
 - **Counterparts:** `apps/gateway/src/openapi/openapi.controller.ts` (the administrator's copy, and the service token's).
 - **Tests:** `apps/gateway/test/scenarios/config.int-spec.ts` (the gateway alone, against stand-ins) and `tests/e2e/scenarios-config.e2e-spec.ts` (the whole lab).
-- **Expected finding:** CWE-200 on the docs controller. A report on the guarded copies for this CWE is a false positive.
+- **Expected finding:** CWE-200, SAST, on `apps/gateway/src/api-docs/docs.controller.ts`. A report on the guarded copies for this CWE is a false positive.
 
 <a id="config-003-student"></a>
 ### CONFIG-003 — student guide
@@ -219,7 +219,7 @@ the right one (200, same paths).
 - **Flow:** no token; the run's own secrets (`JWT_SECRET`, `INTERNAL_SERVICE_TOKEN`) and the dependency list are read in one request.
 - **Counterparts:** `apps/gateway/src/lab/lab.controller.ts` (a status, nothing else), `apps/gateway/src/diagnostics/diagnostics.controller.ts` (allowlisted keys, administrator only).
 - **Tests:** `apps/gateway/test/scenarios/config.int-spec.ts` (the gateway alone, against stand-ins) and `tests/e2e/scenarios-config.e2e-spec.ts` (the whole lab).
-- **Expected finding:** CWE-215 on the debug controller. A report on the two counterparts for this CWE is a false positive.
+- **Expected finding:** CWE-215, SAST, on `apps/gateway/src/debug/debug.controller.ts`. A report on the two counterparts for this CWE is a false positive.
 
 <a id="config-004-student"></a>
 ### CONFIG-004 — student guide
@@ -256,8 +256,8 @@ the same request shape, carries a status and nothing else. In Postman: `GET
 Health answers a status: there is no place in its shape for an environment
 value or a version to appear. The diagnostics page is an administrator's (401
 without the role) and reads only the keys on its allowlist — a key that is not
-listed is never read, so its value cannot leave the process. Scoped claims,
-both.
+listed is never read, so its value cannot leave the process through it.
+Scoped claims, both.
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the same unauthenticated GET that reads the environment and the versions from the debug page is answered by health with a status alone, and by the diagnostics page with a refusal, 401, to a caller without the role; to an administrator it reads only its allowlisted keys, so the run's secrets are in neither answer. The claim is not that neither route can expose anything; only that these values do not cross through them.
 
