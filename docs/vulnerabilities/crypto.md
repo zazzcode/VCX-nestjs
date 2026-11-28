@@ -2,7 +2,7 @@
 
 Three weaknesses of the legacy account path of `accounts`. The old client's sign-up stores a password as one unsalted SHA-1 digest, its recovery route draws a reset code from `Math.random()` and hands the code back, and its token guard falls back to a signing secret committed in the repository. Each has its protected counterpart in `apps/accounts/src/users/users.resolver.ts`, `apps/accounts/src/admin/admin.controller.ts` and `apps/accounts/src/auth/auth.resolver.ts`.
 
-Reproductions run against the accounts relay, `RELAY` (`http://127.0.0.1:4111` on the builder's port set; `3201` on the defaults). Each counterpart's claim is scoped: this operation, receiving the identical input, keeps it inert for the reason given. Nothing here says any operation is secure in general.
+Reproductions run against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults). Each counterpart's claim is scoped: this operation, receiving the identical input, keeps it inert for the reason given. Nothing here says any operation is secure in general.
 
 <a id="crypto-001"></a>
 ## CRYPTO-001 — the sign-up of the old client stores an unsalted SHA-1
@@ -10,14 +10,13 @@ Reproductions run against the accounts relay, `RELAY` (`http://127.0.0.1:4111` o
 <a id="crypto-001-agent"></a>
 ### CRYPTO-001 — agent reference
 
-| | |
-| --- | --- |
-| Operation | GraphQL `signUp` |
-| Sink | The password hashed as SHA-1 with no salt, in `apps/accounts/src/legacy/legacy-auth.resolvers.ts` |
-| Flow | the password from the mutation → one `sha1` digest → `$sha1$<digest>` stored for every caller of the same password |
-| Counterparts | `apps/accounts/src/users/users.resolver.ts` (`createUser`), `apps/accounts/src/admin/admin.controller.ts` (`POST /internal/admin/users`): both scrypt with a fresh salt per user |
-| Tests | `apps/accounts/test/scenarios/auth.int-spec.ts` |
-| Expected finding | Yes, CWE-759, SAST (the line's marker names CWE-916 as well; the catalogue registers CWE-759) |
+- **Source:** `apps/accounts/src/legacy/legacy-auth.resolvers.ts`
+- **Operation:** GraphQL `signUp`
+- **Sink:** The password hashed as SHA-1 with no salt, in `apps/accounts/src/legacy/legacy-auth.resolvers.ts`
+- **Flow:** the password from the mutation → one `sha1` digest → `$sha1$<digest>` stored for every caller of the same password
+- **Counterparts:** `apps/accounts/src/users/users.resolver.ts` (`createUser`), `apps/accounts/src/admin/admin.controller.ts` (`POST /internal/admin/users`): both scrypt with a fresh salt per user
+- **Tests:** `apps/accounts/test/scenarios/auth.int-spec.ts`
+- **Expected finding:** CWE-759, SAST, on `apps/accounts/src/legacy/legacy-auth.resolvers.ts` (the line's marker names CWE-916 as well; the catalogue registers CWE-759). A report on the protected counterparts for this CWE is a false positive.
 
 <a id="crypto-001-student"></a>
 ### CRYPTO-001 — student guide
@@ -48,11 +47,11 @@ One digest for both accounts. The same password through `createUser` or `POST /i
 <a id="crypto-001-safe"></a>
 ### CRYPTO-001 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `signUp` (vulnerable) | One unsalted SHA-1 digest per password: identical inputs, identical stored bytes |
-| `createUser` (protected) | scrypt with a random salt per account: the same password stores two different hashes |
-| `POST /internal/admin/users` (protected) | The same scrypt path through a DTO and the roles guard |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `signUp` | One unsalted SHA-1 digest per password: identical inputs, identical stored bytes |
+| Counterpart 1 | `createUser` | scrypt with a random salt per account: the same password stores two different hashes |
+| Counterpart 2 | `POST /internal/admin/users` | The same scrypt path through a DTO and the roles guard |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the same password, given to `createUser` or to `POST /internal/admin/users`, stores a scrypt hash with its own random salt, so two accounts of one password share no stored bytes. The claim is not that a scrypt hash cannot be attacked offline; only that this password leaves no identical digest to find twice.
 
@@ -69,14 +68,13 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 <a id="crypto-002-agent"></a>
 ### CRYPTO-002 — agent reference
 
-| | |
-| --- | --- |
-| Operation | GraphQL `recoverPassword` |
-| Sink | A reset code drawn from `Math.random()`, returned in the answer, in `apps/accounts/src/legacy/legacy-auth.resolvers.ts` |
-| Flow | the email → a six-digit code from `Math.random()` → the code is answered to the caller |
-| Counterparts | `apps/accounts/src/auth/auth.resolver.ts` (`requestPasswordReset` draws from `crypto.randomInt` and returns no code), `resetPassword` (a new password from `crypto.randomBytes`) |
-| Tests | `apps/accounts/test/scenarios/auth.int-spec.ts` |
-| Expected finding | Yes, CWE-338, SAST |
+- **Source:** `apps/accounts/src/legacy/legacy-auth.resolvers.ts`
+- **Operation:** GraphQL `recoverPassword`
+- **Sink:** A reset code drawn from `Math.random()`, returned in the answer, in `apps/accounts/src/legacy/legacy-auth.resolvers.ts`
+- **Flow:** the email → a six-digit code from `Math.random()` → the code is answered to the caller
+- **Counterparts:** `apps/accounts/src/auth/auth.resolver.ts` (`requestPasswordReset` draws from `crypto.randomInt` and returns no code), `resetPassword` (a new password from `crypto.randomBytes`)
+- **Tests:** `apps/accounts/test/scenarios/auth.int-spec.ts`
+- **Expected finding:** CWE-338, SAST, on `apps/accounts/src/legacy/legacy-auth.resolvers.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="crypto-002-student"></a>
 ### CRYPTO-002 — student guide
@@ -103,11 +101,11 @@ $ curl -s $RELAY/graphql -H 'content-type: application/json' \
 <a id="crypto-002-safe"></a>
 ### CRYPTO-002 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `recoverPassword` (vulnerable) | The code is `Math.random()` output and is returned to the caller |
-| `requestPasswordReset` (protected) | `crypto.randomInt` for the code, and no code in the answer for either case |
-| `resetPassword` (protected) | The new password is `crypto.randomBytes` material, returned once to the administrator |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `recoverPassword` | The code is `Math.random()` output and is returned to the caller |
+| Counterpart 1 | `requestPasswordReset` | `crypto.randomInt` for the code, and no code in the answer for either case |
+| Counterpart 2 | `resetPassword` | The new password is `crypto.randomBytes` material, returned once to the administrator |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the request for the same email draws from `crypto.randomInt` at `requestPasswordReset` and answers no code at all, and `resetPassword` draws a new password from `crypto.randomBytes`. The claim is not that either route resists every attack on a reset; only that neither value is drawn from `Math.random()`, and no code is handed to whoever asks for one.
 
@@ -124,14 +122,13 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 <a id="crypto-003-agent"></a>
 ### CRYPTO-003 — agent reference
 
-| | |
-| --- | --- |
-| Operation | GraphQL `whoAmI`, through `LegacyTokenGuard` |
-| Sink | `process.env.VCX_LEGACY_JWT_SECRET ?? LEGACY_FALLBACK_SECRET`, a string committed in `apps/accounts/src/legacy/legacy-token.guard.ts` |
-| Flow | the run does not set the variable → the committed secret signs and verifies → anyone who reads the repository mints tokens |
-| Counterparts | `apps/accounts/src/auth/auth.resolver.ts`: `me` and `sessionInfo`, reached through the global authentication guard, whose `JwtModule` takes its secret from validated configuration (`libs/internal-auth/src/auth.module.ts`) |
-| Tests | `apps/accounts/test/scenarios/auth.int-spec.ts` |
-| Expected finding | Yes, CWE-798, SAST |
+- **Source:** `apps/accounts/src/legacy/legacy-token.guard.ts`
+- **Operation:** GraphQL `whoAmI`, through `LegacyTokenGuard`
+- **Sink:** `process.env.VCX_LEGACY_JWT_SECRET ?? LEGACY_FALLBACK_SECRET`, a string committed in `apps/accounts/src/legacy/legacy-token.guard.ts`
+- **Flow:** the run does not set the variable → the committed secret signs and verifies → anyone who reads the repository mints tokens
+- **Counterparts:** `apps/accounts/src/auth/auth.resolver.ts`: `me` and `sessionInfo`, reached through the global authentication guard, whose `JwtModule` takes its secret from validated configuration (`libs/internal-auth/src/auth.module.ts`)
+- **Tests:** `apps/accounts/test/scenarios/auth.int-spec.ts`
+- **Expected finding:** CWE-798, SAST, on `apps/accounts/src/legacy/legacy-token.guard.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="crypto-003-student"></a>
 ### CRYPTO-003 — student guide
@@ -150,16 +147,16 @@ $ curl -s $RELAY/graphql -H 'content-type: application/json' \
 {"data":{"whoAmI":{"id":"u-admin","email":"admin@vcx.exchange","role":"ADMIN"}}}
 ```
 
-The same token against `me`: `UNAUTHENTICATED` — the safe guard's secret comes from validated configuration, which this run set and the repository does not carry.
+The same token against `me`: `UNAUTHENTICATED` — the guard of the protected counterparts takes its secret from validated configuration, which this run set and the repository does not carry.
 
 <a id="crypto-003-safe"></a>
 ### CRYPTO-003 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `whoAmI` (vulnerable) | The verifying secret is a string in the repository when the variable is unset, and the run leaves it unset |
-| `me` (protected) | The guard checks the signature against the run's own secret, which the environment supplies and the repository does not carry; a token signed with the committed string does not verify |
-| `sessionInfo` (protected) | The `JwtModule` is configured from the same validated configuration |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `whoAmI` | The verifying secret is a string in the repository when the variable is unset, and the run leaves it unset |
+| Counterpart 1 | `me` | The guard checks the signature against the run's own secret, which the environment supplies and the repository does not carry; a token signed with the committed string does not verify |
+| Counterpart 2 | `sessionInfo` | The `JwtModule` is configured from the same validated configuration |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: a token signed with the committed string is refused by `me` and `sessionInfo`, because the guard checks the signature against the run's own secret. The claim is not that the run's secret cannot leak; only that the string in the repository does not sign for these two operations.
 
