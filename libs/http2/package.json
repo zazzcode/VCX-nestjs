@@ -1,5 +1,5 @@
 {
-  "name": "@zazzles/exchange-http2",
+  "name": "@vcx/http2",
   "version": "0.0.0",
   "description": "The HTTP/2 fetch and JSON client the gateway of VCX uses to reach the Fastify services",
   "private": true,
@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@nestjs/common": "12.6.3",
-    "@zazzles/exchange-config": "workspace:*",
+    "@vcx/config": "workspace:*",
     "class-transformer": "0.5.1",
     "class-validator": "0.15.1",
     "reflect-metadata": "0.2.2",

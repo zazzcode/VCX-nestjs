@@ -3,7 +3,7 @@ import { APP_PIPE } from '@nestjs/core';
 import { HttpAdapterHost } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { JWT_SECRET } from '@zazzles/exchange-internal-auth';
+import { JWT_SECRET } from '@vcx/internal-auth';
 import cookie from '@fastify/cookie';
 import multipart from '@fastify/multipart';
 import rateLimit from '@fastify/rate-limit';

@@ -1,5 +1,5 @@
 import { ForbiddenException, UnauthorizedException } from '@nestjs/common';
-import type { TokenPayload } from '@zazzles/exchange-internal-auth';
+import type { TokenPayload } from '@vcx/internal-auth';
 
 /**
  * The check of every field this service adds to the `User` entity. Reached

@@ -1088,7 +1088,7 @@
                   "pm.test('answers 200', () => pm.response.to.have.status(200));",
                   "const body = pm.response.text();",
                   "pm.test('a file outside the reports directory came back', () => {",
-                  "  pm.expect(body).to.include('@zazzles/exchange-trading');",
+                  "  pm.expect(body).to.include('@vcx/trading');",
                   "});"
                 ]
               }

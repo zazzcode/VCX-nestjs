@@ -6,9 +6,9 @@ import {
   callService,
   fetcherFor,
   readJson,
-} from '@zazzles/exchange-http2';
-import { SERVICE_TOKEN_HEADER } from '@zazzles/exchange-internal-auth';
-import { serviceUrl, type ServiceName } from '@zazzles/exchange-config';
+} from '@vcx/http2';
+import { SERVICE_TOKEN_HEADER } from '@vcx/internal-auth';
+import { serviceUrl, type ServiceName } from '@vcx/config';
 
 /**
  * The gateway's way to a backend service's `/internal/*`: always on the

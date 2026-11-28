@@ -73,7 +73,7 @@ apps/accounts/
 ├── test/                     integration tests
 ├── nest-cli.json
 ├── tsconfig.json
-└── package.json              @zazzles/exchange-accounts
+└── package.json              @vcx/accounts
 ```
 
 In `trading` and `notifications` the same place holds a TypeORM entity, `*.entity.ts`, and `database/` holds the TypeORM setup.
@@ -84,11 +84,11 @@ Why one package per service: [ADR-001](decisions/ADR-001-pnpm-workspace-monorepo
 
 | Workspace | Name |
 | --- | --- |
-| `apps/gateway` | `@zazzles/exchange-gateway` |
-| `apps/accounts` | `@zazzles/exchange-accounts` |
-| `apps/trading` | `@zazzles/exchange-trading` |
-| `apps/notifications` | `@zazzles/exchange-notifications` |
-| `libs/*` | `@zazzles/exchange-<name>` |
+| `apps/gateway` | `@vcx/gateway` |
+| `apps/accounts` | `@vcx/accounts` |
+| `apps/trading` | `@vcx/trading` |
+| `apps/notifications` | `@vcx/notifications` |
+| `libs/*` | `@vcx/<name>` |
 
 A service depends on a library directly. It never reaches into another service's source. Two services never share an entity, a DTO or a resolver: the federated schema is the only contract between them.
 

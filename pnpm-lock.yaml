@@ -202,13 +202,13 @@ importers:
       '@types/node':
         specifier: 24.19.4
         version: 24.19.4
-      '@zazzles/exchange-config':
+      '@vcx/config':
         specifier: workspace:*
         version: link:libs/config
-      '@zazzles/exchange-lab-data':
+      '@vcx/lab-data':
         specifier: workspace:*
         version: link:libs/lab-data
-      '@zazzles/exchange-testing':
+      '@vcx/testing':
         specifier: workspace:*
         version: link:libs/testing
       class-transformer:
@@ -286,16 +286,16 @@ importers:
       '@nestjs/platform-fastify':
         specifier: 12.6.3
         version: 12.6.3(@fastify/multipart@10.1.9)(@fastify/static@10.1.12)(@fastify/view@12.0.1)(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@7.2.0))(@nestjs/core@12.6.3)(rxjs@7.8.2)
-      '@zazzles/exchange-config':
+      '@vcx/config':
         specifier: workspace:*
         version: link:../../libs/config
-      '@zazzles/exchange-graphql':
+      '@vcx/graphql':
         specifier: workspace:*
         version: link:../../libs/graphql
-      '@zazzles/exchange-internal-auth':
+      '@vcx/internal-auth':
         specifier: workspace:*
         version: link:../../libs/internal-auth
-      '@zazzles/exchange-lab-data':
+      '@vcx/lab-data':
         specifier: workspace:*
         version: link:../../libs/lab-data
       class-transformer:
@@ -365,7 +365,7 @@ importers:
       '@types/node-fetch':
         specifier: 2.6.13
         version: 2.6.13
-      '@zazzles/exchange-testing':
+      '@vcx/testing':
         specifier: workspace:*
         version: link:../../libs/testing
       fastify:
@@ -425,16 +425,16 @@ importers:
       '@nestjs/swagger':
         specifier: 12.1.3
         version: 12.1.3(@fastify/static@10.1.12)(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@7.2.0))(@nestjs/core@12.6.3)(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(typescript@6.0.3)
-      '@zazzles/exchange-config':
+      '@vcx/config':
         specifier: workspace:*
         version: link:../../libs/config
-      '@zazzles/exchange-graphql':
+      '@vcx/graphql':
         specifier: workspace:*
         version: link:../../libs/graphql
-      '@zazzles/exchange-http2':
+      '@vcx/http2':
         specifier: workspace:*
         version: link:../../libs/http2
-      '@zazzles/exchange-internal-auth':
+      '@vcx/internal-auth':
         specifier: workspace:*
         version: link:../../libs/internal-auth
       class-transformer:
@@ -471,7 +471,7 @@ importers:
       '@types/node':
         specifier: 24.19.4
         version: 24.19.4
-      '@zazzles/exchange-testing':
+      '@vcx/testing':
         specifier: workspace:*
         version: link:../../libs/testing
       fastify:
@@ -516,16 +516,16 @@ importers:
       '@nestjs/typeorm':
         specifier: 12.0.3
         version: 12.0.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@7.2.0))(@nestjs/core@12.6.3)(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@1.1.3(mongodb@7.9.1(socks@2.8.11))(mysql2@3.24.6(@types/node@24.19.4))(sql.js@1.17.0)(supports-color@7.2.0))
-      '@zazzles/exchange-config':
+      '@vcx/config':
         specifier: workspace:*
         version: link:../../libs/config
-      '@zazzles/exchange-graphql':
+      '@vcx/graphql':
         specifier: workspace:*
         version: link:../../libs/graphql
-      '@zazzles/exchange-internal-auth':
+      '@vcx/internal-auth':
         specifier: workspace:*
         version: link:../../libs/internal-auth
-      '@zazzles/exchange-lab-data':
+      '@vcx/lab-data':
         specifier: workspace:*
         version: link:../../libs/lab-data
       class-transformer:
@@ -592,7 +592,7 @@ importers:
       '@types/node-fetch':
         specifier: 2.6.13
         version: 2.6.13
-      '@zazzles/exchange-testing':
+      '@vcx/testing':
         specifier: workspace:*
         version: link:../../libs/testing
       typescript:
@@ -634,16 +634,16 @@ importers:
       '@nestjs/typeorm':
         specifier: 12.0.3
         version: 12.0.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@7.2.0))(@nestjs/core@12.6.3)(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@1.1.3(mongodb@7.9.1(socks@2.8.11))(mysql2@3.9.3)(sql.js@1.17.0)(supports-color@7.2.0))
-      '@zazzles/exchange-config':
+      '@vcx/config':
         specifier: workspace:*
         version: link:../../libs/config
-      '@zazzles/exchange-graphql':
+      '@vcx/graphql':
         specifier: workspace:*
         version: link:../../libs/graphql
-      '@zazzles/exchange-internal-auth':
+      '@vcx/internal-auth':
         specifier: workspace:*
         version: link:../../libs/internal-auth
-      '@zazzles/exchange-lab-data':
+      '@vcx/lab-data':
         specifier: workspace:*
         version: link:../../libs/lab-data
       class-transformer:
@@ -692,7 +692,7 @@ importers:
       '@types/node':
         specifier: 24.19.4
         version: 24.19.4
-      '@zazzles/exchange-testing':
+      '@vcx/testing':
         specifier: workspace:*
         version: link:../../libs/testing
       typescript:
@@ -793,7 +793,7 @@ importers:
       '@nestjs/common':
         specifier: 12.6.3
         version: 12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@7.2.0)
-      '@zazzles/exchange-config':
+      '@vcx/config':
         specifier: workspace:*
         version: link:../config
       class-transformer:
@@ -900,10 +900,10 @@ importers:
       '@nestjs/jwt':
         specifier: 12.0.5
         version: 12.0.5(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@7.2.0))
-      '@zazzles/exchange-config':
+      '@vcx/config':
         specifier: workspace:*
         version: link:../config
-      '@zazzles/exchange-internal-auth':
+      '@vcx/internal-auth':
         specifier: workspace:*
         version: link:../internal-auth
       class-transformer:

@@ -1,5 +1,5 @@
 import { Parent, Query, ResolveReference, Resolver } from '@nestjs/graphql';
-import { Public } from '@zazzles/exchange-internal-auth';
+import { Public } from '@vcx/internal-auth';
 import { Announcement } from './announcement.model.js';
 import { AnnouncementsService } from './announcements.service.js';
 

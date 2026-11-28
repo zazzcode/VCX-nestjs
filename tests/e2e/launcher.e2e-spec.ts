@@ -1,10 +1,7 @@
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
-import {
-  assertFootprintGone,
-  databaseFootprint,
-} from '@zazzles/exchange-testing';
+import { assertFootprintGone, databaseFootprint } from '@vcx/testing';
 import { answersOn } from '../../scripts/relay.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));

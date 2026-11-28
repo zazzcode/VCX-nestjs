@@ -1,5 +1,5 @@
-import type { ServiceName } from '@zazzles/exchange-config';
-import { services } from '@zazzles/exchange-config';
+import type { ServiceName } from '@vcx/config';
+import { services } from '@vcx/config';
 import type { Http2ClientService } from './http2-client.service.js';
 import type { Fetcher } from './http2-client.service.js';
 

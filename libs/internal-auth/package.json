@@ -1,5 +1,5 @@
 {
-  "name": "@zazzles/exchange-internal-auth",
+  "name": "@vcx/internal-auth",
   "version": "0.0.0",
   "description": "The guards and decorators every service of VCX authenticates with",
   "private": true,

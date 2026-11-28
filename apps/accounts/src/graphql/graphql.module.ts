@@ -4,11 +4,8 @@ import {
   type ApolloFederationDriverConfig,
 } from '@nestjs/apollo';
 import { GraphQLModule } from '@nestjs/graphql';
-import {
-  SharedScalarsModule,
-  formatGraphQLError,
-} from '@zazzles/exchange-graphql';
-import { TokenVerifier, graphContext } from '@zazzles/exchange-internal-auth';
+import { SharedScalarsModule, formatGraphQLError } from '@vcx/graphql';
+import { TokenVerifier, graphContext } from '@vcx/internal-auth';
 import { fileURLToPath } from 'node:url';
 
 /** The generated schema of this subgraph, at `apps/accounts/schema.gql` whatever the working directory. */

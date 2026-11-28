@@ -1,6 +1,6 @@
 import { Controller, Get, Inject, Injectable, Req } from '@nestjs/common';
 import type { FastifyRequest } from 'fastify';
-import { Roles } from '@zazzles/exchange-internal-auth';
+import { Roles } from '@vcx/internal-auth';
 import { MONGO_DATABASE } from '../database/mongo.store.js';
 import type { MongoDatabase } from '../database/database.module.js';
 import { USERS_COLLECTION, type UserDocument } from '../users/user.document.js';

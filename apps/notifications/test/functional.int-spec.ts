@@ -8,7 +8,7 @@ import {
   runSecret,
   sessionToken,
   type ServiceHandle,
-} from '@zazzles/exchange-testing';
+} from '@vcx/testing';
 import { startNotificationsService } from './support/service.js';
 import { AlertsRepository } from '../src/alerts/alerts.repository.js';
 import { WebhookReceiver } from './support/receiver.js';

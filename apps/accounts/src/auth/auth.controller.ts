@@ -15,7 +15,7 @@ import {
   Public,
   SESSION_COOKIE,
   type TokenPayload,
-} from '@zazzles/exchange-internal-auth';
+} from '@vcx/internal-auth';
 import { CallHandler, ExecutionContext, NestInterceptor } from '@nestjs/common';
 import { Logger } from '@nestjs/common';
 import { map, type Observable } from 'rxjs';

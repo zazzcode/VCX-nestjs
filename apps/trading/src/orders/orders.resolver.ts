@@ -12,11 +12,7 @@ import {
   ResolveReference,
   Resolver,
 } from '@nestjs/graphql';
-import {
-  CurrentUser,
-  UserId,
-  type TokenPayload,
-} from '@zazzles/exchange-internal-auth';
+import { CurrentUser, UserId, type TokenPayload } from '@vcx/internal-auth';
 import { Order } from './order.model.js';
 import { OrdersService } from './orders.service.js';
 import { User } from './user.model.js';

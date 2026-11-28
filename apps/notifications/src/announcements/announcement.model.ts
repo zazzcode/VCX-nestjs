@@ -1,5 +1,5 @@
 import { Directive, Field, ID, ObjectType } from '@nestjs/graphql';
-import { DateTimeScalar } from '@zazzles/exchange-graphql';
+import { DateTimeScalar } from '@vcx/graphql';
 
 /** An announcement of the graph, with the key the gateway resolves it by. */
 @ObjectType()

@@ -58,7 +58,7 @@ Every file this deliverable changes is one of: the 235 files `git grep -l '@zazz
 
 | Path | New / modified | Reason |
 | --- | --- | --- |
-| The ten `package.json` of `apps/*` and `libs/*` | modified | `name`, and the 31 dependencies declared `workspace:*` (AC1) |
+| The ten `package.json` of `apps/*` and `libs/*` | modified | `name`, and the 26 dependencies declared `workspace:*` (AC1) |
 | Every file under `apps/`, `libs/`, `tests/` and the root's `package.json`, `vitest.libs.ts` that names a package | modified | Imports, aliases, and the strings of assertions (AC2) |
 | `.oxlintrc.json` | modified | The five names of SC10's rule (AC7) |
 | `pnpm-lock.yaml` | by command | The importers' names of workspace dependencies, and nothing else (AC3) |
@@ -90,7 +90,7 @@ Every file this deliverable changes is one of: the 235 files `git grep -l '@zazz
 
 ### D-2 — One script changes every file, and three kinds of text stay out of it
 
-**Decision.** A script under `.zazz/ephemeral/` of the root checkout lists the files `git grep -l` names, leaves `.zazz/specifications/` and `docs/setup-and-testing.md` alone, and replaces the prefix in the rest; it throws if a file's line count changes or a file outside the list is touched. By hand: the sentence of `docs/setup-and-testing.md` which says CI "failed with `Cannot find module '@zazzles/exchange-config'` in two libraries" on 2026-11-26 — reworded to "failed with a `Cannot find module` error on the config library, in two libraries".
+**Decision.** A script under `.zazz/ephemeral/` of the root checkout lists the files `git grep -l` names, leaves `.zazz/specifications/`, `docs/setup-and-testing.md` and the lockfile alone, and replaces the prefix in the rest — 233 files and 329 lines on the base; it throws if a file's line count changes or a file outside the list is touched. By hand: the sentence of `docs/setup-and-testing.md` which says CI "failed with `Cannot find module '@zazzles/exchange-config'` in two libraries" on 2026-11-26 — reworded to "failed with a `Cannot find module` error on the config library, in two libraries".
 
 **Why.** Over hand edits: 385 occurrences in 241 files, and a script replaces all of them or stops. Over `sed` over the whole tree: three kinds of text must not change — the specifications (D-3); a sentence which quotes what a run printed on a past day, where the new name would be a message CI never printed; and nothing else, which is why the script's file list is `git grep`'s and is read before it runs. The reworded sentence is true on both days.
 
@@ -102,13 +102,13 @@ Every file this deliverable changes is one of: the 235 files `git grep -l '@zazz
 
 ### D-4 — The lockfile and the hash snapshot follow by command, in the same commit as the rename
 
-**Decision.** After the script: `pnpm install` (which alone writes the lockfile), then `pnpm install --frozen-lockfile` as the proof it is exact; `pnpm scenario:update`, which alone writes `tests/expected-hashes.json`. Both in the commit of the rename.
+**Decision.** After the script: `pnpm install` (which alone writes the lockfile), then `pnpm install --frozen-lockfile` as the proof it is exact; `pnpm scenario:update`, which alone writes `tests/expected-hashes.json`. Both in the commit of the rename. The formatter runs after the script, and its result stands: Prettier joins the import statements which the shorter name lets fit on one line — 30 files, read, and nothing but joins — before the snapshot is regenerated.
 
-**Why.** Measured on 2026-11-28: `hashesOf` in `scripts/check-scenarios.mjs` hashes each registered file whole, so every registered file which imports a workspace package has a new SHA-256; `pnpm scenario:check` is red until the snapshot is regenerated, and invariant 7 names the only way. The answer key carries no package name and no file content, and no line moves (AC5), so it does not move.
+**Why.** Measured on 2026-11-28: `hashesOf` in `scripts/check-scenarios.mjs` hashes each registered file whole, so every registered file which imports a workspace package has a new SHA-256 — 99 of the 111; `pnpm scenario:check` is red until the snapshot is regenerated, and invariant 7 names the only way. The answer key carries no package name, no file content and no line number — its rows are a scenario, a path, a flag, a CWE and a scanner — so neither the rename nor the formatter's joins move it.
 
 ### D-5 — FS-004's output is re-run, and its Newman assertion follows the name
 
-**Decision.** FS-004's vulnerable operation reads the trading service's own `package.json`, so the lab will print `"name": "@vcx/trading"`. The output block of `fs.md` is replaced by what the command prints on the renamed tree, run as its sentence says — the service alone on `127.0.0.1:4202`, through its relay on `127.0.0.1:4212` — and the sentence's date is the day of the re-run. The Postman request's assertion, `pm.expect(body).to.include(…)` on that line, takes the new name.
+**Decision.** FS-004's vulnerable operation reads the trading service's own `package.json`, so the lab will print `"name": "@vcx/trading"`. The output block of `fs.md` is replaced by what the command prints on the renamed tree, run with the service alone on its default port, `127.0.0.1:3102`, through the lab's relay on `127.0.0.1:3202`; its sentence names that run — the day and the ports — as does the module's introduction. The Postman request's assertion, `pm.expect(body).to.include(…)` on that line, takes the new name.
 
 **Why.** Over editing the block: invariant 9 — the module documents what the lab prints. Over leaving the assertion on the old name: it would fail. The assertion is the exploit's, and it loses nothing: a file outside the reports directory must still come back, named by the manifest the service now carries.
 
@@ -144,11 +144,11 @@ Commit and push to `phase-3c-package-scope` only; never merge, never touch anoth
 
 ## 6. Acceptance criteria
 
-- **AC1 — The names.** The `name` of each of the ten manifests is as section 0 lists; every dependency on a workspace package is still declared `workspace:*` — 31, counted by `grep -c 'workspace:\*' package.json apps/*/package.json libs/*/package.json` before and after. Verified by `node -e` reading the ten names, and by that count.
-- **AC2 — No old name outside the records.** `git grep -n '@zazzles/exchange-'` on the tip prints lines of the six specifications of D-3 and of this specification, and no other. Verified by that command.
+- **AC1 — The names.** The `name` of each of the ten manifests is as section 0 lists; every dependency on a workspace package is still declared `workspace:*` — 26, counted by `grep -c 'workspace:\*' package.json apps/*/package.json libs/*/package.json` before and after. Verified by `node -e` reading the ten names, and by that count.
+- **AC2 — No old name outside the records.** `git grep -n '@zazzles/exchange-'` on the tip prints lines of the six specifications of D-3, of this specification, and the one sentence of the index (AC10), and no other. Verified by that command.
 - **AC3 — The lockfile moved by name only.** `git diff 43bafec..HEAD -- pnpm-lock.yaml | grep -E '^[+-]' | grep -vE '^(---|\+\+\+)'` prints only pairs of lines which differ in the package name alone; `pnpm install --frozen-lockfile` exits 0 on the tip. Verified by that command, read line by line.
 - **AC4 — The ground truth.** `tests/expected-scanner-findings.json` and `catalog/catalog.json` are byte-identical to `43bafec`. `tests/expected-hashes.json` has the same 111 paths, and each changed value is the SHA-256 of the tip's file. `tests/expected-audit.json` is byte-identical to `43bafec`, or was rewritten by `pnpm audit:update` with no advisory gone and the reason in the commit. `pnpm scenario:check` and `pnpm audit:check` exit 0 on the tip. Verified by `git diff --stat 43bafec..HEAD`, by `shasum -a 256` on three changed paths against the snapshot, and by the two exit codes.
-- **AC5 — No line moved.** No file the script rewrote changed its number of lines. Verified by the script, which throws on the first that does, with its output in the run log.
+- **AC5 — The script moves no line, and the formatter's joins are all that moved.** No file changed its number of lines between the script and the formatter: 233 files, 329 lines changed and 329 added. `pnpm format` then changed 30 files, each change an import statement — or, in `tests/manifests.spec.ts`, an `expect(…)` call — joined onto one line. Verified by the script, which throws on the first line that moves, and by the formatter's diff read line by line, both in the run log.
 - **AC6 — Every suite is green, with the same tests.** `pnpm install --frozen-lockfile`, `pnpm build`, `pnpm lint` (0 warnings), `pnpm format:check`, `pnpm test`, the four `pnpm --filter @vcx/<service> test:int`, `pnpm test:e2e`, `pnpm test:api`: each exit 0 on the tip. The number of tests of `pnpm test` and of each service's `test:int` equals the number the same commands printed on `43bafec` in the same worktree before the rename, with the old filter. Verified by each exit code and the two counts side by side in the run log.
 - **AC7 — SC10's rule is live under the new names.** With the line `import '@vcx/http2';` added to a file under `apps/accounts/src/`, `pnpm exec oxlint apps/accounts/src` names the file and the rule, exit 1; the line removed, exit 0. Verified by the two runs in the run log.
 - **AC8 — FS-004's output is the lab's.** The output block of FS-004 in `fs.md` shows `"name": "@vcx/trading"` and is what its command printed on the tip, run under the conditions its sentence names; the sentence's date is the day of the run; no other line of the module changes. Verified by the run log's copy of the command and its output, and by the trading collection under Newman (AC6), whose FS-004 request asserts that line.
@@ -179,7 +179,10 @@ The script's shape (`.zazz/ephemeral/s12-rename-scope.mjs`, a tool of the Lead A
 ```js
 const OLD = '@zazzles/exchange-';
 const NEW = '@vcx/';
-const KEPT = (file) => file.startsWith('.zazz/specifications/') || file === 'docs/setup-and-testing.md';
+const KEPT = (file) =>
+  file.startsWith('.zazz/specifications/') || // records of their day
+  file === 'docs/setup-and-testing.md' || // a sentence which quotes CI: by hand
+  file === 'pnpm-lock.yaml'; // pnpm install's to write
 const files = gitGrepFiles(OLD, root).filter((file) => !KEPT(file)); // 235 on `main` at `43bafec`
 for (const file of files) {
   const before = read(file, root);
@@ -233,7 +236,7 @@ The Verifier Agents: after the gate, two `service-reviewer`s, one per axis of `p
 
 ## 13. Implementation and review changes
 
-No changes recorded.
+- 2026-11-28 — **Two points the build showed, by the Lead Agent, before the commit of the rename.** *D-2 and the skeleton of section 8:* the script leaves the lockfile out as well as the two kinds of text — `pnpm install` alone writes it — with the count of what the script rewrites. *D-4 and AC5:* the first draft held that no line moved. `pnpm format:check` was red on the script's tree: the shorter name lets the import statements of 30 files fit on one line, and Prettier joins them. The formatter's result stands, as the hook and CI require; its diff is read, and it is nothing but joins. The answer key was verified to carry no line number and is byte-identical; 99 of the 111 hashes move, not all. *D-5:* the re-run is on the service's default ports. The first draft had it on `4202` and `4212`, the ports of the first run: a service started through the test library answers health on its default port alone, because the library's client speaks HTTP/1.1 to any port outside the registry (`libs/testing/src/request.ts`) — measured by a first attempt which waited five minutes. *AC1:* the count of dependencies declared `workspace:*` is 26, not the 31 of the first draft — a sum misadded; 26 on the base and 26 after. *AC2:* the index's sentence on the old names is among the places it permits. No other acceptance criterion changes its result. The Project Owner sees both in the pull request.
 
 ---
 

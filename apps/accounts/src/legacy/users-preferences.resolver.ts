@@ -1,5 +1,5 @@
 import { Args, ID, Query, Resolver } from '@nestjs/graphql';
-import { JsonScalar } from '@zazzles/exchange-graphql';
+import { JsonScalar } from '@vcx/graphql';
 import { UsersService } from '../users/users.service.js';
 
 /**

@@ -6,7 +6,7 @@ import {
   runSecret,
   sessionToken,
   type ServiceHandle,
-} from '@zazzles/exchange-testing';
+} from '@vcx/testing';
 import { startNotificationsService } from './support/service.js';
 
 // AC11: the three pins this service carries are reached at run time, and

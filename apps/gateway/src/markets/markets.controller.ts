@@ -6,7 +6,7 @@ import {
   Request,
   Res,
 } from '@nestjs/common';
-import { Public } from '@zazzles/exchange-internal-auth';
+import { Public } from '@vcx/internal-auth';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { randomUUID } from 'node:crypto';
 import { Environment } from '../config/environment.js';

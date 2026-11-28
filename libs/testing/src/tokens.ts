@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { JwtService, type JwtSignOptions } from '@nestjs/jwt';
-import { TOKEN_LIFETIME, type Role } from '@zazzles/exchange-internal-auth';
+import { TOKEN_LIFETIME, type Role } from '@vcx/internal-auth';
 
 /** A secret for a test run. The start command makes the same thing for a lab run. */
 export function runSecret(): string {

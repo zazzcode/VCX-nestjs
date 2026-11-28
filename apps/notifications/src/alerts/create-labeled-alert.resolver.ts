@@ -1,7 +1,7 @@
 import { Logger } from '@nestjs/common';
 import { Args, Mutation, Resolver } from '@nestjs/graphql';
-import { DecimalScalar } from '@zazzles/exchange-graphql';
-import { UserId } from '@zazzles/exchange-internal-auth';
+import { DecimalScalar } from '@vcx/graphql';
+import { UserId } from '@vcx/internal-auth';
 import { Alert, AlertDirection } from './alert.model.js';
 import { AlertsService } from './alerts.service.js';
 

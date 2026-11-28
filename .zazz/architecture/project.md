@@ -91,10 +91,10 @@ A star. The arrows from clients to the gateway are the only ones a client can in
 
 | Service | Workspace and package | Adapter | Owns | Store | Listener |
 | --- | --- | --- | --- | --- | --- |
-| `gateway` | `apps/gateway`, `@zazzles/exchange-gateway` | Fastify | The composed GraphQL schema, REST pass-through, its own status and diagnostics endpoints, health, reset fan-out | none | `127.0.0.1:3000`, HTTP/1.1 |
-| `accounts` | `apps/accounts`, `@zazzles/exchange-accounts` | Fastify | Users, passwords, sessions, profile, preferences, documents | MongoDB, ephemeral | `127.0.0.1:3101`, HTTP/2 |
-| `trading` | `apps/trading`, `@zazzles/exchange-trading` | Fastify | Markets, prices, wallets, the ledger, deposits, withdrawals, orders, trades, reports | MySQL, ephemeral | `127.0.0.1:3102`, HTTP/2 |
-| `notifications` | `apps/notifications`, `@zazzles/exchange-notifications` | Express | Alerts, webhook deliveries, announcements, webhook settings | SQLite, in memory | `127.0.0.1:3103`, HTTP/1.1 |
+| `gateway` | `apps/gateway`, `@vcx/gateway` | Fastify | The composed GraphQL schema, REST pass-through, its own status and diagnostics endpoints, health, reset fan-out | none | `127.0.0.1:3000`, HTTP/1.1 |
+| `accounts` | `apps/accounts`, `@vcx/accounts` | Fastify | Users, passwords, sessions, profile, preferences, documents | MongoDB, ephemeral | `127.0.0.1:3101`, HTTP/2 |
+| `trading` | `apps/trading`, `@vcx/trading` | Fastify | Markets, prices, wallets, the ledger, deposits, withdrawals, orders, trades, reports | MySQL, ephemeral | `127.0.0.1:3102`, HTTP/2 |
+| `notifications` | `apps/notifications`, `@vcx/notifications` | Express | Alerts, webhook deliveries, announcements, webhook settings | SQLite, in memory | `127.0.0.1:3103`, HTTP/1.1 |
 
 Each service is a separate NestJS application with its own `package.json`, `nest-cli.json`, tests and build. They share code only through the libraries under `libs/`. The contract of each one is its [service specification](../project/services/README.md).
 

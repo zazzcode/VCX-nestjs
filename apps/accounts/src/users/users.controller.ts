@@ -1,7 +1,7 @@
 import { Controller, Get, Query } from '@nestjs/common';
 import { Type } from 'class-transformer';
 import { IsEnum, IsInt, IsOptional, IsString, Max, Min } from 'class-validator';
-import { Roles, ServiceToken } from '@zazzles/exchange-internal-auth';
+import { Roles, ServiceToken } from '@vcx/internal-auth';
 import lodash from 'lodash';
 import { Role, type User } from './user.model.js';
 import { UsersService, toUser } from './users.service.js';

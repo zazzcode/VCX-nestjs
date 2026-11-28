@@ -1,6 +1,6 @@
 import { Logger } from '@nestjs/common';
 import { afterAll, afterEach, beforeAll, expect, test, vi } from 'vitest';
-import { errorCode } from '@zazzles/exchange-testing';
+import { errorCode } from '@vcx/testing';
 import jwt from 'jsonwebtoken';
 import { bearer, call, gql, signInFor, startLab, type Lab } from '../lab.js';
 import { LEGACY_FALLBACK_SECRET } from '../../src/legacy/legacy-token.guard.js';

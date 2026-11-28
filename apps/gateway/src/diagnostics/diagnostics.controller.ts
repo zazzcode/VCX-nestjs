@@ -1,5 +1,5 @@
 import { Controller, Get } from '@nestjs/common';
-import { Roles } from '@zazzles/exchange-internal-auth';
+import { Roles } from '@vcx/internal-auth';
 
 /** What a diagnostics page may say of the environment: the keys on this list, and nothing else. */
 const ENVIRONMENT_KEYS: readonly string[] = [
