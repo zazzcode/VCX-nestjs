@@ -22,7 +22,7 @@ One deliberate weakness. Each has:
 | `AUTH` | Authentication and sessions | 5 | A02, A07 | API2 | [auth.md](auth.md) |
 | `CRYPTO` | Weak hashing, weak randomness, hard-coded secrets | 3 | A02 | — | [crypto.md](crypto.md) |
 | `ACCESS` | Authorization: object, function and property level; trusted headers | 10 | A01 | API1, API3, API5, API10 | [access.md](access.md) |
-| `SQL` | SQL injection: template literals taken for prepared statements | 7 | A03 | API3 | [sql.md](sql.md) |
+| `SQL` | SQL injection: template literals taken for prepared statements | 7 | A03 | API3 | [sql.md](sql/README.md) |
 | `MONGO` | NoSQL operator injection | 6 | A03 | API3 | [mongo.md](mongo.md) |
 | `PROTO` | Prototype pollution | 3 | A08 | — | [proto.md](proto.md) |
 | `XSS` | Stored and reflected cross-site scripting | 4 | A03 | — | [xss.md](xss.md) |
@@ -142,13 +142,13 @@ One row per scenario, by family. The ID links to the scenario's agent reference.
 | [REDIR-001](redir.md#redir-001-agent) | the post-sign-in redirect follows `next` wherever it points | `gateway` | `GET /api/v1/auth/redirect` | `GET /api/v1/auth/continue`, `GET /api/v1/auth/continue-allowlisted` | A01 |
 | [RES-001](res.md#res-001-agent) | no ceiling on the page the caller asks for | `accounts` | `usersAll(limit)` | `users`, `GET /internal/users/search` | A05 · API4 |
 | [RES-002](res.md#res-002-agent) | no cap on `limit` | `trading` | `allTrades(symbol: String!, limit: Int!)` | `trades`, `tradesNamed` | A05 · API4 |
-| [SQL-001](sql.md#sql-001-agent) | `orderLookup`: an untagged template literal | `trading` | `orderLookup(id: String!)` | `order(id)`, `orderByReference(ref)` | A03 · API3 |
-| [SQL-002](sql.md#sql-002-agent) | `tradeHistory`: a `where` built by concatenation | `trading` | `tradeHistory(input: TradeHistoryInput!)` | `trades(symbol)`, `tradesNamed(symbol)` | A03 · API3 |
-| [SQL-003](sql.md#sql-003-agent) | `searchMarkets`: a `LIKE` pattern concatenated | `trading` | `searchMarkets(q: String!)` | `markets(q)`, `marketsByAssets(assets)` | A03 · API3 |
-| [SQL-004](sql.md#sql-004-agent) | `tradesSorted`: a caller-controlled sort column | `trading` | `tradesSorted(symbol: String!, sortBy: String!, sortDir: String!)` | `trades(orderBy)`, `tradesNamed` | A03 · API3 |
-| [SQL-005](sql.md#sql-005-agent) | `volumeFor`: a tag that escapes quotes and joins | `trading` | `volumeFor(symbol: String!)` | `highPrice(symbol)`, `markets(q)` | A03 · API3 |
-| [SQL-006](sql.md#sql-006-agent) | `feesPaid`: `execute()` on an interpolated string | `trading` | `feesPaid(symbol: String!)` | `settlementPrice(symbol)`, `orderByReference(ref)` | A03 · API3 |
-| [SQL-007](sql.md#sql-007-agent) | `ordersByIds`: an `IN (…)` list joined from the ids | `trading` | `ordersByIds(ids: [ID!]!)` | `ordersAmong(ids)`, `orderByReference(ref)` | A03 · API3 |
+| [SQL-001](sql/SQL-001.md#sql-001-agent) | `orderLookup`: an untagged template literal | `trading` | `orderLookup(id: String!)` | `order(id)`, `orderByReference(ref)` | A03 · API3 |
+| [SQL-002](sql/SQL-002.md#sql-002-agent) | `tradeHistory`: a `where` built by concatenation | `trading` | `tradeHistory(input: TradeHistoryInput!)` | `trades(symbol)`, `tradesNamed(symbol)` | A03 · API3 |
+| [SQL-003](sql/SQL-003.md#sql-003-agent) | `searchMarkets`: a `LIKE` pattern concatenated | `trading` | `searchMarkets(q: String!)` | `markets(q)`, `marketsByAssets(assets)` | A03 · API3 |
+| [SQL-004](sql/SQL-004.md#sql-004-agent) | `tradesSorted`: a caller-controlled sort column | `trading` | `tradesSorted(symbol: String!, sortBy: String!, sortDir: String!)` | `trades(orderBy)`, `tradesNamed` | A03 · API3 |
+| [SQL-005](sql/SQL-005.md#sql-005-agent) | `volumeFor`: a tag that escapes quotes and joins | `trading` | `volumeFor(symbol: String!)` | `highPrice(symbol)`, `markets(q)` | A03 · API3 |
+| [SQL-006](sql/SQL-006.md#sql-006-agent) | `feesPaid`: `execute()` on an interpolated string | `trading` | `feesPaid(symbol: String!)` | `settlementPrice(symbol)`, `orderByReference(ref)` | A03 · API3 |
+| [SQL-007](sql/SQL-007.md#sql-007-agent) | `ordersByIds`: an `IN (…)` list joined from the ids | `trading` | `ordersByIds(ids: [ID!]!)` | `ordersAmong(ids)`, `orderByReference(ref)` | A03 · API3 |
 | [SSRF-001](ssrf.md#ssrf-001-agent) | a webhook posted inside the lab | `notifications` | `testWebhook(url: String!)` | `setWebhookUrl(url)`, `registerWebhook(url)` | A10 · API7 |
 | [SSRF-002](ssrf.md#ssrf-002-agent) | the avatar URL is fetched wherever it points | `accounts` | `POST /internal/profile/avatar` | `setAvatarUrl`, `POST /internal/profile/avatar/fetch` | A10 · API7 |
 | [SSRF-003](ssrf.md#ssrf-003-agent) | a URL fetched and its body returned | `notifications` | `POST /internal/alerts/fetch` | `POST /internal/alerts/import`, `POST /internal/alerts/import-url` | A10 · API7 |
