@@ -54,7 +54,7 @@ One pull request.
 
 ### Strict scope constraint
 
-Every file this deliverable changes is `apps/*/package.json`, `pnpm-lock.yaml`, `tests/expected-audit.json` (by command only), `libs/testing/src/graphql.ts`, `libs/testing/src/graphql.spec.ts`, `apps/accounts/test/scenarios/auth.int-spec.ts` and `apps/accounts/test/scenarios/proto-re-res.int-spec.ts` (one test name each, D-6), `.oxlintrc.json`, `.zcode/agents/service-builder.md`, `.zazz/specifications/001-foundation.md`, `.zazz/specifications/003b-cleanup.md`, `.zazz/specifications/README.md`, `.zazz/architecture/repository-layout.md`, `.zazz/project/services/{accounts,trading,gateway}.md`, or — outside the repository — the description of pull request #2 and of #5. Anything else stops the work.
+Every file this deliverable changes is `apps/*/package.json`, `pnpm-lock.yaml`, `tests/expected-audit.json` (by command only), `libs/testing/src/graphql.ts`, `libs/testing/src/graphql.spec.ts`, `apps/accounts/test/scenarios/auth.int-spec.ts` and `apps/accounts/test/scenarios/proto-re-res.int-spec.ts` (one test name each, D-6), `.oxlintrc.json`, `.zcode/agents/service-builder.md`, `.zazz/specifications/001-foundation.md`, `.zazz/specifications/003b-cleanup.md`, `.zazz/specifications/README.md`, `.zazz/architecture/repository-layout.md`, `.zazz/architecture/data-architecture.md` (one line: trading's driver version), `.zazz/project/services/{accounts,trading,gateway}.md`, or — outside the repository — the description of pull request #2 and of #5. Anything else stops the work.
 
 ### In scope
 
@@ -69,6 +69,7 @@ Every file this deliverable changes is `apps/*/package.json`, `pnpm-lock.yaml`, 
 | `.zazz/project/services/accounts.md`, `trading.md`, `gateway.md` | modified | Their counts as built and what they left out; their dependency versions as built (AC5) |
 | `.zazz/specifications/001-foundation.md` | modified | The change log of the build (AC6) |
 | `.zazz/architecture/repository-layout.md` | modified | The tree as it is (AC7) |
+| `.zazz/architecture/data-architecture.md` | modified | One line: trading's driver is `mysql2` 3.9.3, the pin its manifest holds, where the page gave the scaffolding's 3.24.6 (section 13, the third entry) |
 | `.zazz/specifications/003b-cleanup.md`, `.zazz/specifications/README.md` | new, modified | This file; its row |
 | The descriptions of #2 and #5, by `gh pr edit` | modified | What was merged unfinished, and what finished it (AC8) |
 
@@ -222,6 +223,7 @@ Before you stop, for any reason: commit and push everything, and append "Where I
 
 - 2026-11-28 — **Scope amendment, by the Lead Agent, before any work of the build.** Finding 9 of the documentation pass (its report is `.zazz/ephemeral/003a-docs-report.md` in the worktree of pull request #9): two test names of accounts say more than the code does. Added D-6 and AC12; section 3 gains the two files, one test name each; section 8 gains its step 9. No assertion and no line of code changes. Routed to this deliverable by the Lead Agent's handoff of 2026-11-28 ("the two names only, with the accounts suite re-run"), under the Project Owner's instruction of 2026-11-28 to complete the implementation, testing and documentation of VCX; the Project Owner sees it in the pull request and may set it aside.
 - 2026-11-28 — **D-4 reversed in its means, by the Lead Agent, after a red CI run.** The first form — `graphql()` returning `{ status, ...body }` — was built (`f4a02db`), and CI on `a93a2e5` failed (run 46176925905): the suite of `apps/accounts`, one test of 146, which compares the whole answer with `toEqual`; the specification's premise that no test elsewhere was affected was false. D-4 and AC11 now say what this entry says: the type stops declaring the status, `graphql()` returns the body as before, and the unit test asserts it. The rework is one commit on top of `f4a02db`.
+- 2026-11-28 — **Scope amendment, by the Lead Agent, after the build and before its review.** One stale line outside the first draft's scope: `.zazz/architecture/data-architecture.md` gave trading's driver as `mysql2` 3.24.6 — a version no manifest holds, the scaffolding's — where `apps/trading/package.json` pins 3.9.3 (SCA-005). Found while the lead made, early, the release step's comparison of what `.zazz/` says of the pins with the audit snapshot. The scope gains that page for that one line; no acceptance criterion changes its result.
 
 ---
 
