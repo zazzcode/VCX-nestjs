@@ -1,6 +1,6 @@
 # Scenario catalogue
 
-**Status:** revised on 2026-11-26 after review by the Project Owner. Every scenario is designed; none is built.
+**Status:** revised on 2026-11-26 after review by the Project Owner; on 2026-11-28 three rows were aligned with `catalog/catalog.json` and the code after the documentation pass's review — INJECT-002 is A09 and PROTO-003 A08 (CWE-117 and CWE-1321), and the convention below on a row's path was added. Every scenario is designed; none is built.
 
 The design of each scenario — the vulnerable operation, its sink, and its protected counterparts — is in the [service specifications](services/README.md). This page is the index: every ID, what it is, where it lives, and which OWASP categories it covers.
 
@@ -15,6 +15,7 @@ IDs are final in the design. They become permanent when a scenario ships and get
 - **Scanner:** `SAST` for weaknesses in application code, `SCA` for vulnerable dependency versions.
 - **Names in code are neutral.** The specifications and this catalogue hold the answer. The vulnerable line carries a marker.
 - **OWASP column:** OWASP Top 10 (2021) and OWASP API Security Top 10 (2023), as `A03 · API3`.
+- **The operation's path:** the route of the service's own code, as `catalog/catalog.json` names it. A row that gives an `/api/v1/...` path names the gateway's route, which the gateway forwards to that service route: `PATCH /api/v1/profile` reaches `apps/accounts/src/legacy/legacy-profile.controller.ts`'s `PATCH /internal/profile`.
 
 ## Families
 
@@ -36,7 +37,7 @@ IDs are final in the design. They become permanent when a scenario ships and get
 | `CONFIG` | Security misconfiguration | A05 | API8, API9 | 4 | gateway |
 | `COOKIE` | Cookie attributes and CSRF | A05 | — | 3 | accounts, gateway |
 | `REDIR` | Open redirect | A01 | — | 1 | gateway |
-| `INJECT` | Spreadsheet-formula and log injection | A03 | — | 2 | trading, notifications |
+| `INJECT` | Spreadsheet-formula and log injection | A03, A09 | — | 2 | trading, notifications |
 | `RE` | Regular expression denial of service | A03 | — | 1 | accounts |
 | `RES` | Unrestricted resource consumption | A05 | API4 | 2 | accounts, trading |
 | `INFO` | Information exposure through logs and errors | A09, A05 | API8 | 2 | accounts, gateway |
@@ -110,7 +111,7 @@ The same mistake in seven pieces of code: a template literal taken for a prepare
 | --- | --- | --- | --- | --- |
 | PROTO-001 | A dotted path walked without checks | accounts | `setPreferenceByPath` | A08 |
 | PROTO-002 | A parsed string deep-merged | accounts | `updateNotificationSettings` | A08 |
-| PROTO-003 | `dot-prop` `set` with the caller's path | notifications | `setChannelByPath` | A08 · A06 |
+| PROTO-003 | `dot-prop` `set` with the caller's path | notifications | `setChannelByPath` | A08 |
 
 ## `XSS` — cross-site scripting
 
@@ -178,7 +179,7 @@ The same mistake in seven pieces of code: a template literal taken for a prepare
 | COOKIE-003 | A cookie-authenticated state change with no CSRF token | gateway | `POST /api/v1/profile/preferences` | A05 |
 | REDIR-001 | Open redirect after sign-in | gateway | `GET /api/v1/auth/redirect` | A01 |
 | INJECT-001 | Spreadsheet formula in a CSV export | trading | `GET /api/v1/reports/trades-raw.csv` | A03 |
-| INJECT-002 | A label forged into a log line | notifications | `createLabeledAlert` | A03 |
+| INJECT-002 | A label forged into a log line | notifications | `createLabeledAlert` | A09 |
 | RE-001 | A pattern with nested quantifiers | accounts | `updateDisplayName` | A03 |
 | RES-001 | No cap on `limit` | accounts | `usersAll` | A05 · API4 |
 | RES-002 | No cap on `limit` | trading | `allTrades` | A05 · API4 |

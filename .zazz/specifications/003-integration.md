@@ -89,7 +89,7 @@ One pull request, as the header records. If implementation shows a need to split
 
 ### Strict scope constraint
 
-Every file this specification adds or changes is under `tests/e2e/`, `scripts/check-scenarios.{mjs,spec.ts}`, `catalog/`, the two ground-truth files under `tests/`, `libs/internal-auth/src/`, the GraphQL module of accounts and that of trading with the one plugin file beside it, the tests of trading — one new file and the four that call `_entities` — section GQL-007 of `docs/vulnerabilities/gql.md`, and this file. A file outside it stops the work (section 5).
+Every file this specification adds or changes is under `tests/e2e/`, `scripts/check-scenarios.{mjs,spec.ts}`, `catalog/`, the two ground-truth files under `tests/`, `libs/internal-auth/src/`, the GraphQL module of accounts and that of trading with the one plugin file beside it, the tests of trading — one new file and the four that call `_entities` — section GQL-007 of `docs/vulnerabilities/gql.md`, the scenario catalogue document `.zazz/project/scenario-catalog.md`, and this file. A file outside it stops the work (section 5).
 
 ### In scope
 
@@ -113,6 +113,7 @@ Every file this specification adds or changes is under `tests/e2e/`, `scripts/ch
 | `docs/vulnerabilities/gql.md` | modified | Section GQL-007 only: the three subgraphs as built, every command in it run by the lead |
 | `.zazz/specifications/003-integration.md`, `.zazz/specifications/README.md` | new, modified | This file; its row in the index |
 | `AGENTS.md`, `.zazz/architecture/testing-strategy.md` | modified | One line each, saying what `pnpm scenario:check` fails on since this step: a registered scenario with no request named after it |
+| `.zazz/project/scenario-catalog.md` | modified | Aligned with `catalog/catalog.json` and the code after the review of the documentation pass: INJECT-002's and PROTO-003's categories, a line of convention on a row's path (section 13, the fifth entry) |
 
 ### Out of scope
 
@@ -443,6 +444,7 @@ Write your findings to .zazz/ephemeral/003-review-<axis>.md as you establish eac
 
 - **2026-11-28, the Lead Agent, after the review.** The header, and sections 3, 5, 6 (AC12), 7 and 13. The review of both axes found: the base's hash mispelled in two places; a claim that the two scope commands agree once #6 and #7 are merged — measured false with throwaway commits, since their two tips are both merge bases, so `main` has to be merged into this branch before the pull request shows this step's files alone; `sameSecret`'s tests named in the wrong file; and the request rule undocumented on the two pages that describe the check. The scope gains those two pages. No acceptance criterion changes its result; AC12 names the command for after the merge too. Closed with them, on the Standards axis: the GraphQL end-to-end file now uses the shared token helper of `tests/e2e/scenarios.ts`.
 - **2026-11-28, the Lead Agent, after the documentation pass (#9).** Its agent read every module against the code and found three faults in the catalogue and its check; section 6, AC1, says the counts. `counterpartsOf` now returns each counterpart once: 25 entries named one file as both `safeControl` and in `safeControls`, and the scanner's answer key held 25 rows twice (220 rows, 195 after). ACCESS-005 carries the OWASP API10 the scenario catalogue gives it — the only scenario in that category, so success criterion SC4 of the project plan was unmet — and ACCESS-006 its API1; three entries that name a different single category from the document are left as their builders wrote them. ACCESS-008 registers `ledger`, which its contract's row names as a counterpart and its test asserts. The answer key now holds 111 files and 196 rows. No acceptance criterion changes its result.
+- **2026-11-28, the Lead Agent, after the review of the documentation pass (#9).** Its Spec review found the scenario catalogue document and `catalog/catalog.json` at odds on five rows, beyond the three the entry above left as their builders wrote them. Decided by the lead, each from the code or the CWE: ACCESS-003 carries API5 and FS-002 A01, as the document gives them — a user's token calling an account-creating function is a function-level authorization failure (CWE-862), and CWE-22 is A01's — and every category stays covered; INJECT-002 is A09 in the document (CWE-117), as the built catalogue has it, and PROTO-003's row names A08 alone, the schema allowing one; and ACCESS-004's two paths are two views of one operation — the document names the gateway's `PATCH /api/v1/profile`, the catalogue the service's `PATCH /internal/profile`, which the gateway forwards to — so the document's conventions gain a line and the row stands. The scope gains that document. The snapshots do not move: the finding rows carry no `owasp`. `index.md` on #9 follows the catalogue for ACCESS-003 and FS-002 when `main` is merged into that branch.
 
 ---
 

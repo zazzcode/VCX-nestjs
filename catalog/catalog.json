@@ -862,7 +862,7 @@
     "cwe": "CWE-862",
     "owasp": {
       "top10": "A01",
-      "api": "API1"
+      "api": "API5"
     },
     "service": "accounts",
     "surface": "graphql",
@@ -1025,7 +1025,7 @@
     "scanner": "SAST",
     "cwe": "CWE-22",
     "owasp": {
-      "top10": "A04"
+      "top10": "A01"
     },
     "service": "accounts",
     "surface": "rest",
