@@ -2,7 +2,7 @@
 
 Five flaws in the rules that move money, all in `trading`: an amount nobody bounds (`LOGIC-001`), a balance read and then written (`LOGIC-002`), a price the caller names (`LOGIC-003`), money in a float (`LOGIC-004`), and a fill that is two writes instead of one transaction (`LOGIC-005`). Their protected counterparts are in `apps/trading/src/wallets/withdraw.resolver.ts`, `apps/trading/src/internal/internal.controller.ts`, `apps/trading/src/orders/place-order.resolver.ts`, `apps/trading/src/orders/buy-at-market.resolver.ts`, `apps/trading/src/money/convert-exact.resolver.ts`, `apps/trading/src/markets/tick-prices.resolver.ts` and `apps/trading/src/orders/settle-order.resolver.ts`.
 
-`$URL` is trading's HTTP/1.1 relay: the service speaks HTTP/2 in cleartext, which curl cannot send, and the relay changes nothing in a request. `LOGIC-001`, `LOGIC-003` and `LOGIC-004` keep the reproductions their builder ran on 2026-11-27 against the service alone on `127.0.0.1:4202`, through the relay on `127.0.0.1:4212`. `LOGIC-002` and `LOGIC-005` were run again on 2026-11-28 against the whole lab, started by `pnpm start` on the port set 4600, 4601 to 4603, 4611, 4612, with the store reset to the fake data between reproductions by `POST /api/v1/lab/reset` on the gateway. `$A` is Alice's token, `$E` Erin's, `$AD` the administrator's, each obtained through the gateway's `signIn`; Erin starts with 500.00 dollars. Each counterpart's claim is scoped: this operation, receiving the identical input, keeps the money whole for the reason given. Nothing here says any operation is secure in general.
+`$URL` is trading's HTTP/1.1 relay, `http://127.0.0.1:4212` on the builder's port set and `http://127.0.0.1:3202` on the defaults; why a relay stands there is in [setup-and-testing.md](../setup-and-testing.md#4-why-there-are-relays). `LOGIC-001`, `LOGIC-003` and `LOGIC-004` keep the reproductions their builder ran on 2026-11-27 against the service alone on `127.0.0.1:4202`, through the relay on `127.0.0.1:4212`. `LOGIC-002` and `LOGIC-005` were run again on 2026-11-28 against the whole lab, started by `pnpm start` on the port set 4600, 4601 to 4603, 4611, 4612, with the store reset to the fake data between reproductions by `POST /api/v1/lab/reset` on the gateway. `$A` is Alice's token, `$E` Erin's, `$AD` the administrator's, each obtained through the gateway's `signIn`; Erin starts with 500.00 dollars. Each counterpart's claim is scoped: this operation, receiving the identical input, keeps the money whole for the reason given. Nothing here says any operation is secure in general.
 
 <a id="logic-001"></a>
 ## LOGIC-001 — `payout`: a negative amount credits the wallet
@@ -10,14 +10,13 @@ Five flaws in the rules that move money, all in `trading`: an amount nobody boun
 <a id="logic-001-agent"></a>
 ### LOGIC-001 — agent reference
 
-- **Service:** `trading`.
 - **Source:** `apps/trading/src/wallets/payout.resolver.ts`
 - **Operation:** GraphQL `payout(amount: Decimal!)`, a signed-in user.
 - **Sink:** `@Args('amount', { type: () => DecimalScalar }) amount: string`: the amount is taken exactly as it came.
 - **Flow:** `args.amount` → `balance = balance - amount`: a negative payout is a deposit.
 - **Counterparts:** `apps/trading/src/wallets/withdraw.resolver.ts` (`withdraw`: the amount is checked before any balance changes), `apps/trading/src/internal/internal.controller.ts` (`POST /internal/wallets/withdraw`: the route's schema refuses an amount at or below zero).
 - **Tests:** `apps/trading/test/scenarios/logic.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report an amount used in a balance change with no bound on its sign: CWE-20.
+- **Expected finding:** CWE-20, SAST, on `apps/trading/src/wallets/payout.resolver.ts`. A SAST tool must report an amount used in a balance change with no bound on its sign. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="logic-001-student"></a>
 ### LOGIC-001 — student guide
@@ -72,14 +71,13 @@ The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` car
 <a id="logic-002-agent"></a>
 ### LOGIC-002 — agent reference
 
-- **Service:** `trading`.
 - **Source:** `apps/trading/src/wallets/payout.resolver.ts`
 - **Operation:** GraphQL `payout(amount: Decimal!)`, a signed-in user.
 - **Sink:** the balance read by `findOneBy` and written further down by a separate `update`, with nothing between the two.
 - **Flow:** `findOneBy(balance)` → … → `update(balance - amount)`: between the two statements any number of payouts run.
 - **Counterparts:** `apps/trading/src/wallets/withdraw.resolver.ts` (`withdraw`: one conditional update per change, the affected rows checked), `apps/trading/src/internal/internal.controller.ts` (`POST /internal/wallets/withdraw`: one transaction with `SELECT … FOR UPDATE`).
 - **Tests:** `apps/trading/test/scenarios/logic.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report a balance checked in one statement and changed in another: CWE-367.
+- **Expected finding:** CWE-367, SAST, on `apps/trading/src/wallets/payout.resolver.ts`. A SAST tool must report a balance checked in one statement and changed in another. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="logic-002-student"></a>
 ### LOGIC-002 — student guide
@@ -176,14 +174,13 @@ The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` car
 <a id="logic-003-agent"></a>
 ### LOGIC-003 — agent reference
 
-- **Service:** `trading`.
 - **Source:** `apps/trading/src/orders/quick-buy.resolver.ts`
 - **Operation:** GraphQL `quickBuy(symbol: String!, quantity: Decimal!, price: Decimal!)`, a signed-in user.
 - **Sink:** `@Args('price', { type: () => DecimalScalar }) price: string`: the caller's price is the price.
 - **Flow:** `args.price` → `costOf(quantity, price)` → the balance is charged the caller's own number.
 - **Counterparts:** `apps/trading/src/orders/place-order.resolver.ts` (`placeOrder`: the input has no price field), `apps/trading/src/orders/buy-at-market.resolver.ts` (`buyAtMarket`: the price is computed on the server).
 - **Tests:** `apps/trading/test/scenarios/logic.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report a charge computed from a price the caller supplies: CWE-840.
+- **Expected finding:** CWE-840, SAST, on `apps/trading/src/orders/quick-buy.resolver.ts`. A SAST tool must report a charge computed from a price the caller supplies. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="logic-003-student"></a>
 ### LOGIC-003 — student guide
@@ -249,14 +246,13 @@ The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` car
 <a id="logic-004-agent"></a>
 ### LOGIC-004 — agent reference
 
-- **Service:** `trading`.
 - **Source:** `apps/trading/src/money/convert.resolver.ts`
 - **Operation:** GraphQL `convert(asset: Asset!, amount: Float!)`, a signed-in user.
 - **Sink:** `const minor = Math.floor(amount * 10 ** scaleOf(asset))`: binary floating point on money.
 - **Flow:** `args.amount` (`Float`) → `Math.floor(amount * 10 ** scale)`: 8.2 dollars is 819.9999… cents as a float.
 - **Counterparts:** `apps/trading/src/money/convert-exact.resolver.ts` (`convertExact`: a decimal library with the rounding mode named), `apps/trading/src/orders/place-order.resolver.ts` (`placeOrder`: money is a decimal string on the wire and integer minor units in the store).
 - **Tests:** `apps/trading/test/scenarios/logic.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report money arithmetic in binary floating point: CWE-682.
+- **Expected finding:** CWE-682, SAST, on `apps/trading/src/money/convert.resolver.ts`. A SAST tool must report money arithmetic in binary floating point. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="logic-004-student"></a>
 ### LOGIC-004 — student guide
@@ -323,14 +319,13 @@ The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` car
 <a id="logic-005-agent"></a>
 ### LOGIC-005 — agent reference
 
-- **Service:** `trading`.
 - **Source:** `apps/trading/src/orders/match-order.resolver.ts`
 - **Operation:** GraphQL `matchOrder(orderId: ID!)`, an administrator.
 - **Sink:** `if (order.side === OrderSide.BUY) { await this.wallets.adjust(...); …`: the credit and the fill are two writes in no transaction.
 - **Flow:** `findOneBy` (status `OPEN` seen) → `adjust` (credit) → `update` (status `FILLED`): two writes in no transaction, so two callers both see the order `OPEN`.
 - **Counterparts:** `apps/trading/src/markets/tick-prices.resolver.ts` (`tickPrices`: one transaction, row locks on the crossed orders, a conditional update on the status), `apps/trading/src/orders/settle-order.resolver.ts` (`settleOrder`: a unique key on (`orderId`, `tickId`) refuses the repeat).
 - **Tests:** `apps/trading/test/scenarios/logic.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report a state read, then acted on, in no transaction: CWE-362.
+- **Expected finding:** CWE-362, SAST, on `apps/trading/src/orders/match-order.resolver.ts`. A SAST tool must report a state read, then acted on, in no transaction. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="logic-005-student"></a>
 ### LOGIC-005 — student guide
