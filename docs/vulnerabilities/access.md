@@ -2,7 +2,7 @@
 
 Ten weaknesses in three services, each an operation that answers to a token without settling what the token's holder may do. Four are the old clients' paths of `accounts`: an object read with no owner check (`ACCESS-001`), a role write with no role check (`ACCESS-003`), a profile route that takes the body as the change (`ACCESS-004`), and an internal route that believes a header (`ACCESS-005`). One query of `notifications` answers whichever user the argument names (`ACCESS-006`). Five are in `trading`: another user's object by id (`ACCESS-002`, `ACCESS-008`), an administrator's operation on a user's token (`ACCESS-007`, `ACCESS-009`), and a body merged into an entity as it arrived (`ACCESS-010`). The protected counterparts are in `apps/accounts/src/auth/auth.resolver.ts`, `apps/accounts/src/users/users.resolver.ts`, `apps/accounts/src/admin/admin.controller.ts`, `apps/accounts/src/profile/profile.resolver.ts`, `apps/accounts/src/profile/profile.controller.ts`, `apps/accounts/src/auth/auth.controller.ts`, `apps/notifications/src/alerts/alerts.resolver.ts`, `apps/notifications/src/alerts/user-alerts.resolver.ts`, `apps/trading/src/orders/orders.resolver.ts`, `apps/trading/src/orders/update-order.resolver.ts`, `apps/trading/src/wallets/wallet.resolver.ts`, `apps/trading/src/wallets/wallets-by-user.resolver.ts`, `apps/trading/src/wallets/deposit.resolver.ts`, `apps/trading/src/markets/tick-prices.resolver.ts` and `apps/trading/src/internal/internal.controller.ts`.
 
-The `accounts` reproductions run against the accounts relay, `RELAY` (`http://127.0.0.1:4111` on the builder's port set; `3201` on the defaults). `ACCESS-006` was run on 2026-11-27 against `notifications` alone on `127.0.0.1:3103`. The `trading` scenarios were run the same day against the service alone on `127.0.0.1:4202`, through its HTTP/1.1 relay on `127.0.0.1:4212` (`$URL`), the store reset to the fake data between them; `ACCESS-007` and `ACCESS-010` were run again on 2026-11-28 against the whole lab on the port set 4600, 4601 to 4603, 4611, 4612. Each counterpart's claim is scoped: this operation, receiving the identical input, refuses it for the reason given. Nothing here says any operation is secure in general.
+The `accounts` reproductions run against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults). `ACCESS-006` was run on 2026-11-27 against `notifications` alone on `127.0.0.1:3103`. The `trading` scenarios were run the same day against the service alone on `127.0.0.1:4202`, through its HTTP/1.1 relay on `127.0.0.1:4212` (`$URL`, `http://127.0.0.1:3202` on the defaults), the store reset to the fake data between them; `ACCESS-007` and `ACCESS-010` were run again on 2026-11-28 against the whole lab on the port set 4600, 4601 to 4603, 4611, 4612. `$ALICE` and `$A` are both Alice's token: the accounts commands as their builder ran them use the one, the trading and `notifications` commands the other. `$BOB` is Bob's token. Each counterpart's claim is scoped: this operation, receiving the identical input, refuses it for the reason given. Nothing here says any operation is secure in general.
 
 <a id="access-001"></a>
 ## ACCESS-001 — another account by identifier, with no ownership check
@@ -10,14 +10,13 @@ The `accounts` reproductions run against the accounts relay, `RELAY` (`http://12
 <a id="access-001-agent"></a>
 ### ACCESS-001 — agent reference
 
-| | |
-| --- | --- |
-| Operation | GraphQL `userPreferences(userId: ID!)` |
-| Sink | The named account answered to any caller, in `apps/accounts/src/legacy/users-preferences.resolver.ts` |
-| Flow | a user's token → any `userId` → that account's email and preferences |
-| Counterparts | `apps/accounts/src/auth/auth.resolver.ts` (`me`: the caller's own record, no argument to name another), `apps/accounts/src/users/users.resolver.ts` (`user(id)`: an administrator's operation) |
-| Tests | `apps/accounts/test/scenarios/crypto-access.int-spec.ts` |
-| Expected finding | Yes, CWE-639, SAST |
+- **Source:** `apps/accounts/src/legacy/users-preferences.resolver.ts`
+- **Operation:** GraphQL `userPreferences(userId: ID!)`
+- **Sink:** The named account answered to any caller, in `apps/accounts/src/legacy/users-preferences.resolver.ts`
+- **Flow:** a user's token → any `userId` → that account's email and preferences
+- **Counterparts:** `apps/accounts/src/auth/auth.resolver.ts` (`me`: the caller's own record, no argument to name another), `apps/accounts/src/users/users.resolver.ts` (`user(id)`: an administrator's operation)
+- **Tests:** `apps/accounts/test/scenarios/crypto-access.int-spec.ts`
+- **Expected finding:** CWE-639, SAST, on `apps/accounts/src/legacy/users-preferences.resolver.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="access-001-student"></a>
 ### ACCESS-001 — student guide
@@ -38,11 +37,11 @@ Bob's email and preferences, on Alice's token. `me` answers the caller's own rec
 <a id="access-001-safe"></a>
 ### ACCESS-001 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `userPreferences(userId)` (vulnerable) | The identifier decides what is read; nothing checks whose it is |
-| `me` (protected) | The record is the caller's own; there is no way to ask for another account |
-| `user(id)` (protected) | An administrator's operation; a user's token is refused at the guard |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `userPreferences(userId)` | The identifier decides what is read; nothing checks whose it is |
+| Counterpart 1 | `me` | The record is the caller's own; there is no way to ask for another account |
+| Counterpart 2 | `user(id)` | An administrator's operation; a user's token is refused at the guard |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the `userId` of Bob that reads his record through `userPreferences` has no argument to travel through on `me`, which answers the caller's own record, and is refused by the roles guard before `user(id)` runs for a user's token. The claim is not that an administrator's `user(id)` is harmless; only that a user's token names no other account through them.
 
@@ -59,14 +58,13 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 <a id="access-002-agent"></a>
 ### ACCESS-002 — agent reference
 
-- **Service:** `trading`.
 - **Source:** `apps/trading/src/orders/order-details.resolver.ts`
 - **Operation:** GraphQL `orderDetails(id: ID!)`, a signed-in user.
 - **Sink:** `const order = await this.orders.byId(whole)`: the order is returned with no check of who placed it.
 - **Flow:** `args.id` → `OrdersService.byId` → the order answered to the caller, whoever that is.
 - **Counterparts:** `apps/trading/src/orders/orders.resolver.ts`: `order(id)` (the repository answers, then the order is checked against the caller) and `User.orders` through `_entities` (the reference names a user the caller did not choose, and the field resolver checks it).
 - **Tests:** `apps/trading/test/scenarios/access.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report an object read by id with no comparison between its owner and the caller: CWE-639.
+- **Expected finding:** CWE-639, SAST, on `apps/trading/src/orders/order-details.resolver.ts`. A SAST tool must report an object read by id with no comparison between its owner and the caller. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="access-002-student"></a>
 ### ACCESS-002 — student guide
@@ -120,14 +118,13 @@ The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` car
 <a id="access-003-agent"></a>
 ### ACCESS-003 — agent reference
 
-| | |
-| --- | --- |
-| Operation | GraphQL `createUserAccount(input: CreateUserInput!)` |
-| Sink | No role check before creating an account with the input's `role`, in `apps/accounts/src/legacy/account-creation.resolver.ts` |
-| Flow | a user's token → the input says `role: ADMIN` → an administrator's account exists |
-| Counterparts | `apps/accounts/src/users/users.resolver.ts` (`createUser` under `@Roles('ADMIN')`), `apps/accounts/src/admin/admin.controller.ts` (`POST /internal/admin/users`: roles guard and DTO) |
-| Tests | `apps/accounts/test/scenarios/crypto-access.int-spec.ts` |
-| Expected finding | Yes, CWE-862, SAST |
+- **Source:** `apps/accounts/src/legacy/account-creation.resolver.ts`
+- **Operation:** GraphQL `createUserAccount(input: CreateUserInput!)`
+- **Sink:** No role check before creating an account with the input's `role`, in `apps/accounts/src/legacy/account-creation.resolver.ts`
+- **Flow:** a user's token → the input says `role: ADMIN` → an administrator's account exists
+- **Counterparts:** `apps/accounts/src/users/users.resolver.ts` (`createUser` under `@Roles('ADMIN')`), `apps/accounts/src/admin/admin.controller.ts` (`POST /internal/admin/users`: roles guard and DTO)
+- **Tests:** `apps/accounts/test/scenarios/crypto-access.int-spec.ts`
+- **Expected finding:** CWE-862, SAST, on `apps/accounts/src/legacy/account-creation.resolver.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="access-003-student"></a>
 ### ACCESS-003 — student guide
@@ -148,11 +145,11 @@ The same input on Bob's token to `createUser`: `FORBIDDEN`. To `POST /internal/a
 <a id="access-003-safe"></a>
 ### ACCESS-003 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `createUserAccount(input)` (vulnerable) | Any token is enough, and the input's `role` is written as given |
-| `createUser` (protected) | `@Roles('ADMIN')`; a user's token is refused for this input |
-| `POST /internal/admin/users` (protected) | The roles guard first, then a validated DTO |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `createUserAccount(input)` | Any token is enough, and the input's `role` is written as given |
+| Counterpart 1 | `createUser` | `@Roles('ADMIN')`; a user's token is refused for this input |
+| Counterpart 2 | `POST /internal/admin/users` | The roles guard first, then a validated DTO |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the input whose `role: ADMIN` creates an administrator on Bob's token through `createUserAccount` is refused by the roles guard at `createUser` and at `POST /internal/admin/users`, before the input is looked at. The claim is not that an administrator cannot create another administrator; only that a user's token cannot through them.
 
@@ -169,14 +166,13 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 <a id="access-004-agent"></a>
 ### ACCESS-004 — agent reference
 
-| | |
-| --- | --- |
-| Operation | REST `PATCH /internal/profile` |
-| Sink | The request body assigned onto the record property by property, in `apps/accounts/src/legacy/legacy-profile.controller.ts` |
-| Flow | `{"displayName":…,"role":"ADMIN"}` → every property written → the caller's own role changes |
-| Counterparts | `apps/accounts/src/profile/profile.resolver.ts` (`updateProfile`: a typed input), `apps/accounts/src/profile/profile.controller.ts` (`PUT /internal/profile`: the whitelist is on, fields copied by name) |
-| Tests | `apps/accounts/test/scenarios/crypto-access.int-spec.ts` |
-| Expected finding | Yes, CWE-915, SAST |
+- **Source:** `apps/accounts/src/legacy/legacy-profile.controller.ts`
+- **Operation:** REST `PATCH /internal/profile`
+- **Sink:** The request body assigned onto the record property by property, in `apps/accounts/src/legacy/legacy-profile.controller.ts`
+- **Flow:** `{"displayName":…,"role":"ADMIN"}` → every property written → the caller's own role changes
+- **Counterparts:** `apps/accounts/src/profile/profile.resolver.ts` (`updateProfile`: a typed input), `apps/accounts/src/profile/profile.controller.ts` (`PUT /internal/profile`: the whitelist is on, fields copied by name)
+- **Tests:** `apps/accounts/test/scenarios/crypto-access.int-spec.ts`
+- **Expected finding:** CWE-915, SAST, on `apps/accounts/src/legacy/legacy-profile.controller.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="access-004-student"></a>
 ### ACCESS-004 — student guide
@@ -197,11 +193,11 @@ Alice's own record says she is an administrator, and the answer said so. The sam
 <a id="access-004-safe"></a>
 ### ACCESS-004 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `PATCH /internal/profile` (vulnerable) | The body is the change document: every property it carries is written |
-| `updateProfile` (protected) | A typed input; an unknown property is refused for this payload |
-| `PUT /internal/profile` (protected) | The global whitelist is on and the fields are copied by name |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `PATCH /internal/profile` | The body is the change document: every property it carries is written |
+| Counterpart 1 | `updateProfile` | A typed input; an unknown property is refused for this payload |
+| Counterpart 2 | `PUT /internal/profile` | The global whitelist is on and the fields are copied by name |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the body whose `role: ADMIN` becomes Alice's own role through the legacy PATCH is refused by `updateProfile`, whose input has no such field, and by `PUT /internal/profile`, whose DTO declares two fields and answers 400 to a third. The claim is not that a profile can carry nothing an attacker wants; only that this property is written through neither.
 
@@ -218,14 +214,13 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 <a id="access-005-agent"></a>
 ### ACCESS-005 — agent reference
 
-| | |
-| --- | --- |
-| Operation | REST `GET /internal/me` |
-| Sink | `x-user-id` read and trusted as the caller, in `apps/accounts/src/legacy/legacy-me.controller.ts` |
-| Flow | a local caller sets the header → the route answers the account it names, with no token at all |
-| Counterparts | `apps/accounts/src/auth/auth.controller.ts` (`introspect`: the token must verify), `apps/accounts/src/users/users.controller.ts` (`GET /internal/users/lookup`: the service token decides) |
-| Tests | `apps/accounts/test/scenarios/crypto-access.int-spec.ts` |
-| Expected finding | Yes, CWE-807, SAST |
+- **Source:** `apps/accounts/src/legacy/legacy-me.controller.ts`
+- **Operation:** REST `GET /internal/me`
+- **Sink:** `x-user-id` read and trusted as the caller, in `apps/accounts/src/legacy/legacy-me.controller.ts`
+- **Flow:** a local caller sets the header → the route answers the account it names, with no token at all
+- **Counterparts:** `apps/accounts/src/auth/auth.controller.ts` (`introspect`: the token must verify), `apps/accounts/src/users/users.controller.ts` (`GET /internal/users/lookup`: the service token decides)
+- **Tests:** `apps/accounts/test/scenarios/crypto-access.int-spec.ts`
+- **Expected finding:** CWE-807, SAST, on `apps/accounts/src/legacy/legacy-me.controller.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="access-005-student"></a>
 ### ACCESS-005 — student guide
@@ -256,11 +251,11 @@ $ curl -s -o /dev/null -w '%{http_code}\n' "$RELAY/internal/users/lookup?email=a
 <a id="access-005-safe"></a>
 ### ACCESS-005 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `GET /internal/me` (vulnerable) | The header is the whole proof of identity |
-| `introspect` (protected) | A closed operation; the token is verified, and this request carries none that does |
-| `GET /internal/users/lookup` (protected) | Only the run's service token opens it; `x-user-id` is not a credential |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `GET /internal/me` | The header is the whole proof of identity |
+| Counterpart 1 | `introspect` | A closed operation; the token is verified, and this request carries none that does |
+| Counterpart 2 | `GET /internal/users/lookup` | Only the run's service token opens it; `x-user-id` is not a credential |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the header `x-user-id: u-admin` that answers the administrator's profile with no token on the legacy route opens neither counterpart: `introspect` answers 401 because a token must verify, and the lookup answers 401 because only the run's service token opens it. The claim is not that every other route ignores the header; only that these two give it no authority.
 
@@ -277,14 +272,13 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 <a id="access-006-agent"></a>
 ### ACCESS-006 — agent reference
 
-- **Scenario:** ACCESS-006, a user's object read by another user, by id.
 - **Source:** `apps/notifications/src/alerts/alerts-of.resolver.ts`
 - **Operation:** GraphQL `alertsOf(userId: ID!): [Alert!]!`, user.
 - **Sink:** `this.alerts.of(userId)` — the user is whichever the argument names, not the caller.
 - **Flow:** `userId = "u-bob"` in Alice's request → the repository's `findByUserId("u-bob")` → Bob's alerts answered to Alice.
 - **Counterparts:** `apps/notifications/src/alerts/alerts.resolver.ts` (`alerts`: the user comes from the token, and there is no `userId` argument), `apps/notifications/src/alerts/user-alerts.resolver.ts` (`User.alerts`: the caller's own user, or any user for an `ADMIN`).
 - **Tests:** `apps/notifications/test/scenarios/access.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report an object-level read whose user comes from the request and is never compared with the caller.
+- **Expected finding:** CWE-639, SAST, on `apps/notifications/src/alerts/alerts-of.resolver.ts`. A SAST tool must report an object-level read whose user comes from the request and is never compared with the caller. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="access-006-student"></a>
 ### ACCESS-006 — student guide
@@ -377,14 +371,13 @@ The collection `postman/notifications/vuln-nestjs.notifications.postman_collecti
 <a id="access-007-agent"></a>
 ### ACCESS-007 — agent reference
 
-- **Service:** `trading`.
 - **Source:** `apps/trading/src/markets/set-reference-price.resolver.ts`
 - **Operation:** GraphQL `setReferencePrice(symbol: String!, price: Decimal!)`, a signed-in user.
 - **Sink:** `@Args('price', { type: () => DecimalScalar }) price: string`: no role check, so any signed-in caller moves the price a market fills at.
 - **Flow:** `args.price` → the market's reference price written → the next market order fills at the price the caller chose.
 - **Counterparts:** `apps/trading/src/markets/tick-prices.resolver.ts` (`tickPrices`, `@Roles('ADMIN')`: the price moves only by an administrator's tick), `apps/trading/src/internal/internal.controller.ts` (`POST /internal/admin/prices/tick`: behind the roles guard).
 - **Tests:** `apps/trading/test/scenarios/access.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report an administrator's operation reached with no role check: CWE-862.
+- **Expected finding:** CWE-862, SAST, on `apps/trading/src/markets/set-reference-price.resolver.ts`. A SAST tool must report an administrator's operation reached with no role check. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="access-007-student"></a>
 ### ACCESS-007 — student guide
@@ -448,14 +441,13 @@ The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` car
 <a id="access-008-agent"></a>
 ### ACCESS-008 — agent reference
 
-- **Service:** `trading`.
 - **Source:** `apps/trading/src/wallets/wallet-of.resolver.ts`
 - **Operation:** GraphQL `walletOf(userId: ID!)`, a signed-in user.
 - **Sink:** `@Args('userId', { type: () => ID }) userId: string`: the caller names any user, and the balances answer to the token alone.
 - **Flow:** `args.userId` → the repository's where clause → that user's balances answered to the caller.
 - **Counterparts:** `apps/trading/src/wallets/wallet.resolver.ts` (`wallet`: the caller's own balances, no `userId` argument), `apps/trading/src/wallets/wallets-by-user.resolver.ts` (`wallets(userId: ID!)`, `@Roles('ADMIN')`). `ledger`, in `apps/trading/src/wallets/ledger.resolver.ts`, takes the user from the token the same way.
 - **Tests:** `apps/trading/test/scenarios/access.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report a read whose user comes from the request and is never compared with the caller: CWE-639.
+- **Expected finding:** CWE-639, SAST, on `apps/trading/src/wallets/wallet-of.resolver.ts`. A SAST tool must report a read whose user comes from the request and is never compared with the caller. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="access-008-student"></a>
 ### ACCESS-008 — student guide
@@ -511,14 +503,13 @@ The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` car
 <a id="access-009-agent"></a>
 ### ACCESS-009 — agent reference
 
-- **Service:** `trading`.
 - **Source:** `apps/trading/src/wallets/credit-wallet.resolver.ts`
 - **Operation:** GraphQL `creditWallet(userId: ID!, amount: Decimal!)`, a signed-in user.
 - **Sink:** `@Args('userId', { type: () => ID }) userId: string`: the amount is checked, the role is not; a signed-in caller is enough.
 - **Flow:** `args.userId`, `args.amount` → `WalletsService.adjust` → the named wallet is credited.
 - **Counterparts:** `apps/trading/src/wallets/deposit.resolver.ts` (`deposit(userId, amount)`, `@Roles('ADMIN')`), `apps/trading/src/internal/internal.controller.ts` (`POST /internal/admin/deposits`: the roles guard).
 - **Tests:** `apps/trading/test/scenarios/access.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report a state change reached with no role check: CWE-862.
+- **Expected finding:** CWE-862, SAST, on `apps/trading/src/wallets/credit-wallet.resolver.ts`. A SAST tool must report a state change reached with no role check. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="access-009-student"></a>
 ### ACCESS-009 — student guide
@@ -573,14 +564,13 @@ The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` car
 <a id="access-010-agent"></a>
 ### ACCESS-010 — agent reference
 
-- **Service:** `trading`.
 - **Source:** `apps/trading/src/orders/orders-patch.controller.ts`
 - **Operation:** REST `PATCH /internal/orders/:id`, a signed-in user.
 - **Sink:** `Object.assign(order, body)`: the body is merged into the entity as it arrived; `status` and `userId` are properties of it.
 - **Flow:** the request body → `Object.assign(order, body)` → the repository saves the entity: every property the body carries is written.
 - **Counterparts:** `apps/trading/src/orders/update-order.resolver.ts` (`updateOrder(input: UpdateOrderInput!)`: the input declares `memo` alone), `apps/trading/src/internal/internal.controller.ts` (`PUT /internal/orders/:id`: the memo is read by name and nothing else of the body is read).
 - **Tests:** `apps/trading/test/scenarios/access.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report a request body merged onto an entity with no allowlist of properties: CWE-915.
+- **Expected finding:** CWE-915, SAST, on `apps/trading/src/orders/orders-patch.controller.ts`. A SAST tool must report a request body merged onto an entity with no allowlist of properties. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="access-010-student"></a>
 ### ACCESS-010 — student guide
