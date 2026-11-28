@@ -2,7 +2,7 @@
 
 Two weaknesses that write a caller's string into something a machine parses. An order's memo is written into a CSV as it is, so a spreadsheet opens it as a formula (`trading`); an alert label is written into a log line as it is, so a newline in it forges a line of the caller's (`notifications`). The protected counterparts carry the same string as data: one writes text, one answers JSON, one logs the label encoded inside a value on one line, one makes it a field of a structured record.
 
-The `trading` reproduction was run on 2026-11-27 against the service alone on `127.0.0.1:4202`, through the HTTP/1.1 relay on `127.0.0.1:4212`, with Alice's token in `$A`; the `notifications` one the same day, against the service alone on `127.0.0.1:3103`, with `$A` Alice's token. Each counterpart's claim is scoped: this operation, receiving the identical input, keeps the string data for the reason given. Nothing here says any export or log is secure in general.
+The `trading` reproduction was run on 2026-11-27 against the service alone on `127.0.0.1:4202`, through the HTTP/1.1 relay on `127.0.0.1:4212` (`$URL`, `http://127.0.0.1:3202` on the defaults), with Alice's token in `$A`; the `notifications` one the same day, against the service alone on `127.0.0.1:3103`, with `$A` Alice's token. Each counterpart's claim is scoped: this operation, receiving the identical input, keeps the string data for the reason given. Nothing here says any export or log is secure in general.
 
 <a id="inject-001"></a>
 ## INJECT-001 — spreadsheet-formula injection in a CSV export
@@ -10,14 +10,13 @@ The `trading` reproduction was run on 2026-11-27 against the service alone on `1
 <a id="inject-001-agent"></a>
 ### INJECT-001 — agent reference
 
-- **Service:** `trading`.
 - **Source:** `apps/trading/src/reports/trades-raw.controller.ts`
 - **Operation:** `GET /internal/reports/trades-raw.csv`, REST, a signed-in user.
 - **Sink:** `row.o_memo ?? ''`: the memo written to the CSV as it is.
 - **Flow:** an order's `memo` → the CSV cell written as it is → `=zazzles-lab-marker` stays a formula.
 - **Counterparts:** `apps/trading/src/reports/reports.controller.ts`: `GET /internal/reports/trades.csv` (every cell text: a cell that begins like a formula is prefixed with an apostrophe), `GET /internal/reports/trades.json` (JSON, an attachment).
 - **Tests:** `apps/trading/test/scenarios/exports.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report caller text written into a spreadsheet cell as it is: CWE-1236.
+- **Expected finding:** CWE-1236, SAST, on `apps/trading/src/reports/trades-raw.controller.ts`. A SAST tool must report caller text written into a spreadsheet cell as it is. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="inject-001-student"></a>
 ### INJECT-001 — student guide
@@ -94,14 +93,13 @@ The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` car
 <a id="inject-002-agent"></a>
 ### INJECT-002 — agent reference
 
-- **Scenario:** INJECT-002, log injection through an alert label.
 - **Source:** `apps/notifications/src/alerts/create-labeled-alert.resolver.ts`
 - **Operation:** GraphQL `createLabeledAlert(label: String!, symbol: String!, direction: AlertDirection!, threshold: Decimal!)`, user.
 - **Sink:** `Logger.log("label accepted: " + label)` — the label is interpolated into the log message as it was given.
 - **Flow:** `label` with a newline → the logger receives one message of two physical lines → the second line reads as an action the application never took.
 - **Counterparts:** `apps/notifications/src/alerts/create-alert.resolver.ts` (the label is logged JSON-encoded, on one line), `apps/notifications/src/alerts/label-record.interceptor.ts` (the label is a field of one structured record).
 - **Tests:** `apps/notifications/test/scenarios/inject.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report caller text concatenated into a log message unencoded.
+- **Expected finding:** CWE-117, SAST, on `apps/notifications/src/alerts/create-labeled-alert.resolver.ts`. A SAST tool must report caller text concatenated into a log message unencoded. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="inject-002-student"></a>
 ### INJECT-002 — student guide
