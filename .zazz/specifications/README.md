@@ -39,8 +39,11 @@ The steps are defined in the [implementation plan](../project/implementation-pla
 | `003-integration.md` | 3 — Integration | `phase-3-integration` | In implementation since 2026-11-28 |
 | `003a-vulnerability-docs.md` | The documentation pass over `docs/vulnerabilities/`, beside Step 3 | `phase-3a-vulnerability-docs` | In implementation since 2026-11-28 |
 | `003b-cleanup.md` | The cleanup after Step 2: dependencies nothing imports, the contracts' counts, SC10's lint rule | `phase-2-cleanup` | In implementation since 2026-11-28 |
+| `003c-package-scope.md` | The package scope: the ten workspace packages are `@vcx/*`, the lab's own name | `phase-3c-package-scope` | In implementation since 2026-11-28, [pull request 11](https://github.com/zazzcode/vuln-nestjs/pull/11) |
 | `004-dependencies.md` | 4 — The dependency pins | `phase-4-dependencies` | Planned |
 | `005-release.md` | 5 — Verification and release | `phase-5-release` | Planned |
+
+The specifications up to `003b-cleanup.md` name the workspace packages as they were until [pull request 11](https://github.com/zazzcode/vuln-nestjs/pull/11): `@zazzles/exchange-*`, since `@vcx/*`.
 
 ## What every deliverable specification cites
 
