@@ -548,9 +548,9 @@
       "high": 12,
       "critical": 4
     },
-    "dependencies": 536,
+    "dependencies": 530,
     "devDependencies": 0,
-    "optionalDependencies": 19,
+    "optionalDependencies": 25,
     "totalDependencies": 555
   },
   "retired": []
