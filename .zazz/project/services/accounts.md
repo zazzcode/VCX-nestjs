@@ -131,9 +131,9 @@ The gateway path is what a client calls. The service path is what the gateway ca
 | `GET /api/v1/admin/users.html` → `GET /internal/admin/users-html` | vulnerable | admin | XSS-004 |
 | — `GET /internal/me` | vulnerable | trusts `x-user-id` | ACCESS-005 |
 
-**Counts.** 33 scenarios on 28 vulnerable operations. 41 safe operations: 21 GraphQL and 20 REST. About 1.5 safe for every vulnerable one.
+**Counts.** 33 scenarios on 28 vulnerable operations. 42 safe operations are built: 40 protected counterparts and 2 others, one and a half safe operations for every vulnerable one. Nothing is left out: the 41 operations of the tables above are built ([the deliverable specification](../../specifications/002a-accounts.md), section 7), and the forty-second is `GET /internal/sessions/public-key`, AUTH-001's key publication, which its decision 1 added beside the tables. See [ADR-013](../../architecture/decisions/ADR-013-counterpart-and-one-and-a-half-safe-per-vulnerable.md).
 
-**Dependency versions this service is built with.** `jsonwebtoken` 8.5.1 and `node-serialize` 0.0.4, the pins SCA-001 and SCA-007, because AUTH-001 and DESER-001 are not exploitable without them. `ejs` 3.1.10 and `node-fetch` 2.7.0, the controls for SCA-004 and SCA-003. **AUTH-001 needs an RSA key pair.** The attack signs a token with a public key as an HMAC secret, so the fake data must include a key pair and the service must publish its public key. Where it is published is left to the service's deliverable specification.
+**Dependency versions this service is built with.** `jsonwebtoken` 8.5.1, `lodash` 4.17.20 and `node-serialize` 0.0.4, the pins SCA-001, SCA-002 and SCA-007: AUTH-001 and DESER-001 are not exploitable without the first and the third, and the second is reached at run time by the user searches. `ejs` 3.1.10 and `node-fetch` 2.7.0, the controls for SCA-004 and SCA-003. **AUTH-001 needs an RSA key pair.** The attack signs a token with a public key as an HMAC secret, so the fake data must include a key pair and the service must publish its public key. Where it is published is left to the service's deliverable specification.
 
 ## 5. Scenarios
 
