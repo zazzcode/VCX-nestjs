@@ -16,7 +16,7 @@
     "flow": "args.id -> template literal -> dataSource.query(`SELECT ... WHERE id = ${id} LIMIT 1`): the id is SQL text",
     "safeControl": "apps/trading/src/orders/orders.resolver.ts",
     "safeControls": ["apps/trading/src/orders/order-by-reference.resolver.ts"],
-    "documentation": "docs/vulnerabilities/trading-sql.md",
+    "documentation": "docs/vulnerabilities/sql.md",
     "test": "apps/trading/test/scenarios/sql.int-spec.ts",
     "expectedFinding": true
   },
@@ -37,7 +37,7 @@
     "flow": "args.input.symbol -> `t.symbol = '${symbol}' AND t.side = '${side}'` -> createQueryBuilder.where(raw fragment)",
     "safeControl": "apps/trading/src/trades/trades.resolver.ts",
     "safeControls": ["apps/trading/src/trades/trades-named.resolver.ts"],
-    "documentation": "docs/vulnerabilities/trading-sql.md",
+    "documentation": "docs/vulnerabilities/sql.md",
     "test": "apps/trading/test/scenarios/sql.int-spec.ts",
     "expectedFinding": true
   },
@@ -58,7 +58,7 @@
     "flow": "args.q -> `m.symbol LIKE '%${q}%'` -> createQueryBuilder.where(raw fragment)",
     "safeControl": "apps/trading/src/markets/markets.resolver.ts",
     "safeControls": ["apps/trading/src/markets/markets-by-assets.resolver.ts"],
-    "documentation": "docs/vulnerabilities/trading-sql.md",
+    "documentation": "docs/vulnerabilities/sql.md",
     "test": "apps/trading/test/scenarios/sql.int-spec.ts",
     "expectedFinding": true
   },
@@ -79,7 +79,7 @@
     "flow": "args.sortBy -> orderBy(`t.${sortBy}`, direction): an expression of the caller's choosing orders the rows",
     "safeControl": "apps/trading/src/trades/trades.resolver.ts",
     "safeControls": ["apps/trading/src/trades/trades-named.resolver.ts"],
-    "documentation": "docs/vulnerabilities/trading-sql.md",
+    "documentation": "docs/vulnerabilities/sql.md",
     "test": "apps/trading/test/scenarios/sql.int-spec.ts",
     "expectedFinding": true
   },
@@ -100,7 +100,7 @@
     "flow": "args.symbol -> sqlText tag (escapes quotes, joins pieces) -> dataSource.query(one string)",
     "safeControl": "apps/trading/src/trades/high-price.resolver.ts",
     "safeControls": ["apps/trading/src/markets/markets.resolver.ts"],
-    "documentation": "docs/vulnerabilities/trading-sql.md",
+    "documentation": "docs/vulnerabilities/sql.md",
     "test": "apps/trading/test/scenarios/sql.int-spec.ts",
     "expectedFinding": true
   },
@@ -121,7 +121,7 @@
     "flow": "args.symbol -> template literal with no placeholder -> SqlClient.execute(interpolated string)",
     "safeControl": "apps/trading/src/markets/settlement-price.resolver.ts",
     "safeControls": ["apps/trading/src/orders/order-by-reference.resolver.ts"],
-    "documentation": "docs/vulnerabilities/trading-sql.md",
+    "documentation": "docs/vulnerabilities/sql.md",
     "test": "apps/trading/test/scenarios/sql.int-spec.ts",
     "expectedFinding": true
   },
@@ -142,7 +142,7 @@
     "flow": "args.ids -> ids.join(', ') inside `... id IN (${...})` -> dataSource.query(one string)",
     "safeControl": "apps/trading/src/orders/orders-among.resolver.ts",
     "safeControls": ["apps/trading/src/orders/order-by-reference.resolver.ts"],
-    "documentation": "docs/vulnerabilities/trading-sql.md",
+    "documentation": "docs/vulnerabilities/sql.md",
     "test": "apps/trading/test/scenarios/sql.int-spec.ts",
     "expectedFinding": true
   },
@@ -166,7 +166,7 @@
       "apps/trading/src/wallets/wallets-by-user.resolver.ts",
       "apps/trading/src/wallets/ledger.resolver.ts"
     ],
-    "documentation": "docs/vulnerabilities/trading-access.md",
+    "documentation": "docs/vulnerabilities/access.md",
     "test": "apps/trading/test/scenarios/access.int-spec.ts",
     "expectedFinding": true
   },
@@ -187,7 +187,7 @@
     "flow": "args.id -> OrdersService.byId -> returned to the caller with no check of who placed the order",
     "safeControl": "apps/trading/src/orders/orders.resolver.ts",
     "safeControls": [],
-    "documentation": "docs/vulnerabilities/trading-access.md",
+    "documentation": "docs/vulnerabilities/access.md",
     "test": "apps/trading/test/scenarios/access.int-spec.ts",
     "expectedFinding": true
   },
@@ -208,7 +208,7 @@
     "flow": "args.userId, args.amount -> WalletsService.adjust: the amount is checked, the role never is",
     "safeControl": "apps/trading/src/wallets/deposit.resolver.ts",
     "safeControls": ["apps/trading/src/internal/internal.controller.ts"],
-    "documentation": "docs/vulnerabilities/trading-access.md",
+    "documentation": "docs/vulnerabilities/access.md",
     "test": "apps/trading/test/scenarios/access.int-spec.ts",
     "expectedFinding": true
   },
@@ -229,7 +229,7 @@
     "flow": "request body -> Object.assign(order, body) -> repository.save: status and userId are properties of the entity",
     "safeControl": "apps/trading/src/orders/update-order.resolver.ts",
     "safeControls": ["apps/trading/src/internal/internal.controller.ts"],
-    "documentation": "docs/vulnerabilities/trading-access.md",
+    "documentation": "docs/vulnerabilities/access.md",
     "test": "apps/trading/test/scenarios/access.int-spec.ts",
     "expectedFinding": true
   },
@@ -250,7 +250,7 @@
     "flow": "args.price -> repository.update(referencePrice): no role check, any signed-in caller moves the price",
     "safeControl": "apps/trading/src/markets/tick-prices.resolver.ts",
     "safeControls": ["apps/trading/src/internal/internal.controller.ts"],
-    "documentation": "docs/vulnerabilities/trading-access.md",
+    "documentation": "docs/vulnerabilities/access.md",
     "test": "apps/trading/test/scenarios/access.int-spec.ts",
     "expectedFinding": true
   },
@@ -271,7 +271,7 @@
     "flow": "args.amount -> taken exactly as it came -> balance = balance - amount: a negative payout is a deposit",
     "safeControl": "apps/trading/src/wallets/withdraw.resolver.ts",
     "safeControls": ["apps/trading/src/internal/internal.controller.ts"],
-    "documentation": "docs/vulnerabilities/trading-logic.md",
+    "documentation": "docs/vulnerabilities/logic.md",
     "test": "apps/trading/test/scenarios/logic.int-spec.ts",
     "expectedFinding": true
   },
@@ -292,7 +292,7 @@
     "flow": "findOneBy(balance) -> ... -> update(balance - amount): between the two statements any number of payouts run",
     "safeControl": "apps/trading/src/wallets/withdraw.resolver.ts",
     "safeControls": ["apps/trading/src/internal/internal.controller.ts"],
-    "documentation": "docs/vulnerabilities/trading-logic.md",
+    "documentation": "docs/vulnerabilities/logic.md",
     "test": "apps/trading/test/scenarios/logic.int-spec.ts",
     "expectedFinding": true
   },
@@ -313,7 +313,7 @@
     "flow": "args.price -> costOf(quantity, price) -> balance charged the caller's own number",
     "safeControl": "apps/trading/src/orders/place-order.resolver.ts",
     "safeControls": ["apps/trading/src/orders/buy-at-market.resolver.ts"],
-    "documentation": "docs/vulnerabilities/trading-logic.md",
+    "documentation": "docs/vulnerabilities/logic.md",
     "test": "apps/trading/test/scenarios/logic.int-spec.ts",
     "expectedFinding": true
   },
@@ -333,7 +333,7 @@
     "flow": "args.amount (Float) -> Math.floor(amount * 10 ** scale): 8.2 dollars is 819.9999... cents as a float",
     "safeControl": "apps/trading/src/money/convert-exact.resolver.ts",
     "safeControls": ["apps/trading/src/orders/place-order.resolver.ts"],
-    "documentation": "docs/vulnerabilities/trading-logic.md",
+    "documentation": "docs/vulnerabilities/logic.md",
     "test": "apps/trading/test/scenarios/logic.int-spec.ts",
     "expectedFinding": true
   },
@@ -354,7 +354,7 @@
     "flow": "findOneBy (status OPEN seen) -> adjust (credit) -> update (status FILLED): two writes in no transaction",
     "safeControl": "apps/trading/src/markets/tick-prices.resolver.ts",
     "safeControls": ["apps/trading/src/orders/settle-order.resolver.ts"],
-    "documentation": "docs/vulnerabilities/trading-logic.md",
+    "documentation": "docs/vulnerabilities/logic.md",
     "test": "apps/trading/test/scenarios/logic.int-spec.ts",
     "expectedFinding": true
   },
@@ -374,7 +374,7 @@
     "flow": "orders.memo -> CSV cell written as it is: =zazzles-lab-marker stays a formula",
     "safeControl": "apps/trading/src/reports/reports.controller.ts",
     "safeControls": [],
-    "documentation": "docs/vulnerabilities/trading-inject.md",
+    "documentation": "docs/vulnerabilities/inject.md",
     "test": "apps/trading/test/scenarios/exports.int-spec.ts",
     "expectedFinding": true
   },
@@ -394,7 +394,7 @@
     "flow": ":name param -> join(REPORTS_DIRECTORY, name) -> readFile: ..%2F..%2Fpackage.json reads the service manifest",
     "safeControl": "apps/trading/src/reports/reports.controller.ts",
     "safeControls": [],
-    "documentation": "docs/vulnerabilities/trading-fs.md",
+    "documentation": "docs/vulnerabilities/fs.md",
     "test": "apps/trading/test/scenarios/exports.int-spec.ts",
     "expectedFinding": true
   },
@@ -415,7 +415,7 @@
     "flow": "args.limit -> repository take: the caller's number, uncapped, sizes the answer",
     "safeControl": "apps/trading/src/trades/trades.resolver.ts",
     "safeControls": ["apps/trading/src/trades/trades-named.resolver.ts"],
-    "documentation": "docs/vulnerabilities/trading-res.md",
+    "documentation": "docs/vulnerabilities/res.md",
     "test": "apps/trading/test/scenarios/graph.int-spec.ts",
     "expectedFinding": true
   },
@@ -436,7 +436,7 @@
     "flow": "args.toUserId -> { ...order, user: { id: toUserId } }: the reference the gateway resolves is the caller's choice",
     "safeControl": "apps/trading/src/orders/place-order.resolver.ts",
     "safeControls": ["apps/trading/src/orders/orders.resolver.ts"],
-    "documentation": "docs/vulnerabilities/trading-gql.md",
+    "documentation": "docs/vulnerabilities/gql.md",
     "test": "apps/trading/test/scenarios/graph.int-spec.ts",
     "expectedFinding": true
   },
