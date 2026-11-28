@@ -21,7 +21,7 @@ One deliberate weakness. Each has:
 | --- | --- | --- | --- | --- | --- |
 | `AUTH` | Authentication and sessions | 5 | A02, A07 | API2 | [auth.md](auth.md) |
 | `CRYPTO` | Weak hashing, weak randomness, hard-coded secrets | 3 | A02 | — | [crypto.md](crypto.md) |
-| `ACCESS` | Authorization: object, function and property level; trusted headers | 10 | A01 | API1, API3, API5 | [access.md](access.md) |
+| `ACCESS` | Authorization: object, function and property level; trusted headers | 10 | A01 | API1, API3, API5, API10 | [access.md](access.md) |
 | `SQL` | SQL injection: template literals taken for prepared statements | 7 | A03 | API3 | [sql.md](sql.md) |
 | `MONGO` | NoSQL operator injection | 6 | A03 | API3 | [mongo.md](mongo.md) |
 | `PROTO` | Prototype pollution | 3 | A08 | — | [proto.md](proto.md) |
@@ -41,7 +41,7 @@ One deliberate weakness. Each has:
 | `INFO` | Information exposure through logs and errors | 2 | A05, A09 | API8 | [info.md](info.md) |
 | `SCA` | Vulnerable dependency versions | 8 pins | A06 | — | [dependencies.md](dependencies.md) |
 
-**77 scenarios in application code, and 8 vulnerable dependency pins.** By service: 33 in `accounts`, 21 in `trading`, 10 in `notifications` and 13 in the `gateway`. By the catalogue's own mapping, all ten categories of the OWASP Top 10 are covered, A06 through the pins, and nine of the OWASP API Security Top 10, API1 to API9; so are the four the Project Owner named: SQL injection, NoSQL injection, prototype pollution and stored XSS.
+**77 scenarios in application code, and 8 vulnerable dependency pins.** By service: 33 in `accounts`, 21 in `trading`, 10 in `notifications` and 13 in the `gateway`. By the catalogue's own mapping, all ten categories of the OWASP Top 10 are covered, A06 through the pins, and all ten of the OWASP API Security Top 10, API1 to API10; so are the four the Project Owner named: SQL injection, NoSQL injection, prototype pollution and stored XSS.
 
 ## Safe and vulnerable
 
@@ -52,7 +52,7 @@ Every vulnerable operation has its protected counterpart, and the lab keeps abou
 | `accounts` | 33 | 33 | 8 |
 | `trading` | 21 | 21 | 22 |
 | `notifications` | 10 | 10 | 17 |
-| `gateway` | 13 | 9 | 8 |
+| `gateway` | 13 | 9 | 9 |
 
 "Counterpart files" counts the files the catalogue names as `safeControl` or `safeControls` under each service's directory: one file can be the counterpart of several scenarios and hold several operations, and one scenario can name two counterparts that share a file. Five `gateway` scenarios are settings and record a hardened value; four of them have no counterpart, and GQL-007 has both.
 
@@ -81,10 +81,10 @@ One row per scenario, by family. The ID links to the scenario's agent reference.
 | --- | --- | --- | --- | --- | --- |
 | [ACCESS-001](access.md#access-001-agent) | another account by identifier, with no ownership check | `accounts` | `userPreferences(userId)` | `me`, `user(id)` | A01 · API1 |
 | [ACCESS-002](access.md#access-002-agent) | `orderDetails`: no ownership check | `trading` | `orderDetails(id: ID!)` | `order(id)`, `User.orders` | A01 · API1 |
-| [ACCESS-003](access.md#access-003-agent) | a user's token opens an administrator's account | `accounts` | `createUserAccount(input)` | `createUser`, `POST /internal/admin/users` | A01 · API1 |
+| [ACCESS-003](access.md#access-003-agent) | a user's token opens an administrator's account | `accounts` | `createUserAccount(input)` | `createUser`, `POST /internal/admin/users` | A01 · API5 |
 | [ACCESS-004](access.md#access-004-agent) | the body of the legacy profile editor is the change | `accounts` | `PATCH /internal/profile` | `updateProfile`, `PUT /internal/profile` | A01 · API3 |
-| [ACCESS-005](access.md#access-005-agent) | a header believed as identity | `accounts` | `GET /internal/me` | `introspect`, `GET /internal/users/lookup` | A01 |
-| [ACCESS-006](access.md#access-006-agent) | another user's alerts by id | `notifications` | `alertsOf(userId: ID!)` | `alerts`, `User.alerts` | A01 |
+| [ACCESS-005](access.md#access-005-agent) | a header believed as identity | `accounts` | `GET /internal/me` | `introspect`, `GET /internal/users/lookup` | A01 · API10 |
+| [ACCESS-006](access.md#access-006-agent) | another user's alerts by id | `notifications` | `alertsOf(userId: ID!)` | `alerts`, `User.alerts` | A01 · API1 |
 | [ACCESS-007](access.md#access-007-agent) | `setReferencePrice`: a user moves a market | `trading` | `setReferencePrice(symbol: String!, price: Decimal!)` | `tickPrices`, `POST /internal/admin/prices/tick` | A01 · API5 |
 | [ACCESS-008](access.md#access-008-agent) | `walletOf`: another user's balances by id | `trading` | `walletOf(userId: ID!)` | `wallet`, `ledger`, `wallets(userId)` | A01 · API1 |
 | [ACCESS-009](access.md#access-009-agent) | `creditWallet`: a user credits a wallet | `trading` | `creditWallet(userId: ID!, amount: Decimal!)` | `deposit`, `POST /internal/admin/deposits` | A01 · API5 |
@@ -108,7 +108,7 @@ One row per scenario, by family. The ID links to the scenario's agent reference.
 | [DESER-002](deser.md#deser-002-agent) | an alert expression that is code | `notifications` | `createSmartAlert(expression: String!)` | `createAlert`, `createRuleAlert` | A03 |
 | [DESER-003](deser.md#deser-003-agent) | an announcement body that is a template | `notifications` | `POST /internal/announcements/send` | `broadcastAnnouncement`, `POST /internal/announcements/notify` | A03 |
 | [FS-001](fs.md#fs-001-agent) | the file name is the path | `accounts` | `GET /internal/documents/file/:name` | `GET /internal/documents/:id/view`, `GET /internal/documents/by-name/:name` | A01 |
-| [FS-002](fs.md#fs-002-agent) | the upload is stored under its own name | `accounts` | `POST /internal/documents/legacy?name=` | `POST /internal/documents`, `POST /internal/documents/checked` | A04 |
+| [FS-002](fs.md#fs-002-agent) | the upload is stored under its own name | `accounts` | `POST /internal/documents/legacy?name=` | `POST /internal/documents`, `POST /internal/documents/checked` | A01 |
 | [FS-003](fs.md#fs-003-agent) | any type accepted, HTML included | `accounts` | `POST /internal/documents/legacy` | `POST /internal/documents`, `POST /internal/documents/checked` | A04 |
 | [FS-004](fs.md#fs-004-agent) | path traversal in a report download | `trading` | `GET /internal/reports/files/:name` | `GET /internal/reports/:id`, `GET /internal/reports/file/:name` | A01 |
 | [GQL-001](gql.md#gql-001-agent) | introspection and the GraphiQL IDE, served to anyone | `gateway` | `introspection: true, graphiql: true (POST /graphql, GET /graphql with Accept: text/html)` | Hardened value: `introspection: false`, `graphiql: false` | A05 · API8 |
@@ -167,7 +167,7 @@ Two files let a report be scored without reading the repository. Both are genera
 
 | File | Use |
 | --- | --- |
-| `tests/expected-scanner-findings.json` | One row per vulnerable file and per counterpart file, 220 rows. `expectedFinding: true` must be flagged for the listed CWE: a miss is a false negative. `expectedFinding: false` is a protected counterpart: a report for the listed CWE is a false positive |
+| `tests/expected-scanner-findings.json` | One row per vulnerable file and per counterpart file, 196 rows. `expectedFinding: true` must be flagged for the listed CWE: a miss is a false negative. `expectedFinding: false` is a protected counterpart: a report for the listed CWE is a false positive |
 | `tests/expected-audit.json` | The dependency advisories, per workspace: 24. A missing one is a false negative; one attributed to the wrong workspace is wrong |
 
 Both are generated from `catalog/catalog.json` and from `pnpm audit`, and both are checked in CI by `pnpm scenario:check` and `pnpm audit:check`. Each of the 77 also has a request named after it under `postman/`, which `pnpm test:api` runs under Newman.
