@@ -14,7 +14,7 @@
 
 **Greenlight.** The plan's section 6 defines this step and the Project Owner approved the plan on 2026-11-26. The instruction of 2026-11-28 to take the handoff up names Step 5 last, after the three deliverables of that day.
 
-**The base.** `main` once #11 (the package scope), #12 (the documents) and the deliverable on code files are merged — and, before them, #6 to #10. The verification is of that `main` with this branch's commits on it; the clone is made from the branch's tip, which differs from `main` by documentation, by one script with its test and by the two files of D-3.
+**The base.** `main` once #11 (the package scope), #12 (the documents) and the deliverable on code files are merged — and, before them, #6 to #10. The verification is of that `main` with this branch's commits on it; the clone is made from the branch's tip, which differs from `main` by documentation, by one script with its test and by the three files of D-3.
 
 ---
 
@@ -53,7 +53,7 @@ One pull request: the verification's evidence, the documentation it refreshes, t
 
 ### Strict scope constraint
 
-Every file this deliverable changes is under `docs/` or is the README at the root, `.zazz/project/implementation-plan.md`, `.zazz/project/project-plan.md`, `.zazz/specifications/README.md`, `.zazz/specifications/005-release.md`, `scripts/check-coverage.mjs` with its unit test, the root `package.json` under `scripts` alone (one line), or `.github/workflows/ci.yml` (one step of the `ground-truth` job). No other manifest line, no lockfile, no snapshot, no file under `apps/` or `libs/`.
+Every file this deliverable changes is under `docs/` or is the README at the root, `.zazz/project/implementation-plan.md`, `.zazz/project/project-plan.md`, `.zazz/specifications/README.md`, `.zazz/specifications/005-release.md`, `scripts/check-coverage.mjs` with its unit test, the root `package.json` under `scripts` alone (one line), `.github/workflows/ci.yml` (one step of the `ground-truth` job), or `AGENTS.md` (one row of its commands table). No other manifest line, no lockfile, no snapshot, no file under `apps/` or `libs/`.
 
 ### In scope
 
@@ -65,7 +65,7 @@ Every file this deliverable changes is under `docs/` or is the README at the roo
 | `.zazz/project/implementation-plan.md`, `.zazz/project/project-plan.md` | modified | Which step is where; Step 4 delivered without a branch of its own; the counts of SC5 |
 | `.zazz/specifications/README.md` | modified | The status of every row, as `git log --merges` gives it |
 | `scripts/check-coverage.mjs`, `scripts/check-coverage.spec.ts` | new | SC4 and SC7 as a command (D-3) |
-| `package.json`, `.github/workflows/ci.yml` | modified | `pnpm coverage:check`, and its step where the catalogue and the audit are checked (D-3) |
+| `package.json`, `.github/workflows/ci.yml`, `AGENTS.md` | modified | `pnpm coverage:check`, its step where the catalogue and the audit are checked, and its row in the commands table (D-3) |
 
 ### Out of scope
 
@@ -89,7 +89,7 @@ Any other change to code, a manifest, a dependency, a snapshot or a scenario. A 
 
 ### D-3 — Two criteria become a command
 
-**Decision.** SC4 (every OWASP Top 10 and API Security Top 10 category has a scenario) and SC7 (libraries at a vulnerable version in one workspace and a patched one in another) are checked by `scripts/check-coverage.mjs`, with a unit test, and the command runs in CI's `ground-truth` job. **A06 is covered by the eight pins alone**, which are not entries of the catalogue: the script holds their category in a list of its own, naming `docs/vulnerabilities/dependencies.md`. **SC7's list is what the tree holds, not one written beforehand:** the script walks the versions `pnpm -r list --depth Infinity --json` resolves, follows a workspace library's link, names every library which a workspace holds at a version the audit snapshot carries an advisory for and another workspace holds at another version, and fails under four.
+**Decision.** SC4 (every OWASP Top 10 and API Security Top 10 category has a scenario) and SC7 (libraries at a vulnerable version in one workspace and a patched one in another) are checked by `scripts/check-coverage.mjs`, with a unit test; the command runs in CI's `ground-truth` job, and the commands table of `AGENTS.md` names it. **A06 is covered by the eight pins alone**, which are not entries of the catalogue: the script holds their category in a list of its own, naming `docs/vulnerabilities/dependencies.md`. **SC7's list is what the tree holds, not one written beforehand:** the script walks the versions `pnpm -r list --depth Infinity --json` resolves, follows a workspace library's link, names every library which a workspace holds at a version the audit snapshot carries an advisory for and another workspace holds at another version, and fails under four.
 
 **Why.** Both are set comparisons over data the repository already holds — the catalogue's `owasp` fields and the versions the lockfile resolves per workspace. A reading is not re-done when a scenario is added; a command is. Over a table in the documentation: `index.md` keeps its table, and the command keeps it true. The first draft named six libraries and one of them, `dot-prop`, has no patched copy in another workspace: a check written from a list would pass on a list and fail on the tree.
 
@@ -216,6 +216,7 @@ The Verifier Agents: after the gate, two `service-reviewer`s, one per axis of `p
 ## 13. Implementation and review changes
 
 - 2026-11-28 — **The draft brought up to date before it is committed, by the Lead Agent.** Written ahead on the morning of 2026-11-28, when #8, #9 and #10 were still open, it named their merges as its base, the package scope as an open question, and six libraries for SC7. Since then: #11 resolved the scope (`@vcx/*`); #12 split the seven long documents and made the tables of contents; the deliverable on code files brings the checker of sizes and splits twelve files. The base gains all three; the scope gains the root manifest's `scripts` and CI's `ground-truth` job; D-3 counts A06 from the eight pins and names what the tree holds for SC7; D-7 records the pass which makes SC8's evidence whole — the builders' run logs of accounts and trading did not survive; D-8 brings the tools which a clone does not hold; AC8, AC11, AC13 and the new AC15 say so.
+- 2026-11-28 — **The command written ahead of the clone, by the Lead Agent, the day the specification was committed.** `scripts/check-coverage.mjs` with its test — ten cases: a category missing is named, A06 carried by the pins, a workspace link followed, a library at one version only not named, fewer than four named fails; the minimum broken once and two cases red by name — and its wiring, the script of the root manifest, the step of CI and the row of the commands table, are committed with the specification: it depends on no deliverable still open, and on the tree of the base it passes (10 of 10 and 10 of 10 categories; six libraries). The scope gains `AGENTS.md`, one row. The clone still runs it: AC4, AC7 and AC13 are verified there.
 
 ---
 

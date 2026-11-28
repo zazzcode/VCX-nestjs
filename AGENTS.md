@@ -35,7 +35,7 @@ Violating any of these is a bad change, however green the tests.
 
 ## Repository commands
 
-All from the root. Each was last run on 2026-11-26, the `git config` line on 2026-11-27 and the `scenario:check` line on 2026-11-28.
+All from the root. Each was last run on 2026-11-26, the `git config` line on 2026-11-27, the `scenario:check` line and `pnpm coverage:check` on 2026-11-28.
 
 | Command | What it does |
 | --- | --- |
@@ -52,6 +52,7 @@ All from the root. Each was last run on 2026-11-26, the `git config` line on 202
 | `pnpm scenario:check`, `pnpm scenario:update` | Compares the scenario ground truth with the catalogue, or rewrites it. The check fails when a registered file changed, when a catalogue entry points at a file that does not exist, or when a registered scenario has no request named after it under `postman/`. Never hand-edit `tests/expected-hashes.json` or `tests/expected-scanner-findings.json`. |
 | `pnpm audit:check`, `pnpm audit:update` | Compares the production audit with `tests/expected-audit.json`, or rewrites it. An advisory leaves only by name: `pnpm audit:update --retire <id>`. |
 | `pnpm audit:lab` | The raw production audit. A nonzero exit is the lab working, once it has its pins. |
+| `pnpm coverage:check` | The two coverage criteria of the project plan, as one command from an installed tree: every OWASP Top 10 and API Security Top 10 category has a scenario (A06 by the eight dependency pins), and libraries at a vulnerable version in one workspace and a patched one in another, four at least, named from the tree. |
 
 Before a commit, run `pnpm lint`, `pnpm format:check` and whatever tests cover what you changed, and read each exit code. Four builders at once share the machine: a service's builder runs only that service's integration tests (`pnpm --filter @zazzles/exchange-<service> test:int`). The root `test:int`, `test:e2e` and `test:api` take every port of the lab; to run one of them anyway, move the lab with the start command's variables (`GATEWAY_PORT`, `ACCOUNTS_PORT`, `TRADING_PORT`, `NOTIFICATIONS_PORT`, `ACCOUNTS_RELAY_PORT`, `TRADING_RELAY_PORT`). While a builder runs database tests on the same machine, do not run those three: the end-to-end suite can hang, and the stop check compares the whole machine. CI is the evidence for them.
 

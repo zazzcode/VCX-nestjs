@@ -96,6 +96,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: The catalogue, the registered files and the audit
         run: pnpm scenario:check && pnpm audit:check
+      - name: The coverage the project plan promises
+        run: pnpm coverage:check
 
   audit:
     name: The raw audit, as information
