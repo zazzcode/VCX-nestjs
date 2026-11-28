@@ -50,7 +50,7 @@ One pull request.
 
 ### Strict scope constraint
 
-Every file this deliverable changes, adds or removes is Markdown under `docs/` or `.zazz/`, `catalog/catalog.json`, or — the tools of the round, never committed — a script or a record under `.zazz/ephemeral/` of the worktree. Anything else stops the work.
+Every file this deliverable changes, adds or removes is Markdown under `docs/` or `.zazz/`, `catalog/catalog.json`, `catalog/catalog.schema.json` (the pattern of an entry's `documentation` alone), `scripts/check-scenarios.spec.ts` (one case, under its block `the schema`), or — the tools of the round, never committed — a script or a record under `.zazz/ephemeral/` of the worktree. Anything else stops the work.
 
 ### In scope
 
@@ -59,12 +59,14 @@ Every file this deliverable changes, adds or removes is Markdown under `docs/` o
 | `docs/vulnerabilities/{access,gql,logic,sql}.md` | removed | The four family modules over the line (D-1) |
 | `docs/vulnerabilities/{access,gql,logic,sql}/README.md` and `<ID>.md` for each of their 29 scenarios | new | The index; one file per scenario (D-1, D-4) |
 | `docs/vulnerabilities/index.md` | modified | Its 33 links to the four modules; "How each scenario is documented"; its own table of contents |
-| `docs/README.md` | modified | The row of the family modules; its table of contents |
+| `docs/README.md` | modified | The row of the family modules |
 | `catalog/catalog.json` | modified, by script | The `documentation` of the 29 entries: the scenario's file |
+| `catalog/catalog.schema.json` | modified, by hand | The pattern of `documentation` admits both shapes (D-10) |
+| `scripts/check-scenarios.spec.ts` | modified | One case which asserts the pattern (D-10, AC4) |
 | `.zazz/project/scenario-catalog.md` | modified | The one `documentation` value of its example entry; its table of contents |
 | `.zazz/specifications/{001-foundation,002c-notifications,003-integration}.md` | removed | The three specifications over the line (D-3) |
 | `.zazz/specifications/{001-foundation,002c-notifications,003-integration}/README.md` and their six files | new | The index and the six section groups |
-| The five files which link to one of the three: `003b-cleanup.md`, `003a-vulnerability-docs.md`, `002d-gateway.md`, `.zazz/specifications/README.md`, `.zazz/project/services/notifications.md` | modified | Thirteen links, their targets moved (D-8) |
+| The four files which link to one of the three by a Markdown link: `003b-cleanup.md`, `003a-vulnerability-docs.md`, `.zazz/specifications/README.md`, `.zazz/project/services/notifications.md`; the three links between the three specifications; and the 85 same-file anchor links inside them (73 and 12) | modified | Their targets moved: a link to a file, to its index or to the part which holds its heading (D-8) |
 | Every other document of about 150 lines or more under `docs/` and `.zazz/`, and the root's `README.md` and `AGENTS.md` if they reach it | modified | A table of contents before the first section, and no other line (D-5) |
 | `.zazz/specifications/README.md`, `.zazz/specifications/003d-documents-size.md` | modified, new | This specification's row; this file |
 
@@ -85,7 +87,7 @@ Every file this deliverable changes, adds or removes is Markdown under `docs/` o
 
 **Decision.** For each of `access`, `gql`, `logic`, `sql`: the folder `docs/vulnerabilities/<family>/` holds `README.md` — the module's title line and its introduction, verbatim, then `## Contents` and a table with one row per scenario (`[<ID>](<ID>.md)` and the title of its heading) — and `<ID>.md` for each scenario, named by the scenario's ID in capitals: the scenario's section from its anchor `<a id="<id>"></a>` to the last line before the next scenario's anchor, whole.
 
-**Why.** Over splitting by service: `access.md` holds three services, `gql.md` two; a reader looks for a scenario, and an agent is sent for one — one scenario, one file, is the smallest context which answers. Over two parts: a cut at a line count lands inside a scenario. The largest section is 104 lines (`logic.md`), so no file of a scenario needs a table of contents of its own.
+**Why.** Over splitting by service: `access.md` holds three services, `gql.md` two; a reader looks for a scenario, and an agent is sent for one — one scenario, one file, is the smallest context which answers. Over two parts: a cut at a line count lands inside a scenario. The largest section is 174 lines (GQL-007) and the next 114 (LOGIC-005); GQL-007's file alone, of the twenty-nine, reaches the line of D-5 and has a table of contents of its five sections.
 
 ### D-2 — The four over the line are split; the sixteen under it stay one module each
 
@@ -150,6 +152,12 @@ Every file this deliverable changes, adds or removes is Markdown under `docs/` o
 
 **Why.** One rule, one checker: two checkers of one rule written in two pull requests would differ by the time the second landed.
 
+### D-10 — The catalogue's schema admits both shapes of a documentation path
+
+**Decision.** The pattern of an entry's `documentation` becomes `^docs/vulnerabilities/([a-z0-9-]+|[a-z0-9-]+/[A-Z]+-[0-9]{3})\.md$` — a family module which stays (`<family>.md`) or a file of a scenario (`<family>/<ID>.md`); never the index of a family, which documents no scenario of its own. One case in `scripts/check-scenarios.spec.ts`, under `the schema`, asserts it through `validateAgainst`: a module which stays is admitted, a file of a scenario is admitted, `docs/vulnerabilities/access/README.md` is refused — written first and seen red against the pattern of the base, then green.
+
+**Why.** The first draft listed the catalogue and not the schema it is held to; `pnpm scenario:check` validates every entry against it, and a value it refuses is a red check. Over widening the pattern to any path under the folder: a pattern is a rule, and the rule is that an entry's documentation is its module or its own file. Over no case in the specification: the pattern of `documentation` had none, and a rule without a test is a reading.
+
 ---
 
 ## 5. Agent implementation rules
@@ -173,11 +181,11 @@ Commit and push to `phase-3d-documents-size` only; never merge, never touch anot
 - **AC1 — No document over the line.** `git ls-files -z '*.md' ':!.agents/*' | xargs -0 wc -l | grep -v ' total$' | awk '$1>=400'` prints nothing on the tip. Verified by that command.
 - **AC2 — The four families.** For each of `access`, `gql`, `logic`, `sql`: `docs/vulnerabilities/<family>/` holds `README.md` and one file per scenario, named `<ID>.md`; the README holds the old module's title and introduction verbatim and a table of one row per scenario; each file of a scenario holds its section as D-1 and D-4 give it. Verified by proofs 1, 2 and 3, their outputs in the run log: the old module's lines all placed, 259 fenced lines the same set, 174 anchors each once.
 - **AC3 — The three specifications.** For each: `README.md` holds the header block and section 0 verbatim and a table of the six files; the six files are as the table of D-3, each section whole, section 13 alone in its file. Verified by proof 1, and by `git ls-files .zazz/specifications/<folder>` listing seven files.
-- **AC4 — The catalogue and the ground truth.** The `documentation` of each of the 29 entries is `docs/vulnerabilities/<family>/<ID>.md`; `pnpm scenario:check` exits 0; `tests/expected-hashes.json`, `tests/expected-scanner-findings.json`, `tests/expected-audit.json` and `pnpm-lock.yaml` are byte-identical to the base. Verified by a script which compares the catalogue's `id` with the file it names, and by `git diff <base>..HEAD --stat -- tests pnpm-lock.yaml` printing nothing.
+- **AC4 — The catalogue and the ground truth.** The `documentation` of each of the 29 entries is `docs/vulnerabilities/<family>/<ID>.md`; `pnpm scenario:check` exits 0; `tests/expected-hashes.json`, `tests/expected-scanner-findings.json`, `tests/expected-audit.json` and `pnpm-lock.yaml` are byte-identical to the base. The schema's pattern is that of D-10; the case of `scripts/check-scenarios.spec.ts` is red with the pattern of the base and green with the new one, both runs in the run log; with a value planted in one entry which the pattern must refuse — the index of a family — `pnpm scenario:check` is red; restored, green. Verified by a script which compares the catalogue's `id` with the file it names, and by `git diff <base>..HEAD --stat -- tests pnpm-lock.yaml` printing nothing.
 - **AC5 — Every link resolves.** Proof 4 exits 0 on the tip; its count of links is in the run log, with the count of the base's 219 which resolve under the computing function. Verified by that run.
 - **AC6 — The tables of contents.** Every document outside `.agents/` of 150 lines or more which is not the index of a split document has a table of contents as D-5 gives it, and no other line of it changed: `git diff <base>..HEAD -- <document>` shows only added lines. Verified by proof 5 over the list of AC1's command with `150` for `400`.
 - **AC7 — The pages which describe the shape.** `index.md`'s "How each scenario is documented" says that a family is one module or a folder with an index and one file per scenario, and that the sections and anchors are the same in both; `docs/README.md`'s row says the same; the example entry of the scenario catalogue document names a file of a scenario. Verified by reading.
-- **AC8 — Scope.** `git diff origin/main...HEAD --name-only` lists only Markdown under `docs/` and `.zazz/` and `catalog/catalog.json`. Verified by that command.
+- **AC8 — Scope.** `git diff origin/main...HEAD --name-only` lists only Markdown under `docs/` and `.zazz/`, `catalog/catalog.json`, `catalog/catalog.schema.json` and `scripts/check-scenarios.spec.ts`. Verified by that command.
 - **AC9 — Clean.** `pnpm lint` (0 warnings), `pnpm format:check`, `pnpm test`, `pnpm scenario:check`, `pnpm audit:check`: each exit 0 on the tip; `doc-check` over the documents changed, its output in the run log.
 - **AC10 — The proofs can fail.** Each of the five scripts reports the loss planted for it — a line removed from a file of a scenario, a fenced line altered, an anchor dropped, a link broken, a heading added to a document and not to its table of contents — and passes again with the loss undone, with nothing of the planting left in `git status`. Verified by the ten runs in the run log.
 - **AC11 — This specification.** Under 400 lines, with its table of contents, and its row in the specifications' index with its pull request.
@@ -195,7 +203,7 @@ No test of the repository. The proofs are the five scripts of D-6, tools of the 
 1. This specification, committed first; the draft pull request opened by the Lead Agent.
 2. The scripts, written and proven on their planted losses before any document moves (AC10): the split of a family module, the split of a specification, the table of contents, and the five proofs. One commit is not needed: they are not files of the repository.
 3. One family at a time, the shortest first — `logic`, `sql`, `gql`, `access`: the folder; the 6 to 11 links of `index.md`; the `documentation` of its entries in the catalogue; proofs 1 to 4; `pnpm scenario:check`. One commit, one push per family.
-4. One specification at a time, the shortest first — `003-integration`, `001-foundation`, `002c-notifications`: the folder; the links to it; proofs 1 to 4. One commit, one push each.
+4. One specification at a time, the shortest first — `003-integration`, `001-foundation`, `002c-notifications`: the folder; the links to it; proofs 1 to 4. A part of 150 lines or more has its table of contents in the same commit as its specification (AC6). One commit, one push each.
 5. The three pages of AC7: one commit.
 6. The tables of contents, one folder at a time — `docs/`, `.zazz/architecture/`, `.zazz/project/`, `.zazz/specifications/` (this specification among them) — with proof 5 and proof 4. One commit, one push each.
 7. `doc-check`; the five proofs on the tip; AC1 and AC8; the report; "Where I stopped".
@@ -272,7 +280,8 @@ The Verifier Agents: after the gate, two `service-reviewer`s, one per axis of `p
 
 ## 13. Implementation and review changes
 
-No changes recorded.
+- 2026-11-28 — **Four corrections of the survey, by the documentation agent, accepted by the Lead Agent before the first document moved.** D-1: the largest section of a scenario is 174 lines (GQL-007), not 104 — the first draft measured between consecutive headings and never a file's last section; GQL-007's file has a table of contents under D-5. Section 3: four files link to the three specifications, three links run between them, and 85 same-file anchor links stand inside them; the first draft's thirteen counted mentions. `docs/README.md` is under the line of D-5. Section 8: a part of 150 lines or more has its table of contents with its specification. No acceptance criterion changes its result.
+- 2026-11-28 — **The catalogue's schema, by the Lead Agent, on the documentation agent's halt.** Before any tracked file changed, the agent stopped: `catalog/catalog.schema.json` pinned an entry's `documentation` to a flat module, which refuses every value AC4 asks for, and section 3 did not name the file. D-10 and AC4 now say what this entry says; section 3 gains the schema and the one case of the checker's specification which asserts it. No other acceptance criterion changes its result; AC8 lists the two files with section 3, as its own command shows them.
 
 ---
 
