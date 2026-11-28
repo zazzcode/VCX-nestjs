@@ -16,7 +16,7 @@ The reproduction was run on 2026-11-27 against the gateway alone on `127.0.0.1:4
 - **Flow:** a link or a page the attacker controls carries `?next=http://127.0.0.1:4010/landing`; the caller, signed in, is redirected off-site by the lab's own address.
 - **Counterparts:** `apps/gateway/src/redirects/continue.controller.ts` — `continue` (a fixed relative path), `continue-allowlisted` (an origin in `REDIRECT_ORIGINS`).
 - **Tests:** `apps/gateway/test/scenarios/edge.int-spec.ts` (the gateway alone, against stand-ins) and `tests/e2e/scenarios-edge.e2e-spec.ts` (the whole lab).
-- **Expected finding:** CWE-601 on the redirect controller. A report on the two counterpart routes for this CWE is a false positive.
+- **Expected finding:** CWE-601, SAST, on `apps/gateway/src/redirects/redirect.controller.ts`. A report on the two counterpart routes for this CWE is a false positive.
 
 <a id="redir-001-student"></a>
 ### REDIR-001 — student guide
@@ -63,11 +63,11 @@ from Repeater, and read the `location` header the edge answers.
 <a id="redir-001-safe"></a>
 ### REDIR-001 — vulnerable and protected
 
-| | What it does with the same `next` | Why that holds |
-| --- | --- | --- |
-| `redirect` (vulnerable) | Redirects to it, wherever it points | `next` is the target, unchecked |
-| `continue` (protected) | Redirects to `/api/v1/status`, always | A fixed relative path cannot name another origin, so the same `next` is not read at all |
-| `continue-allowlisted` (protected) | Redirects to `next` only when its origin is in `REDIRECT_ORIGINS`; else to the fixed path | `http://127.0.0.1:4010` is not in the list, so the caller lands on the fixed path |
+| | Operation | What it does with the same `next` | Why that holds |
+| --- | --- | --- | --- |
+| Vulnerable | `redirect` | Redirects to it, wherever it points | `next` is the target, unchecked |
+| Counterpart 1 | `continue` | Redirects to `/api/v1/status`, always | A fixed relative path cannot name another origin, so the same `next` is not read at all |
+| Counterpart 2 | `continue-allowlisted` | Redirects to `next` only when its origin is in `REDIRECT_ORIGINS`; else to the fixed path | `http://127.0.0.1:4010` is not in the list, so the caller lands on the fixed path |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the
 `next` that carries the caller off-site on the first route lands them on the
