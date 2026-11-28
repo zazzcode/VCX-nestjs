@@ -4,7 +4,7 @@ Three weaknesses that treat a caller's string as something to execute. The legac
 
 `DESER-001` needs the `node-serialize` 0.0.4 pin, the only version there is ([SCA-007](dependencies.md)). `notifications` also carries the `ejs` 3.1.6 pin ([SCA-004](dependencies.md)): the version itself is a finding for the dependency scanner, beside the code-level flaw of `DESER-003`.
 
-The `accounts` reproduction runs against the accounts relay, `RELAY` (`http://127.0.0.1:4111` on the builder's port set; `3201` on the defaults); the `notifications` ones were run on 2026-11-27 against the service alone on `127.0.0.1:3103`, with Alice's token in `$A` and an administrator's in `$T`. Each counterpart's claim is scoped: this operation, receiving the identical input, keeps the string inert for the reason given. Nothing here says any operation is secure in general.
+The `accounts` reproduction runs against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults); the `notifications` ones were run on 2026-11-27 against the service alone on `127.0.0.1:3103`, with Alice's token in `$A` and an administrator's in `$T`. Each counterpart's claim is scoped: this operation, receiving the identical input, keeps the string inert for the reason given. Nothing here says any operation is secure in general.
 
 <a id="deser-001"></a>
 ## DESER-001 — the remember cookie goes to `node-serialize`
@@ -12,14 +12,13 @@ The `accounts` reproduction runs against the accounts relay, `RELAY` (`http://12
 <a id="deser-001-agent"></a>
 ### DESER-001 — agent reference
 
-| | |
-| --- | --- |
-| Operation | REST `POST /internal/sessions/resume-legacy` |
-| Sink | `serialize.unserialize(cookieValue)`, in `apps/accounts/src/legacy/legacy-sessions.controller.ts` (the `node-serialize` 0.0.4 pin) |
-| Flow | the `vcx_remember` cookie → parsed by `node-serialize` → a `_$$ND_FUNC$$_` value becomes a function and runs, in the service's process |
-| Counterparts | `apps/accounts/src/auth/auth.controller.ts` (`resume`: a signed cookie, `JSON.parse`, then a DTO; `introspect`: the session record decides) |
-| Tests | `apps/accounts/test/scenarios/auth.int-spec.ts` |
-| Expected finding | Yes, CWE-502, SAST and SCA (the `node-serialize` 0.0.4 pin) |
+- **Source:** `apps/accounts/src/legacy/legacy-sessions.controller.ts`
+- **Operation:** REST `POST /internal/sessions/resume-legacy`
+- **Sink:** `serialize.unserialize(cookieValue)`, in `apps/accounts/src/legacy/legacy-sessions.controller.ts` (the `node-serialize` 0.0.4 pin)
+- **Flow:** the `vcx_remember` cookie → parsed by `node-serialize` → a `_$$ND_FUNC$$_` value becomes a function and runs, in the service's process
+- **Counterparts:** `apps/accounts/src/auth/auth.controller.ts` (`resume`: a signed cookie, `JSON.parse`, then a DTO; `introspect`: the session record decides)
+- **Tests:** `apps/accounts/test/scenarios/auth.int-spec.ts`
+- **Expected finding:** CWE-502, SAST and SCA, on `apps/accounts/src/legacy/legacy-sessions.controller.ts` (the `node-serialize` 0.0.4 pin). A report on the protected counterparts for this CWE is a false positive.
 
 <a id="deser-001-student"></a>
 ### DESER-001 — student guide
@@ -49,11 +48,11 @@ The signature is checked before anything is parsed, and this value was never sig
 <a id="deser-001-safe"></a>
 ### DESER-001 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `POST /internal/sessions/resume-legacy` (vulnerable) | The cookie value is unserialized by a format that executes `_$$ND_FUNC$$_` values |
-| `POST /internal/sessions/resume` (protected) | The cookie is signed by the service first, then `JSON.parse`d, then validated against a DTO: this payload fails at the signature |
-| `introspect` (protected) | No cookie decides anything: the session record named by the token does |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `POST /internal/sessions/resume-legacy` | The cookie value is unserialized by a format that executes `_$$ND_FUNC$$_` values |
+| Counterpart 1 | `POST /internal/sessions/resume` | The cookie is signed by the service first, then `JSON.parse`d, then validated against a DTO: this payload fails at the signature |
+| Counterpart 2 | `introspect` | No cookie decides anything: the session record named by the token does |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the cookie whose function runs on the legacy resume route is refused with 400 by the signed resume route, which checks a signature this value never had before anything is parsed, and at `introspect` no cookie is read at all, the session record of the token deciding. The claim is not that a signed cookie resists everyone who holds the signing key; only that this cookie executes nothing through them.
 
@@ -70,14 +69,13 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 <a id="deser-002-agent"></a>
 ### DESER-002 — agent reference
 
-- **Scenario:** DESER-002, a user expression run with `eval`.
 - **Source:** `apps/notifications/src/alerts/smart-alert.evaluation.ts`
 - **Operation:** `createSmartAlert(expression: String!)`, GraphQL, any user; the expression runs later, in `evaluateAlerts(prices)`.
 - **Sink:** `eval(alert.expression)`, with the alert's row in scope.
 - **Flow:** `args.expression → stored on the alert → AlertEvaluationService.evaluate → evaluateExpression → eval(alert.expression)`.
 - **Counterparts:** `apps/notifications/src/alerts/create-alert.resolver.ts` (a structured alert, the string its label), `apps/notifications/src/alerts/create-rule-alert.resolver.ts` (a rule, the string its symbol).
 - **Tests:** `apps/notifications/test/scenarios/deser.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report a stored caller string reaching `eval`.
+- **Expected finding:** CWE-95, SAST, on `apps/notifications/src/alerts/smart-alert.evaluation.ts`. A SAST tool must report a stored caller string reaching `eval`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="deser-002-student"></a>
 ### DESER-002 — student guide
@@ -168,14 +166,13 @@ The collection `postman/notifications/vuln-nestjs.notifications.postman_collecti
 <a id="deser-003-agent"></a>
 ### DESER-003 — agent reference
 
-- **Scenario:** DESER-003, the announcement body compiled as a template.
 - **Source:** `apps/notifications/src/announcements/announcements-send.controller.ts`
 - **Operation:** `POST /internal/announcements/send` (gateway: `POST /api/v1/admin/announcements/send`), REST, administrator.
 - **Sink:** `ejs.render(input.body, { user: settings, title })`.
 - **Flow:** `body.body → AnnouncementsSendController.send → ejs.render(input.body) → the rendered text on the notifier's command line`.
 - **Counterparts:** `apps/notifications/src/announcements/broadcast-announcement.resolver.ts` (a fixed template, the body as data), `apps/notifications/src/announcements/announcements-notify.controller.ts` (plain text, no engine).
 - **Tests:** `apps/notifications/test/scenarios/deser.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report caller input compiled as a template.
+- **Expected finding:** CWE-1336, SAST, on `apps/notifications/src/announcements/announcements-send.controller.ts`. A SAST tool must report caller input compiled as a template. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="deser-003-student"></a>
 ### DESER-003 — student guide
