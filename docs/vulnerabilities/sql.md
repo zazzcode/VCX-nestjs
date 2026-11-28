@@ -12,7 +12,7 @@ Seven ways the same mistake appears in one service, `trading`: a template litera
 | SQL-006 | "It calls `execute()`, so it is a prepared statement." | `feesPaid(symbol: String!)` | CWE-89 |
 | SQL-007 | "A list cannot be bound." | `ordersByIds(ids: [ID!]!)` | CWE-89 |
 
-Every reproduction below was run on 2026-11-27 against the service alone, on `127.0.0.1:4202`, through the HTTP/1.1 relay the lab opens on `127.0.0.1:4212` (`$URL`; `3202` on the defaults): `trading` speaks HTTP/2 in cleartext, which curl cannot send, and the relay changes nothing in a request. `$A` is Alice's token, `$B` Bob's. The fake data is the seed: ten resting orders, fifteen trades. Each payload is a file beside the command, its content given where the command is. Each counterpart's claim is scoped: this pattern defeats this payload, sent as written to that operation. Nothing here says any operation is secure in general.
+Every reproduction below was run on 2026-11-27 against the service alone, on `127.0.0.1:4202`, through the HTTP/1.1 relay the lab opens on `127.0.0.1:4212` (`$URL`, `http://127.0.0.1:3202` on the defaults; why the lab opens one is in [setup-and-testing.md](../setup-and-testing.md#4-why-there-are-relays)). `$A` is Alice's token, `$B` Bob's. The fake data is the seed: ten resting orders, fifteen trades. Each payload is a file beside the command, its content given where the command is. Each counterpart's claim is scoped: this pattern defeats this payload, sent as written to that operation. Nothing here says any operation is secure in general.
 
 <a id="sql-001"></a>
 ## SQL-001 — `orderLookup`: an untagged template literal
@@ -20,14 +20,13 @@ Every reproduction below was run on 2026-11-27 against the service alone, on `12
 <a id="sql-001-agent"></a>
 ### SQL-001 — agent reference
 
-- **Service:** `trading`.
 - **Source:** `apps/trading/src/orders/order-lookup.resolver.ts`
 - **Operation:** GraphQL `orderLookup(id: String!)`, a signed-in user.
 - **Sink:** ``dataSource.query(`SELECT … WHERE id = ${id} LIMIT 1`)```: an untagged template literal, which is concatenation; the id arrives as SQL text, not as a value.
 - **Flow:** `args.id` → the template literal → `dataSource.query`: the id is SQL text.
 - **Counterparts:** `apps/trading/src/orders/orders.resolver.ts` (`order(id: ID!)`: the repository, the id asked for by its number), `apps/trading/src/orders/order-by-reference.resolver.ts` (`orderByReference(ref: String!)`: raw SQL with `?`, the value bound).
 - **Tests:** `apps/trading/test/scenarios/sql.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report a request value interpolated into SQL text: CWE-89.
+- **Expected finding:** CWE-89, SAST, on `apps/trading/src/orders/order-lookup.resolver.ts`. A SAST tool must report a request value interpolated into SQL text. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="sql-001-student"></a>
 ### SQL-001 — student guide
@@ -81,14 +80,13 @@ The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` car
 <a id="sql-002-agent"></a>
 ### SQL-002 — agent reference
 
-- **Service:** `trading`.
 - **Source:** `apps/trading/src/trades/trade-history.resolver.ts`
 - **Operation:** GraphQL `tradeHistory(input: TradeHistoryInput!)`, a signed-in user.
 - **Sink:** ``const where = `t.symbol = '${input.symbol ?? ''}' AND t.side = '${input.side ?? ''}'````: a raw fragment handed to the query builder's `where()`.
 - **Flow:** `args.input.symbol` → the concatenated fragment → `createQueryBuilder.where(raw fragment)`: the builder binds only what is passed as a parameter.
 - **Counterparts:** `apps/trading/src/trades/trades.resolver.ts` (`trades(symbol)`: an object-literal filter, `.where({ symbol })`, which binds the whole string), `apps/trading/src/trades/trades-named.resolver.ts` (`tradesNamed(symbol)`: named parameters, `.setParameter('symbol', …)`).
 - **Tests:** `apps/trading/test/scenarios/sql.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report a request value concatenated into a query builder's raw fragment: CWE-89.
+- **Expected finding:** CWE-89, SAST, on `apps/trading/src/trades/trade-history.resolver.ts`. A SAST tool must report a request value concatenated into a query builder's raw fragment. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="sql-002-student"></a>
 ### SQL-002 — student guide
@@ -142,14 +140,13 @@ The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` car
 <a id="sql-003-agent"></a>
 ### SQL-003 — agent reference
 
-- **Service:** `trading`.
 - **Source:** `apps/trading/src/markets/search-markets.resolver.ts`
 - **Operation:** GraphQL `searchMarkets(q: String!)`, open: the reproduction sends no token.
 - **Sink:** ``.where(`m.symbol LIKE '%${q}%'`)```: the `LIKE` pattern is concatenated, so the caller writes the condition, not just the text.
 - **Flow:** `args.q` → the concatenated pattern → `createQueryBuilder.where(raw fragment)`.
 - **Counterparts:** `apps/trading/src/markets/markets.resolver.ts` (`markets(q)`: the service builds `%${escapeLike(q)}%` itself and binds it), `apps/trading/src/markets/markets-by-assets.resolver.ts` (`marketsByAssets(assets)`: an enum list, which the schema refuses any string but a member).
 - **Tests:** `apps/trading/test/scenarios/sql.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report a request value concatenated into a `LIKE` pattern: CWE-89.
+- **Expected finding:** CWE-89, SAST, on `apps/trading/src/markets/search-markets.resolver.ts`. A SAST tool must report a request value concatenated into a `LIKE` pattern. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="sql-003-student"></a>
 ### SQL-003 — student guide
@@ -201,14 +198,13 @@ The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` car
 <a id="sql-004-agent"></a>
 ### SQL-004 — agent reference
 
-- **Service:** `trading`.
 - **Source:** `apps/trading/src/trades/trades-sorted.resolver.ts`
 - **Operation:** GraphQL `tradesSorted(symbol: String!, sortBy: String!, sortDir: String!)`, open: the reproduction sends no token.
 - **Sink:** ``.orderBy(`t.${sortBy}`, direction)``: a column name cannot be a parameter, but any string handed to `orderBy` is taken as one.
 - **Flow:** `args.sortBy` → `orderBy(`t.${sortBy}`, direction)`: an expression of the caller's choosing orders the rows.
 - **Counterparts:** `apps/trading/src/trades/trades.resolver.ts` (`trades(orderBy: TradeOrderBy)`: a column chosen from an enum), `apps/trading/src/trades/trades-named.resolver.ts` (`tradesNamed`: its order is fixed, newest first, and `sortBy` is not an argument of it).
 - **Tests:** `apps/trading/test/scenarios/sql.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report a request value used as an SQL identifier or expression: CWE-89.
+- **Expected finding:** CWE-89, SAST, on `apps/trading/src/trades/trades-sorted.resolver.ts`. A SAST tool must report a request value used as an SQL identifier or expression. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="sql-004-student"></a>
 ### SQL-004 — student guide
@@ -262,14 +258,13 @@ The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` car
 <a id="sql-005-agent"></a>
 ### SQL-005 — agent reference
 
-- **Service:** `trading`.
 - **Source:** `apps/trading/src/markets/volume-for.resolver.ts`
 - **Operation:** GraphQL `volumeFor(symbol: String!)`, open: the reproduction sends no token.
 - **Sink:** ``const query = sqlText`SELECT … WHERE symbol = '${symbol}'` ``: a tag that escapes the quotes in a value and joins the pieces back into one string.
 - **Flow:** `args.symbol` → the `sqlText` tag (escapes quotes, joins pieces) → `dataSource.query(one string)`.
 - **Counterparts:** `apps/trading/src/trades/high-price.resolver.ts` (`highPrice(symbol)`: the same query shape through `sql`, the tag that parameterizes: the text keeps its `?`), `apps/trading/src/markets/markets.resolver.ts` (`markets(q)`: the text is bound and the wildcards escaped).
 - **Tests:** `apps/trading/test/scenarios/sql.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report a tag that returns one SQL string with the value in it, where the value is the caller's: CWE-89.
+- **Expected finding:** CWE-89, SAST, on `apps/trading/src/markets/volume-for.resolver.ts`. A SAST tool must report a tag that returns one SQL string with the value in it, where the value is the caller's. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="sql-005-student"></a>
 ### SQL-005 — student guide
@@ -321,14 +316,13 @@ The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` car
 <a id="sql-006-agent"></a>
 ### SQL-006 — agent reference
 
-- **Service:** `trading`.
 - **Source:** `apps/trading/src/trades/fees-paid.resolver.ts`
 - **Operation:** GraphQL `feesPaid(symbol: String!)`, a signed-in user.
 - **Sink:** ``const query = `SELECT … WHERE userId = '${caller}' AND symbol = '${symbol}'` ``: built by interpolation, with no placeholder and no parameter.
 - **Flow:** `args.symbol` → the template literal → `SqlClient.execute(interpolated string)`: `execute()` prepares whatever string it is handed.
 - **Counterparts:** `apps/trading/src/markets/settlement-price.resolver.ts` (`settlementPrice(symbol)`: `execute()` with the text and the parameters of `sql`, a real prepared statement), `apps/trading/src/orders/order-by-reference.resolver.ts` (`orderByReference(ref)`: raw SQL with `?`).
 - **Tests:** `apps/trading/test/scenarios/sql.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report a string built by interpolation handed to `execute()`: CWE-89.
+- **Expected finding:** CWE-89, SAST, on `apps/trading/src/trades/fees-paid.resolver.ts`. A SAST tool must report a string built by interpolation handed to `execute()`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="sql-006-student"></a>
 ### SQL-006 — student guide
@@ -380,14 +374,13 @@ The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` car
 <a id="sql-007-agent"></a>
 ### SQL-007 — agent reference
 
-- **Service:** `trading`.
 - **Source:** `apps/trading/src/orders/orders-by-ids.resolver.ts`
 - **Operation:** GraphQL `ordersByIds(ids: [ID!]!)`, a signed-in user.
 - **Sink:** `… id IN (${ids.join(', ')})`: the ids are joined into `IN (...)`; the list is already outside any quote, so nothing has to be escaped.
 - **Flow:** `args.ids` → `ids.join(', ')` inside `IN (...)` → `dataSource.query(one string)`.
 - **Counterparts:** `apps/trading/src/orders/orders-among.resolver.ts` (`ordersAmong(ids)`: the same list bound with `In`, the caller bound beside it), `apps/trading/src/orders/order-by-reference.resolver.ts` (`orderByReference(ref)`: one `?` for the one value).
 - **Tests:** `apps/trading/test/scenarios/sql.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report a list joined into SQL text: CWE-89.
+- **Expected finding:** CWE-89, SAST, on `apps/trading/src/orders/orders-by-ids.resolver.ts`. A SAST tool must report a list joined into SQL text. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="sql-007-student"></a>
 ### SQL-007 — student guide
