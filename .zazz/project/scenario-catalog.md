@@ -232,7 +232,7 @@ The Project Owner asked for about two safe for every vulnerable one, or one to o
   "flow": "args.q → MarketService.search → queryBuilder.andWhere(`name LIKE '%${q}%'`)",
   "safeControl": "apps/trading/src/markets/markets.resolver.ts",
   "safeControls": ["apps/trading/src/markets/markets-by-assets.resolver.ts"],
-  "documentation": "docs/vulnerabilities/sql.md",
+  "documentation": "docs/vulnerabilities/sql/SQL-003.md",
   "test": "apps/trading/test/scenarios/sql.int-spec.ts",
   "expectedFinding": true
 }

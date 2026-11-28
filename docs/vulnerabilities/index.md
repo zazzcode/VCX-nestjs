@@ -60,7 +60,7 @@ The protected counterparts are what a scanner must leave alone. A report against
 
 ## How each scenario is documented
 
-One module per family under `docs/vulnerabilities/`, with the same linkable sections for every scenario. The anchors are explicit, so an agent or a person can deep-link without reading around them.
+One module per family under `docs/vulnerabilities/`, or — for a family too long for one file — a folder with an index and one file per scenario. Either way, every scenario has the same linkable sections at the same explicit anchors, so an agent or a person can deep-link without reading around them.
 
 | Section | Anchor | Holds |
 | --- | --- | --- |
