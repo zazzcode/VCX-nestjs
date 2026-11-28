@@ -21,12 +21,14 @@ vuln-nestjs/
 │   ├── lab-data/             the fixed identifiers of the fake users, the markets' starting prices
 │   └── testing/              helpers: start the lab, sign in, call the graph
 ├── catalog/
-│   └── catalog.json          the scenarios. Single source of truth
+│   ├── catalog.json          the scenarios. Single source of truth
+│   └── catalog.schema.json   what an entry of the catalogue may hold
 ├── postman/                  one collection per service, and the environment
 ├── scripts/                  the launcher, the HTTP/1.1 relays, the scenario and audit checks
 ├── tests/
 │   ├── api/                  the Newman runner and its own tests
 │   ├── e2e/                  whole-lab tests
+│   ├── manifests.spec.ts     the root's own unit test: the manifests, the Node and pnpm the plan names, what the lab must not contain
 │   └── expected-*.json       generated ground truth
 ├── docs/                     documentation for readers of the lab
 ├── .agents/skills/           the spec-builder, spec-driven, pr-builder, pr-review, doc-check and handoff skills
