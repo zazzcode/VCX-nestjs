@@ -18,6 +18,37 @@
 
 ---
 
+## Contents
+
+- [0. Capability](#0-capability)
+- [1. Required reading](#1-required-reading)
+- [2. Invariants](#2-invariants)
+- [3. Scope](#3-scope)
+  - [Approved review shape](#approved-review-shape)
+  - [Strict scope constraint](#strict-scope-constraint)
+  - [In scope](#in-scope)
+  - [Out of scope](#out-of-scope)
+- [4. Decisions](#4-decisions)
+  - [D-1 — A family module over the line becomes a folder: an index, and one file per scenario](#d-1--a-family-module-over-the-line-becomes-a-folder-an-index-and-one-file-per-scenario)
+  - [D-2 — The four over the line are split; the sixteen under it stay one module each](#d-2--the-four-over-the-line-are-split-the-sixteen-under-it-stay-one-module-each)
+  - [D-3 — A specification over the line becomes a folder: an index, and six files by section group](#d-3--a-specification-over-the-line-becomes-a-folder-an-index-and-six-files-by-section-group)
+  - [D-4 — A moved section keeps its text and its anchors; its heading level follows its file](#d-4--a-moved-section-keeps-its-text-and-its-anchors-its-heading-level-follows-its-file)
+  - [D-5 — A table of contents lists the second- and third-level headings, and stands before the first section](#d-5--a-table-of-contents-lists-the-second--and-third-level-headings-and-stands-before-the-first-section)
+  - [D-6 — Every change is made by script and proven by a comparison of lines](#d-6--every-change-is-made-by-script-and-proven-by-a-comparison-of-lines)
+  - [D-7 — The documents vendored from upstream are left alone](#d-7--the-documents-vendored-from-upstream-are-left-alone)
+  - [D-8 — A record changes by its links only](#d-8--a-record-changes-by-its-links-only)
+  - [D-9 — The durable check belongs to the deliverable on code files](#d-9--the-durable-check-belongs-to-the-deliverable-on-code-files)
+  - [D-10 — The catalogue's schema admits both shapes of a documentation path](#d-10--the-catalogues-schema-admits-both-shapes-of-a-documentation-path)
+- [5. Agent implementation rules](#5-agent-implementation-rules)
+- [6. Acceptance criteria](#6-acceptance-criteria)
+- [7. Test strategy](#7-test-strategy)
+- [8. Execution sequence](#8-execution-sequence)
+- [9. Definition of done](#9-definition-of-done)
+- [10. Open questions](#10-open-questions)
+- [11. Run log protocol](#11-run-log-protocol)
+- [12. Agent implementation prompt](#12-agent-implementation-prompt)
+- [13. Implementation and review changes](#13-implementation-and-review-changes)
+
 ## 0. Capability
 
 After it, no document tracked outside `.agents/skills/` is 400 lines or more. A family module over the line is a folder: `README.md`, with the family's introduction and a table of contents, and one file per scenario. A specification over the line is a folder: `README.md` and six files by section group. Every other document of about 150 lines or more opens with a table of contents. Every link of the repository resolves. **No sentence of a scenario changes**: no reproduction is re-run and none needs to be, because no command, no output and no wording of a module moves — a line changes only its heading level, its file or the relative path of a link.
