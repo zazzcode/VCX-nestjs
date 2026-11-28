@@ -66,7 +66,7 @@ describe('AUTH-001: a token signed with the public key as an HMAC secret is acce
     expect(errorCode(refused)).toBe('UNAUTHENTICATED');
   });
 
-  test('sessionInfo refuses the same token: JwtModule is configured the same way', async () => {
+  test('sessionInfo refuses the same token: the algorithm is pinned', async () => {
     const refused = await gql(lab, '{ sessionInfo { id } }', {
       token: payload(),
     });

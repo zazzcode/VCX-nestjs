@@ -82,7 +82,7 @@ describe('RE-001: the display-name pattern backtracks', () => {
     expect(elapsed).toBeLessThan(1_000);
   });
 
-  test('PUT /internal/profile refuses it too, with a character allowlist and no regex', async () => {
+  test('PUT /internal/profile refuses it too, with a linear pattern and a length cap', async () => {
     const before = performance.now();
     const response = await call(lab, '/internal/profile', {
       method: 'PUT',
