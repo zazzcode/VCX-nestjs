@@ -15,14 +15,13 @@ The reproductions were run on 2026-11-27 against the service alone on `127.0.0.1
 <a id="os-001-agent"></a>
 ### OS-001 — agent reference
 
-- **Scenario:** OS-001, a title interpolated into a shell command.
 - **Source:** `apps/notifications/src/announcements/announcements-send.controller.ts`
 - **Operation:** `POST /internal/announcements/send` (gateway: `POST /api/v1/admin/announcements/send`), REST, administrator.
 - **Sink:** `exec` of a `node` command line that runs the notifier script `apps/notifications/scripts/notify.js`, named as the code names it, relative to the service's directory, with the title, the rendered body and the URL interpolated into its arguments.
 - **Flow:** `body.title → AnnouncementsSendController.send → exec(command) → /bin/sh -c`.
 - **Counterparts:** `apps/notifications/src/announcements/broadcast-announcement.resolver.ts` (`execFile` with a fixed argument vector), `apps/notifications/src/announcements/announcements-notify.controller.ts` (a function call, no process).
 - **Tests:** `apps/notifications/test/scenarios/os.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report caller input interpolated into a command passed to `exec`.
+- **Expected finding:** CWE-78, SAST, on `apps/notifications/src/announcements/announcements-send.controller.ts`. A SAST tool must report caller input interpolated into a command passed to `exec`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="os-001-student"></a>
 ### OS-001 — student guide
@@ -110,14 +109,13 @@ The collection `postman/notifications/vuln-nestjs.notifications.postman_collecti
 <a id="os-002-agent"></a>
 ### OS-002 — agent reference
 
-- **Scenario:** OS-002, a caller URL passed to `curl` as an argument.
 - **Source:** `apps/notifications/src/webhooks/ping-webhook.resolver.ts`
 - **Operation:** `pingWebhook(url: String!)`, GraphQL, any user.
 - **Sink:** `execFile('curl', [url])`.
 - **Flow:** `args.url → PingWebhookResolver.ping → execFile('curl', [url]) → curl reads the argument as its own: a file:// URL returns a local file`.
 - **Counterparts:** `apps/notifications/src/webhooks/preview-webhook.resolver.ts` (an HTTP client, no `curl`), `apps/notifications/src/webhooks/webhooks-test.controller.ts` (the outbound guard refuses the URL before anything could start).
 - **Tests:** `apps/notifications/test/scenarios/os.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report caller input passed as a command argument where a leading dash makes it an option.
+- **Expected finding:** CWE-88, SAST, on `apps/notifications/src/webhooks/ping-webhook.resolver.ts`. A SAST tool must report caller input passed as a command argument where a leading dash makes it an option. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="os-002-student"></a>
 ### OS-002 — student guide
