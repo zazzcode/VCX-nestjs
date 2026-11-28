@@ -27,7 +27,7 @@ vuln-nestjs/
 ├── scripts/                  the launcher, the HTTP/1.1 relays, the scenario and audit checks
 ├── tests/
 │   ├── api/                  the Newman runner and its own tests
-│   ├── e2e/                  whole-lab tests
+│   ├── e2e/                  the lab's own tests, and the scenarios end to end
 │   ├── manifests.spec.ts     the root's own unit test: the manifests, the Node and pnpm the plan names, what the lab must not contain
 │   └── expected-*.json       generated ground truth
 ├── docs/                     documentation for readers of the lab
