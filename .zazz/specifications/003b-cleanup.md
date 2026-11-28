@@ -30,7 +30,7 @@ After it: every scaffold dependency nothing imports is gone from the manifests, 
 - [ADR-013](../architecture/decisions/ADR-013-counterpart-and-one-and-a-half-safe-per-vulnerable.md): the ratio, and that each service specification records what it left out.
 - [notifications.md](../project/services/notifications.md): its lines "**Counts.**" and "**Dependency versions this service is built with.**", as corrected on 2026-11-27 — the model for the three other contracts.
 - The four deliverable specifications of Step 2, their decision on safe operations (`002a` D-2, `002b`, `002c` D-2, `002d` D-8), and their section 13 change logs: what each service left out and why.
-- [001-foundation.md](001-foundation.md) and its run log (`.zazz/ephemeral/001-foundation-run-log.md` in the main checkout): for the change log.
+- [001-foundation.md](001-foundation/README.md) and its run log (`.zazz/ephemeral/001-foundation-run-log.md` in the main checkout): for the change log.
 - [repository-layout.md](../architecture/repository-layout.md), beside the tree.
 - [project-plan.md](../project/project-plan.md): SC10, section 8 (the pull request workflow).
 

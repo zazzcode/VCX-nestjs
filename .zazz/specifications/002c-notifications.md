@@ -10,7 +10,7 @@
 **Review artifact:** one PR for this specification
 **Approved review shape:** one PR
 **Decomposition rationale:** one PR, because the service is the unit the [implementation plan](../project/implementation-plan.md#3-step-2--the-services-in-parallel) reviews: "one sub-agent per service". Its safe operations are reviewed as ordinary code in their own commits, its vulnerable operations as labelled additions in later ones, so that a reviewer can read the two kinds separately without two pull requests. Sibling PRs per scenario family were rejected: every family shares the delivery record, the outbound guard and the fake data, so there is no seam that does not cut through a file
-**Integration branch:** `phase-1-foundation` (named by the lead agent, from [OQ-5 of the scaffolding](001-foundation.md#10-open-questions): the four branches of Step 2 are cut from it and their pull requests target it)
+**Integration branch:** `phase-1-foundation` (named by the lead agent, from [OQ-5 of the scaffolding](001-foundation/05-completion-and-prompt.md#10-open-questions): the four branches of Step 2 are cut from it and their pull requests target it)
 **Merge policy:** PR review required. Agents commit and push the feature branch only. The Project Owner merges
 **Drafted:** 2026-11-26
 **Shared run log:** `.zazz/ephemeral/002c-notifications-run-log.md` (local only, ignored by Git)
@@ -53,7 +53,7 @@ Read this specification end to end first.
 
 ### 1.c Prior Specifications In This Delivery Effort
 
-- [`001-foundation.md`](001-foundation.md) — §D-4 (the names of the test layers), §D-6 (guards and pipes are providers), §D-7 (fixed identifiers; reset recreates), §D-8 (reset needs the service token), §8 phase 3 (the skeleton each service starts from).
+- [`001-foundation.md`](001-foundation/README.md) — §D-4 (the names of the test layers), §D-6 (guards and pipes are providers), §D-7 (fixed identifiers; reset recreates), §D-8 (reset needs the service token), §8 phase 3 (the skeleton each service starts from).
 
 ### 1.d Standards
 

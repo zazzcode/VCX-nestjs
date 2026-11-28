@@ -22,7 +22,7 @@ Read it end to end first.
 ### 1.c Prior specifications in this effort
 
 - [002d-gateway.md](../002d-gateway.md): section 8 (the payload of each of the thirteen scenarios, to send unchanged), section 4 D-5 and section 13 (what the subgraphs need for GQL-007).
-- [001-foundation.md](../001-foundation.md): the end-to-end suite and the ground-truth scripts it left.
+- [001-foundation.md](../001-foundation/README.md): the end-to-end suite and the ground-truth scripts it left.
 
 ### 1.d Standards
 
