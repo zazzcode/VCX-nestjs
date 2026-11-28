@@ -2,7 +2,7 @@
 
 Six weaknesses of the legacy console and importer paths of `accounts`, all of them a caller's structure forwarded to the MongoDB store instead of a filter built field by field: a sign-in body used as the find filter, a JSON argument, a bracketed query string, a text interpolated into `$regex`, a sort and a projection the caller names, and a document used as the `$set` of an update. Each has its protected counterparts in `apps/accounts/src/auth/auth.resolver.ts`, `apps/accounts/src/auth/auth.controller.ts`, `apps/accounts/src/users/users.resolver.ts`, `apps/accounts/src/users/users.controller.ts` and `apps/accounts/src/profile/profile.resolver.ts`.
 
-Reproductions run against the accounts relay, `RELAY` (`http://127.0.0.1:4111` on the builder's port set; `3201` on the defaults). `$TOKEN` is any signed-in user's token, `$BOB` and `$ADMIN` those users'. Each counterpart's claim is scoped: this operation, receiving the identical input, keeps it inert for the reason given. Nothing here says any operation is secure in general.
+Reproductions run against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults). `$TOKEN` is any signed-in user's token, `$BOB` and `$ADMIN` those users'. Each counterpart's claim is scoped: this operation, receiving the identical input, keeps it inert for the reason given. Nothing here says any operation is secure in general.
 
 <a id="mongo-001"></a>
 ## MONGO-001 — the request body is the query filter
@@ -10,14 +10,13 @@ Reproductions run against the accounts relay, `RELAY` (`http://127.0.0.1:4111` o
 <a id="mongo-001-agent"></a>
 ### MONGO-001 — agent reference
 
-| | |
-| --- | --- |
-| Operation | REST `POST /internal/sessions` |
-| Sink | The parsed request body used as the find filter, in `apps/accounts/src/legacy/legacy-sessions.controller.ts` |
-| Flow | `{"email":{"$ne":null},"password":{"$ne":null}}` → the filter matches the first account → a session is issued for it |
-| Counterparts | `apps/accounts/src/auth/auth.resolver.ts` (`signIn`: scalar string arguments, the filter built field by field), `apps/accounts/src/auth/auth.controller.ts` (`typed`: the DTO refuses a non-string) |
-| Tests | `apps/accounts/test/scenarios/mongo.int-spec.ts` |
-| Expected finding | Yes, CWE-943, SAST |
+- **Source:** `apps/accounts/src/legacy/legacy-sessions.controller.ts`
+- **Operation:** REST `POST /internal/sessions`
+- **Sink:** The parsed request body used as the find filter, in `apps/accounts/src/legacy/legacy-sessions.controller.ts`
+- **Flow:** `{"email":{"$ne":null},"password":{"$ne":null}}` → the filter matches the first account → a session is issued for it
+- **Counterparts:** `apps/accounts/src/auth/auth.resolver.ts` (`signIn`: scalar string arguments, the filter built field by field), `apps/accounts/src/auth/auth.controller.ts` (`typed`: the DTO refuses a non-string)
+- **Tests:** `apps/accounts/test/scenarios/mongo.int-spec.ts`
+- **Expected finding:** CWE-943, SAST, on `apps/accounts/src/legacy/legacy-sessions.controller.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="mongo-001-student"></a>
 ### MONGO-001 — student guide
@@ -46,11 +45,11 @@ And `signIn` with the same values as variables: `BAD_USER_INPUT` — the argumen
 <a id="mongo-001-safe"></a>
 ### MONGO-001 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `POST /internal/sessions` (vulnerable) | The body is the filter: operators and all |
-| `signIn` (protected) | Scalar arguments; the filter is built field by field from two strings, so an operator never reaches the store |
-| `POST /internal/sessions/typed` (protected) | The DTO declares two string fields; an object value is a 400 before any query exists |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `POST /internal/sessions` | The body is the filter: operators and all |
+| Counterpart 1 | `signIn` | Scalar arguments; the filter is built field by field from two strings, so an operator never reaches the store |
+| Counterpart 2 | `POST /internal/sessions/typed` | The DTO declares two string fields; an object value is a 400 before any query exists |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the operator body that signs in as the administrator through `POST /internal/sessions` is refused by `signIn`, whose arguments are two strings the filter is built from, and by the typed route, whose DTO rejects an object before any query exists. The claim is not that either sign-in resists every operator payload; only that this body reaches no store through them.
 
@@ -67,14 +66,13 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 <a id="mongo-002-agent"></a>
 ### MONGO-002 — agent reference
 
-| | |
-| --- | --- |
-| Operation | GraphQL `findUsers(filter: JSON)` |
-| Sink | The caller's JSON forwarded as the find filter, in `apps/accounts/src/legacy/users-lookup.resolver.ts` |
-| Flow | a user's token → `filter: {"role":{"$ne":"USER"}}` → every administrator's full document, hash included |
-| Counterparts | `apps/accounts/src/users/users.resolver.ts` (`users(role, q)`: typed arguments), `searchUsers` (a DTO of two allowlisted fields) |
-| Tests | `apps/accounts/test/scenarios/mongo.int-spec.ts` |
-| Expected finding | Yes, CWE-943, SAST |
+- **Source:** `apps/accounts/src/legacy/users-lookup.resolver.ts`
+- **Operation:** GraphQL `findUsers(filter: JSON)`
+- **Sink:** The caller's JSON forwarded as the find filter, in `apps/accounts/src/legacy/users-lookup.resolver.ts`
+- **Flow:** a user's token → `filter: {"role":{"$ne":"USER"}}` → every administrator's full document, hash included
+- **Counterparts:** `apps/accounts/src/users/users.resolver.ts` (`users(role, q)`: typed arguments), `searchUsers` (a DTO of two allowlisted fields)
+- **Tests:** `apps/accounts/test/scenarios/mongo.int-spec.ts`
+- **Expected finding:** CWE-943, SAST, on `apps/accounts/src/legacy/users-lookup.resolver.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="mongo-002-student"></a>
 ### MONGO-002 — student guide
@@ -96,11 +94,11 @@ An ordinary user's token. The same value as the enum argument of `users`: `BAD_U
 <a id="mongo-002-safe"></a>
 ### MONGO-002 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `findUsers(filter)` (vulnerable) | The JSON argument is the filter, operators included |
-| `users(role, q)` (protected) | `role` is an enum and `q` a string: an object is neither, and the filter is built in the repository |
-| `searchUsers(query)` (protected) | Two allowlisted fields through a validated input type |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `findUsers(filter)` | The JSON argument is the filter, operators included |
+| Counterpart 1 | `users(role, q)` | `role` is an enum and `q` a string: an object is neither, and the filter is built in the repository |
+| Counterpart 2 | `searchUsers(query)` | Two allowlisted fields through a validated input type |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the role operator that answers every administrator's document through `findUsers` will not coerce to the enum argument of `users` and is not a field of the input of `searchUsers`, and neither builds a filter from the caller's structure. The claim is not that a typed filter cannot be abused another way; only that this operator reaches no query through them.
 
@@ -117,14 +115,13 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 <a id="mongo-003-agent"></a>
 ### MONGO-003 — agent reference
 
-| | |
-| --- | --- |
-| Operation | REST `GET /internal/users/filter` |
-| Sink | `?filter[role][$ne]=USER` parsed into an object and used as the filter, in `apps/accounts/src/legacy/users-filter.controller.ts` |
-| Flow | the query string → `parseBrackets` → `{role: {$ne: 'USER'}}` → the store |
-| Counterparts | `apps/accounts/src/users/users.controller.ts` (`GET /internal/users`: flat parameters; `GET /internal/users/search`: a validated DTO) |
-| Tests | `apps/accounts/test/scenarios/mongo.int-spec.ts` |
-| Expected finding | Yes, CWE-943, SAST |
+- **Source:** `apps/accounts/src/legacy/users-filter.controller.ts`
+- **Operation:** REST `GET /internal/users/filter`
+- **Sink:** `?filter[role][$ne]=USER` parsed into an object and used as the filter, in `apps/accounts/src/legacy/users-filter.controller.ts`
+- **Flow:** the query string → `parseBrackets` → `{role: {$ne: 'USER'}}` → the store
+- **Counterparts:** `apps/accounts/src/users/users.controller.ts` (`GET /internal/users`: flat parameters; `GET /internal/users/search`: a validated DTO)
+- **Tests:** `apps/accounts/test/scenarios/mongo.int-spec.ts`
+- **Expected finding:** CWE-943, SAST, on `apps/accounts/src/legacy/users-filter.controller.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="mongo-003-student"></a>
 ### MONGO-003 — student guide
@@ -152,11 +149,11 @@ And on the search route, through its DTO: 400 as well.
 <a id="mongo-003-safe"></a>
 ### MONGO-003 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `GET /internal/users/filter` (vulnerable) | Bracketed keys become a nested object, and the object is the filter |
-| `GET /internal/users` (protected) | Flat parameters with declared types; `role` is an enum, and an object never reaches the store |
-| `GET /internal/users/search` (protected) | The same value meets a DTO with two allowlisted fields |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `GET /internal/users/filter` | Bracketed keys become a nested object, and the object is the filter |
+| Counterpart 1 | `GET /internal/users` | Flat parameters with declared types; `role` is an enum, and an object never reaches the store |
+| Counterpart 2 | `GET /internal/users/search` | The same value meets a DTO with two allowlisted fields |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the bracketed operator that becomes a nested filter on the filter route is a 400 on the flat route, whose parameters have declared types, and on the search route, whose DTO allowlists two fields. The claim is not that a query string can never carry structure these routes accept; only that this operator does not reach the store through them.
 
@@ -173,14 +170,13 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 <a id="mongo-004-agent"></a>
 ### MONGO-004 — agent reference
 
-| | |
-| --- | --- |
-| Operation | GraphQL `findUsersByName(q: String!)` |
-| Sink | `q` interpolated unescaped into `$regex`, in `apps/accounts/src/legacy/users-lookup.resolver.ts` |
-| Flow | the text → `{displayName: {$regex: q}}` → a pattern, not a name |
-| Counterparts | `apps/accounts/src/users/users.resolver.ts` (`users(q)`: escaped and anchored), `searchUsers` (a text search, no regular expression) |
-| Tests | `apps/accounts/test/scenarios/mongo.int-spec.ts` |
-| Expected finding | Yes, CWE-943, SAST |
+- **Source:** `apps/accounts/src/legacy/users-lookup.resolver.ts`
+- **Operation:** GraphQL `findUsersByName(q: String!)`
+- **Sink:** `q` interpolated unescaped into `$regex`, in `apps/accounts/src/legacy/users-lookup.resolver.ts`
+- **Flow:** the text → `{displayName: {$regex: q}}` → a pattern, not a name
+- **Counterparts:** `apps/accounts/src/users/users.resolver.ts` (`users(q)`: escaped and anchored), `searchUsers` (a text search, no regular expression)
+- **Tests:** `apps/accounts/test/scenarios/mongo.int-spec.ts`
+- **Expected finding:** CWE-943, SAST, on `apps/accounts/src/legacy/users-lookup.resolver.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="mongo-004-student"></a>
 ### MONGO-004 — student guide
@@ -209,11 +205,11 @@ No user is named `.*`: the text is a literal to match. `searchUsers` answers `[]
 <a id="mongo-004-safe"></a>
 ### MONGO-004 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `findUsersByName(q)` (vulnerable) | The text is the regular expression |
-| `users(q)` (protected) | The text is escaped and anchored: a literal name, and nothing is named `.*` |
-| `searchUsers` (protected) | A text search with no regular expression in the path |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `findUsersByName(q)` | The text is the regular expression |
+| Counterpart 1 | `users(q)` | The text is escaped and anchored: a literal name, and nothing is named `.*` |
+| Counterpart 2 | `searchUsers` | A text search with no regular expression in the path |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: `.*` is escaped and anchored by `users(q)`, so it names a literal that no user is called, and is a term of a text search at `searchUsers`, where no regular expression is built. The claim is not that every pattern is harmless to them; only that this one returns no user.
 
@@ -230,14 +226,13 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 <a id="mongo-005-agent"></a>
 ### MONGO-005 — agent reference
 
-| | |
-| --- | --- |
-| Operation | GraphQL `findUsers(sortBy, fields)` |
-| Sink | The caller's string as the sort and the caller's JSON as the projection, in `apps/accounts/src/legacy/users-lookup.resolver.ts` |
-| Flow | `fields: {"passwordHash": 1, "_id": 0}`, `sortBy: "passwordHash"` → a store of hashes ordered by hash |
-| Counterparts | `apps/accounts/src/users/users.resolver.ts` (`users(orderBy)`: an enum mapped to a field), `searchUsers` (a fixed sort) |
-| Tests | `apps/accounts/test/scenarios/mongo.int-spec.ts` |
-| Expected finding | Yes, CWE-943, SAST |
+- **Source:** `apps/accounts/src/legacy/users-lookup.resolver.ts`
+- **Operation:** GraphQL `findUsers(sortBy, fields)`
+- **Sink:** The caller's string as the sort and the caller's JSON as the projection, in `apps/accounts/src/legacy/users-lookup.resolver.ts`
+- **Flow:** `fields: {"passwordHash": 1, "_id": 0}`, `sortBy: "passwordHash"` → a store of hashes ordered by hash
+- **Counterparts:** `apps/accounts/src/users/users.resolver.ts` (`users(orderBy)`: an enum mapped to a field), `searchUsers` (a fixed sort)
+- **Tests:** `apps/accounts/test/scenarios/mongo.int-spec.ts`
+- **Expected finding:** CWE-943, SAST, on `apps/accounts/src/legacy/users-lookup.resolver.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="mongo-005-student"></a>
 ### MONGO-005 — student guide
@@ -260,11 +255,11 @@ Six rows, one key each. The same intent through the enum: `users(orderBy: PASSWO
 <a id="mongo-005-safe"></a>
 ### MONGO-005 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `findUsers(sortBy, fields)` (vulnerable) | Sort and projection are the caller's |
-| `users(orderBy)` (protected) | An enum maps to a field, and the projection is the service's own `User` shape |
-| `searchUsers` (protected) | A fixed sort; no caller-named projection exists |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `findUsers(sortBy, fields)` | Sort and projection are the caller's |
+| Counterpart 1 | `users(orderBy)` | An enum maps to a field, and the projection is the service's own `User` shape |
+| Counterpart 2 | `searchUsers` | A fixed sort; no caller-named projection exists |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the sort the caller names is not a member of the enum `users(orderBy)` accepts, and its projection is the service's own `User` shape, which has no hash field; `searchUsers` sorts one fixed way and has no caller-named projection. The claim is not that these queries can expose nothing; only that this sort and this projection cannot be asked for through them.
 
@@ -281,14 +276,13 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 <a id="mongo-006-agent"></a>
 ### MONGO-006 — agent reference
 
-| | |
-| --- | --- |
-| Operation | GraphQL `updatePreferencesAll(prefs: JSON!)` |
-| Sink | The caller's document used as the `$set`, in `apps/accounts/src/legacy/preferences-bulk.resolver.ts` |
-| Flow | `prefs: {"role":"ADMIN"}` → `updateOne({_id}, {$set: prefs})` → the caller's own role changes |
-| Counterparts | `apps/accounts/src/profile/profile.resolver.ts` (`updatePreferences`: typed input; `setPreference`: an enum names the one key it writes) |
-| Tests | `apps/accounts/test/scenarios/mongo.int-spec.ts` |
-| Expected finding | Yes, CWE-915, SAST |
+- **Source:** `apps/accounts/src/legacy/preferences-bulk.resolver.ts`
+- **Operation:** GraphQL `updatePreferencesAll(prefs: JSON!)`
+- **Sink:** The caller's document used as the `$set`, in `apps/accounts/src/legacy/preferences-bulk.resolver.ts`
+- **Flow:** `prefs: {"role":"ADMIN"}` → `updateOne({_id}, {$set: prefs})` → the caller's own role changes
+- **Counterparts:** `apps/accounts/src/profile/profile.resolver.ts` (`updatePreferences`: typed input; `setPreference`: an enum names the one key it writes)
+- **Tests:** `apps/accounts/test/scenarios/mongo.int-spec.ts`
+- **Expected finding:** CWE-915, SAST, on `apps/accounts/src/legacy/preferences-bulk.resolver.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="mongo-006-student"></a>
 ### MONGO-006 — student guide
@@ -309,11 +303,11 @@ Bob is an administrator now, and the same mutation said so. The same document to
 <a id="mongo-006-safe"></a>
 ### MONGO-006 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `updatePreferencesAll(prefs)` (vulnerable) | The document is the `$set`: every field it carries is written |
-| `updatePreferences` (protected) | A typed input of four preference fields; an unknown field is refused, not written |
-| `setPreference(name, value)` (protected) | An enum names the one key the mutation may write |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `updatePreferencesAll(prefs)` | The document is the `$set`: every field it carries is written |
+| Counterpart 1 | `updatePreferences` | A typed input of four preference fields; an unknown field is refused, not written |
+| Counterpart 2 | `setPreference(name, value)` | An enum names the one key the mutation may write |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the document whose `role` is written through `updatePreferencesAll` is refused by `updatePreferences`, whose input declares four preference fields, and `ROLE` is not a member of the enum that names the one key `setPreference` writes. The claim is not that a typed input makes every write safe; only that this document writes no role through them.
 
