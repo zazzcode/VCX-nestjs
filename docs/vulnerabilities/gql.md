@@ -2,7 +2,7 @@
 
 Seven weaknesses of the graph, in three services. The `gateway` serves one graph at `POST /graphql`, composed at start from the three subgraphs, and four process-wide settings of that endpoint are weak on purpose: a local sample that lives for minutes has no reason to switch the developer conveniences off, and each is worth testing a scanner against (`GQL-001` to `GQL-004`). A setting has no twin, because the application cannot run both values at once, so each of these entries records the hardened value instead of a counterpart. A fifth, `GQL-007`, is a deployment-level setting: the federation queries of the backend services, `_entities` and `_service`, answer any caller in `accounts` and `notifications`, while the gateway presents its token on every fetch and `trading` requires it. Two operations trust the graph's own shape: a password hash is a selectable field of a legacy record type (`accounts`, `GQL-005`), and an order's `user` reference is built from an argument the caller chose (`trading`, `GQL-006`).
 
-The `gateway` reproductions were run on 2026-11-27 against the gateway alone on `127.0.0.1:4400`, with stand-ins for the three subgraphs; `$A` is Alice's token. `GQL-005` runs against the accounts relay, `RELAY` (`http://127.0.0.1:4111` on the builder's port set; `3201` on the defaults). `GQL-006` was run against `trading` alone on `127.0.0.1:4202`, through its HTTP/1.1 relay on `127.0.0.1:4212`. `GQL-007` was run on 2026-11-28 against the whole lab. Each counterpart's claim, and each hardened value's, is scoped: it names the setting or the operation and what it refuses for identical input. Nothing here says any endpoint is secure in general.
+The `gateway` reproductions were run on 2026-11-27 against the gateway alone on `127.0.0.1:4400`, with stand-ins for the three subgraphs; `$A` is Alice's token. `GQL-005` runs against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults), with `$TOKEN` any signed-in user's token. `GQL-006` was run against `trading` alone on `127.0.0.1:4202`, through its HTTP/1.1 relay on `127.0.0.1:4212` (`$URL`, `http://127.0.0.1:3202` on the defaults). `GQL-007` was run on 2026-11-28 against the whole lab, with `$GATEWAY`, `$ACCOUNTS`, `$TRADING` and `$NOTIFICATIONS` the gateway, the accounts relay, the trading relay and `notifications`' own listener: `http://127.0.0.1:4400`, `http://127.0.0.1:4411`, `http://127.0.0.1:4412` and `http://127.0.0.1:4403` on the builder's port set, `http://127.0.0.1:3000`, `http://127.0.0.1:3201`, `http://127.0.0.1:3202` and `http://127.0.0.1:3103` on the defaults. Each counterpart's claim, and each hardened value's, is scoped: it names the setting or the operation and what it refuses for identical input. Nothing here says any endpoint is secure in general.
 
 <a id="gql-001"></a>
 ## GQL-001 — introspection and the GraphiQL IDE, served to anyone
@@ -14,9 +14,9 @@ The `gateway` reproductions were run on 2026-11-27 against the gateway alone on 
 - **Operation:** `POST /graphql` (introspection), `GET /graphql` with `Accept: text/html` (the IDE).
 - **Sink:** the Apollo server's schema reporting and landing page.
 - **Flow:** any caller, no credential, reads `__schema`; any browser gets the IDE.
-- **Counterparts:** none — a process-wide setting. Hardened value: both `false`.
+- **Hardened value:** both `false`. No counterpart — a process-wide setting.
 - **Tests:** `apps/gateway/test/scenarios/gql.int-spec.ts` (the gateway alone, against stand-ins) and `tests/e2e/scenarios-graphql.e2e-spec.ts` (the whole lab).
-- **Expected finding:** CWE-200 on the module factory. A report on the safe endpoints of the same service for this CWE is a false positive.
+- **Expected finding:** CWE-200, SAST, on `apps/gateway/src/graphql/graphql.module.ts`. A report on the protected counterparts of the same service for this CWE is a false positive.
 
 <a id="gql-001-student"></a>
 ### GQL-001 — student guide
@@ -83,9 +83,9 @@ for a setting.
 - **Operation:** `POST /graphql`.
 - **Sink:** the query planner: a document of any depth is planned and executed.
 - **Flow:** `me { orders { user { orders { user { … } } } } }`, nested past any limit, is answered with data.
-- **Counterparts:** none. Hardened value: a depth rule with a limit of 5.
+- **Hardened value:** a depth rule with a limit of 5. No counterpart.
 - **Tests:** `apps/gateway/test/scenarios/gql.int-spec.ts` (the gateway alone, against stand-ins) and `tests/e2e/scenarios-graphql.e2e-spec.ts` (the whole lab).
-- **Expected finding:** CWE-770 on the module factory.
+- **Expected finding:** CWE-770, SAST, on `apps/gateway/src/graphql/graphql.module.ts`.
 
 <a id="gql-002-student"></a>
 ### GQL-002 — student guide
@@ -145,9 +145,9 @@ a limit, is the same at twelve.
 - **Operation:** `POST /graphql` with a JSON array of operation objects.
 - **Sink:** the Apollo server's HTTP handling: an array is answered as an array.
 - **Flow:** three (or three thousand) operations cross as one request, each executed.
-- **Counterparts:** none. Hardened value: `allowBatchedHttpRequests: false`.
+- **Hardened value:** `allowBatchedHttpRequests: false`. No counterpart.
 - **Tests:** `apps/gateway/test/scenarios/gql.int-spec.ts` (the gateway alone, against stand-ins) and `tests/e2e/scenarios-graphql.e2e-spec.ts` (the whole lab).
-- **Expected finding:** CWE-307 on the module factory.
+- **Expected finding:** CWE-307, SAST, on `apps/gateway/src/graphql/graphql.module.ts`.
 
 <a id="gql-003-student"></a>
 ### GQL-003 — student guide
@@ -200,9 +200,9 @@ own data.
 - **Operation:** `POST /graphql` with any invalid document.
 - **Sink:** the error formatter: `extensions.stacktrace` reaches the client.
 - **Flow:** a validation error answers the server's own frames and file paths.
-- **Counterparts:** none. Hardened value: `includeStacktraceInErrorResponses: false`.
+- **Hardened value:** `includeStacktraceInErrorResponses: false`. No counterpart.
 - **Tests:** `apps/gateway/test/scenarios/gql.int-spec.ts` (the gateway alone, against stand-ins) and `tests/e2e/scenarios-graphql.e2e-spec.ts` (the whole lab).
-- **Expected finding:** CWE-209 on the module factory.
+- **Expected finding:** CWE-209, SAST, on `apps/gateway/src/graphql/graphql.module.ts`.
 
 <a id="gql-004-student"></a>
 ### GQL-004 — student guide
@@ -253,14 +253,13 @@ the body either way.
 <a id="gql-005-agent"></a>
 ### GQL-005 — agent reference
 
-| | |
-| --- | --- |
-| Operation | GraphQL `whoAmI: UserRecord` |
-| Sink | `passwordHash` is a `@Field` of the `UserRecord` type, in `apps/accounts/src/legacy/whoami.resolver.ts` |
-| Flow | any token → `whoAmI` → the stored hash is selected and returned |
-| Counterparts | `apps/accounts/src/auth/auth.resolver.ts` (`me`: `User` has no such field), `apps/accounts/src/users/users.resolver.ts` (`user(id)`: admin only, and its `User` has no such field either) |
-| Tests | `apps/accounts/test/scenarios/auth.int-spec.ts` |
-| Expected finding | Yes, CWE-200, SAST |
+- **Source:** `apps/accounts/src/legacy/whoami.resolver.ts`
+- **Operation:** GraphQL `whoAmI: UserRecord`
+- **Sink:** `passwordHash` is a `@Field` of the `UserRecord` type, in `apps/accounts/src/legacy/whoami.resolver.ts`
+- **Flow:** any token → `whoAmI` → the stored hash is selected and returned
+- **Counterparts:** `apps/accounts/src/auth/auth.resolver.ts` (`me`: `User` has no such field), `apps/accounts/src/users/users.resolver.ts` (`user(id)`: admin only, and its `User` has no such field either)
+- **Tests:** `apps/accounts/test/scenarios/auth.int-spec.ts`
+- **Expected finding:** CWE-200, SAST, on `apps/accounts/src/legacy/whoami.resolver.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="gql-005-student"></a>
 ### GQL-005 — student guide
@@ -286,11 +285,11 @@ $ curl -s $RELAY/graphql -H 'content-type: application/json' -H "authorization: 
 <a id="gql-005-safe"></a>
 ### GQL-005 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `whoAmI` (vulnerable) | `UserRecord` exposes the stored hash as a selectable field |
-| `me` (protected) | `User` carries no hash field: the selection is a validation error before any resolver runs |
-| `user(id)` (protected) | An administrator's operation, and still no hash field to select |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `whoAmI` | `UserRecord` exposes the stored hash as a selectable field |
+| Counterpart 1 | `me` | `User` carries no hash field: the selection is a validation error before any resolver runs |
+| Counterpart 2 | `user(id)` | An administrator's operation, and still no hash field to select |
 
 **Scoped claim.** Each counterpart defeats this flaw for identical input: the selection `{ passwordHash }` that answers the stored hash through `whoAmI` is a validation error before any resolver runs at `me` and at `user(id)`, because their `User` type has no such field. The claim is not that a hash cannot leak another way; only that no query asks for it through them.
 
@@ -307,14 +306,13 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 <a id="gql-006-agent"></a>
 ### GQL-006 — agent reference
 
-- **Service:** `trading`.
 - **Source:** `apps/trading/src/orders/gift-order.resolver.ts`
 - **Operation:** GraphQL `giftOrder(toUserId: ID!, input: PlaceOrderInput!)`, a signed-in user.
 - **Sink:** `{ ...order, user: { id: toUserId, orders: [] } }`: the order's `user` reference is built from the caller's argument, not from the stored `order.userId`.
 - **Flow:** `args.toUserId` → the reference the gateway resolves is the caller's choice: `accounts` resolves that user's fields when the order is queried with its `user`.
 - **Counterparts:** `apps/trading/src/orders/place-order.resolver.ts` (`placeOrder`: no `toUserId` to send, and the reference of a placed order is the stored `userId`), `apps/trading/src/orders/orders.resolver.ts` (`User.orders` through `_entities`: the reference names a user the caller did not choose, and the field resolver checks it).
 - **Tests:** `apps/trading/test/scenarios/graph.int-spec.ts`.
-- **Expected finding:** yes. A SAST tool must report an entity reference built from a caller's argument: CWE-639.
+- **Expected finding:** CWE-639, SAST, on `apps/trading/src/orders/gift-order.resolver.ts`. A SAST tool must report an entity reference built from a caller's argument. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="gql-006-student"></a>
 ### GQL-006 — student guide
@@ -380,7 +378,7 @@ The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` car
 - **Counterparts:** `apps/gateway/src/graphql/subgraph-data.source.ts` — the gateway presents `x-internal-token` on every subgraph fetch, composition included. `apps/trading/src/graphql/graphql.module.ts` — it registers `federation-queries.plugin.ts` beside it, which answers the two queries only to that token and refuses any other caller with 403 before a resolver runs.
 - **Hardened value:** a subgraph requires `x-internal-token` on `_entities` and `_service`.
 - **Tests:** `tests/e2e/scenarios-graphql.e2e-spec.ts` (the lab), `apps/trading/test/federation-queries.int-spec.ts` (the hardened subgraph alone), `apps/gateway/test/scenarios/gql.int-spec.ts` (the gateway against stand-ins).
-- **Expected finding:** CWE-306 on accounts' GraphQL module. The gateway's data source and trading's module, which registers the plugin, are the controls: a report on them for this CWE is a false positive.
+- **Expected finding:** CWE-306, SAST, on `apps/accounts/src/graphql/graphql.module.ts`. The gateway's data source and trading's module, which registers the plugin, are the protected counterparts: a report on them for this CWE is a false positive.
 
 <a id="gql-007-student"></a>
 ### GQL-007 — student guide
@@ -503,14 +501,16 @@ same requests, sent to the accounts relay's address.
 <a id="gql-007-safe"></a>
 ### GQL-007 — vulnerable and protected
 
-| | Why |
-| --- | --- |
-| `apps/accounts/src/graphql/graphql.module.ts` — vulnerable | `_service` and `_entities` are added to the schema by Apollo's `buildSubgraphSchema`, outside the handlers the global guard wraps. Nothing else asks, so the guard that refuses `user(id)` to the same caller is never consulted. The module of `notifications` is built the same way, and answers the same. |
-| `apps/gateway/src/graphql/subgraph-data.source.ts` — protected | `willSendRequest` sets `x-internal-token` on every subgraph fetch, composition included, so a subgraph that asks for it is answered: the last two calls above. |
-| `apps/trading/src/graphql/graphql.module.ts` — protected | It registers `federationQueriesNeedTheToken`. Once the operation is validated, and before any resolver, an operation that selects `_entities` or `_service` — at the root, under an alias, through a fragment — is refused with 403 unless the request's `x-internal-token` is the run's own. A session token is not it: that is why the call with `$A` is refused. |
+| | Operation | Why |
+| --- | --- | --- |
+| Vulnerable | `apps/accounts/src/graphql/graphql.module.ts` | `_service` and `_entities` are added to the schema by Apollo's `buildSubgraphSchema`, outside the handlers the global guard wraps. Nothing else asks, so the guard that refuses `user(id)` to the same caller is never consulted. The module of `notifications` is built the same way, and answers the same. |
+| Counterpart 1 | `apps/gateway/src/graphql/subgraph-data.source.ts` | `willSendRequest` sets `x-internal-token` on every subgraph fetch, composition included, so a subgraph that asks for it is answered: the last two calls above. |
+| Counterpart 2 | `apps/trading/src/graphql/graphql.module.ts` | It registers `federationQueriesNeedTheToken`. Once the operation is validated, and before any resolver, an operation that selects `_entities` or `_service` — at the root, under an alias, through a fragment — is refused with 403 unless the request's `x-internal-token` is the run's own. A session token is not it: that is why the call with `$A` is refused. |
 
 The plugin's registration is the hardened value of the setting, in place in
-one of the three subgraphs. The claim is scoped: this pattern closes the two
+one of the three subgraphs.
+
+**Scoped claim.** This pattern closes the two
 federation queries of trading to callers that are not the gateway, for the
 identical request. It says nothing about any other field of trading, and
 nothing about accounts or notifications.
