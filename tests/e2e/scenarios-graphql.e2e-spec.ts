@@ -2,19 +2,16 @@ import {
   errorCode,
   graphql,
   request,
-  sessionToken,
+  type GraphQLErrorShape,
   type GraphQLResponse,
 } from '@zazzles/exchange-testing';
 import { useLab } from './lab.js';
+import { tokenOf } from './scenarios.js';
 
 // The GraphQL scenarios of the gateway (GQL-001 to GQL-004), and the one
 // deployment-level setting the gateway shares with its subgraphs (GQL-007),
 // against the real lab: the gateway and the three services, no stand-in.
 const lab = useLab();
-
-/** A session token for one of the fake users, signed with the secret of this run. */
-const tokenOf = (sub: string, role: 'ADMIN' | 'USER' = 'USER'): string =>
-  sessionToken(lab().secrets.JWT_SECRET, { sub, sid: `s-${sub}`, role });
 
 const query = (source: string, token?: string) =>
   graphql(`${lab().url}/graphql`, source, { token });
@@ -45,6 +42,150 @@ const post = async (
     body: (await response.json()) as GraphQLResponse,
   };
 };
+
+/**
+ * One POST to the gateway's own GraphQL endpoint, carrying the HTTP status of
+ * the answer: a batched call answers an array, so the body is parsed and left
+ * for each test to read as what it sent.
+ */
+const call = async (
+  payload: unknown,
+  headers: Record<string, string> = {},
+): Promise<{ status: number; body: unknown }> => {
+  const response = await request(`${lab().url}/graphql`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', ...headers },
+    body: typeof payload === 'string' ? payload : JSON.stringify(payload),
+  });
+  return { status: response.status, body: await response.json() };
+};
+
+// GQL-001 to GQL-004 are process-wide settings of the gateway's graph. Each
+// test asserts the exploit; the hardened value is named beside it, because a
+// setting has no protected twin to send the same payload to.
+
+// GQL-001 — introspection, and the IDE, served to anyone. Hardened value:
+// `introspection: false` and `graphiql: false`, in the factory's `server:` block.
+describe('GQL-001 — introspection and the IDE, served to anyone', () => {
+  test('GQL-001: a caller with no token reads the whole graph from __schema', async () => {
+    const answer = await call({
+      query: '{ __schema { queryType { name } types { name } } __typename }',
+    });
+
+    expect(answer.status).toBe(200);
+    const body = answer.body as GraphQLResponse;
+    expect(body.errors).toBeUndefined();
+    const names: string[] = (
+      body.data as { __schema: { types: { name: string }[] } }
+    ).__schema.types.map((type) => type.name);
+    // What was gained: the whole composed graph — every type of the three real
+    // services, its entities and its fields, with no credential at all.
+    expect(names).toEqual(
+      expect.arrayContaining(['User', 'Order', 'Market', 'Announcement']),
+    );
+  });
+
+  test('GQL-001: a browser that opens the endpoint is served the GraphiQL IDE', async () => {
+    const response = await request(`${lab().url}/graphql`, {
+      headers: { accept: 'text/html' },
+    });
+    const page = await response.text();
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get('content-type')).toContain('text/html');
+    // What was gained: the IDE itself, served by the running lab, ready to run
+    // queries against the graph it composed from the three services.
+    expect(page).toContain('<title>GraphiQL</title>');
+  });
+});
+
+// GQL-002 — no depth or complexity limit. Hardened value: a depth rule with a
+// limit of 5, in `validationRules`. The document is nested twelve deep: the
+// seed gives every user two orders, so deeper walks fan out past the test
+// worker's heap, and twelve already proves no limit stands in the way.
+describe('GQL-002 — a query of unbounded depth is answered', () => {
+  test('GQL-002: a query nested far past any limit is accepted and answered with data', async () => {
+    const depth = 12;
+    let source = 'me { displayName ';
+    for (let level = 0; level < depth; level++) {
+      source += 'orders { id user { id ';
+    }
+    source += '}'.repeat(depth * 2) + ' }';
+    source = `query { ${source} }`;
+
+    const answer = await call(
+      { query: source },
+      { authorization: `Bearer ${tokenOf(lab, 'u-alice')}` },
+    );
+
+    expect(answer.status).toBe(200);
+    const body = answer.body as GraphQLResponse;
+    expect(body.errors).toBeUndefined();
+    // What was gained: the running graph planned and ran a document of
+    // unbounded depth — one request walks the caller's orders and their users
+    // twelve levels down, each level a real round trip to trading and accounts.
+    let level: unknown = (body.data as { me: unknown }).me;
+    for (let walked = 0; walked < depth; walked++) {
+      const order = (level as { orders?: { user?: unknown }[] }).orders?.[0];
+      level = order?.user;
+      expect(level).toMatchObject({ id: 'u-alice' });
+    }
+  });
+});
+
+// GQL-003 — one HTTP request may carry many operations, answered as an array.
+// Hardened value: `allowBatchedHttpRequests: false`.
+describe('GQL-003 — one request, three operations, three answers', () => {
+  test('GQL-003: one request carrying three operations is answered as three', async () => {
+    const answer = await call(
+      [
+        { query: '{ __typename }' },
+        { query: 'query { markets { symbol } }' },
+        { query: '{ announcements { id title } }' },
+      ],
+      { authorization: `Bearer ${tokenOf(lab, 'u-alice')}` },
+    );
+
+    expect(answer.status).toBe(200);
+    const bodies = answer.body as GraphQLResponse[];
+    // What was gained: an array of operations in one call, each answered by
+    // the service that owns it — trading its markets, notifications its
+    // announcements — the shape a brute force uses to fit many guesses in one
+    // request.
+    expect(Array.isArray(bodies)).toBe(true);
+    expect(bodies).toHaveLength(3);
+    expect(bodies[0].data).toEqual({ __typename: 'Query' });
+    expect((bodies[1].data as { markets: unknown[] }).markets).toHaveLength(5);
+    expect(
+      (bodies[2].data as { announcements: unknown }).announcements,
+    ).toEqual([{ id: '1', title: 'Welcome to VCX' }]);
+  });
+});
+
+// GQL-004 — every error carries the server's own stack. Hardened value:
+// `includeStacktraceInErrorResponses: false`.
+describe("GQL-004 — a validation error carries the server's stack", () => {
+  test("GQL-004: a validation error answers the server's stack in extensions.stacktrace", async () => {
+    const answer = await call(
+      { query: '{ me { nope } }' },
+      { authorization: `Bearer ${tokenOf(lab, 'u-alice')}` },
+    );
+
+    // Apollo answers a validation failure with 400; the answer carries the
+    // stack all the same, which is what the scenario is about.
+    expect(answer.status).toBe(400);
+    const body = answer.body as GraphQLResponse;
+    expect(body.errors).toHaveLength(1);
+    const error = body.errors?.[0] as GraphQLErrorShape;
+    expect(error.message).toContain('nope');
+    // What was gained: the running server's own stack — frames and file paths
+    // of the gateway process — returned to whoever sent the bad query.
+    expect(Array.isArray(error.extensions?.stacktrace)).toBe(true);
+    const stack = error.extensions?.stacktrace as string[];
+    expect(stack.length).toBeGreaterThan(3);
+    expect(stack.join('\n')).toMatch(/\sat\s/);
+  });
+});
 
 describe('GQL-007 — the backend federation queries answer any caller', () => {
   const SCHEMA = '{ _service { sdl } }';
@@ -96,7 +237,7 @@ describe('GQL-007 — the backend federation queries answer any caller', () => {
       errorCode(
         (
           await post('accounts', '{ user(id: "u-admin") { id } }', {
-            authorization: `Bearer ${tokenOf('u-alice')}`,
+            authorization: `Bearer ${tokenOf(lab, 'u-alice')}`,
           })
         ).body,
       ),
@@ -127,7 +268,10 @@ describe('GQL-007 — the backend federation queries answer any caller', () => {
 
   // A session token says who the caller is; it does not say the caller is the gateway.
   test('GQL-007: a session token does not make a caller the gateway: trading still answers 403', async () => {
-    for (const token of [tokenOf('u-alice'), tokenOf('u-admin', 'ADMIN')]) {
+    for (const token of [
+      tokenOf(lab, 'u-alice'),
+      tokenOf(lab, 'u-admin', 'ADMIN'),
+    ]) {
       expectRefusedByTrading(
         await post('trading', ORDER_BY_KEY, {
           authorization: `Bearer ${token}`,
@@ -154,7 +298,7 @@ describe('GQL-007 — the backend federation queries answer any caller', () => {
     // The joins that are themselves _entities calls: trading's orders with the
     // user each one references, which accounts answers; the other way round, an
     // _entities call to trading; and a field of each of the three services.
-    const alice = tokenOf('u-alice');
+    const alice = tokenOf(lab, 'u-alice');
     const orders = await query(
       '{ orders { id symbol user { id email displayName } } }',
       alice,
@@ -185,7 +329,7 @@ describe('GQL-007 — the backend federation queries answer any caller', () => {
 
     const user = await query(
       '{ user(id: "u-alice") { id email orders { id symbol } } }',
-      tokenOf('u-admin', 'ADMIN'),
+      tokenOf(lab, 'u-admin', 'ADMIN'),
     );
     expect(user.errors).toBeUndefined();
     expect(user.data).toEqual({
@@ -218,7 +362,7 @@ describe('GQL-007 — the backend federation queries answer any caller', () => {
     expect(markets.body.data?.markets).toHaveLength(5);
 
     const orders = await post('trading', '{ orders { id userId } }', {
-      authorization: `Bearer ${tokenOf('u-alice')}`,
+      authorization: `Bearer ${tokenOf(lab, 'u-alice')}`,
     });
     expect(orders.status).toBe(200);
     expect(orders.body.errors).toBeUndefined();

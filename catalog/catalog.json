@@ -162,7 +162,10 @@
     "source": "apps/trading/src/wallets/wallet-of.resolver.ts",
     "flow": "args.userId -> repository where clause: the caller names any user, the balances answer to the token alone",
     "safeControl": "apps/trading/src/wallets/wallet.resolver.ts",
-    "safeControls": ["apps/trading/src/wallets/wallets-by-user.resolver.ts"],
+    "safeControls": [
+      "apps/trading/src/wallets/wallets-by-user.resolver.ts",
+      "apps/trading/src/wallets/ledger.resolver.ts"
+    ],
     "documentation": "docs/vulnerabilities/access.md",
     "test": "apps/trading/test/scenarios/access.int-spec.ts",
     "expectedFinding": true
@@ -859,7 +862,7 @@
     "cwe": "CWE-862",
     "owasp": {
       "top10": "A01",
-      "api": "API1"
+      "api": "API5"
     },
     "service": "accounts",
     "surface": "graphql",
@@ -900,7 +903,8 @@
     "scanner": "SAST",
     "cwe": "CWE-807",
     "owasp": {
-      "top10": "A01"
+      "top10": "A01",
+      "api": "API10"
     },
     "service": "accounts",
     "surface": "rest",
@@ -1021,7 +1025,7 @@
     "scanner": "SAST",
     "cwe": "CWE-22",
     "owasp": {
-      "top10": "A04"
+      "top10": "A01"
     },
     "service": "accounts",
     "surface": "rest",
@@ -1322,7 +1326,8 @@
     "scanner": "SAST",
     "cwe": "CWE-639",
     "owasp": {
-      "top10": "A01"
+      "top10": "A01",
+      "api": "API1"
     },
     "service": "notifications",
     "surface": "graphql",
