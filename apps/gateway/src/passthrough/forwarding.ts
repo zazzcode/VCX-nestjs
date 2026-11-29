@@ -3,7 +3,12 @@ import type { ServiceName } from '@vcx/config';
 import type { InternalClientService } from '../internal/internal-client.service.js';
 
 /** What identifies the caller, and nothing else, crosses to the service. */
-const CALLER_HEADERS: readonly string[] = ['authorization', 'cookie'];
+const CALLER_HEADERS: readonly string[] = [
+  'authorization',
+  'cookie',
+  // The identity header some legacy routes read in place of a token (ACCESS-005).
+  'x-user-id',
+];
 
 function callerHeaders(request: FastifyRequest): Record<string, string> {
   const headers: Record<string, string> = {};
@@ -24,7 +29,8 @@ function rawQueryOf(request: FastifyRequest): string | undefined {
 
 /**
  * Carries a request to the service that owns it, as it arrived, and returns
- * what that service answered: its status, its content type and its body. The
+ * what that service answered: its status, its content type, the headers
+ * that say how to read it, and its body. The
  * edge validates nothing here but the caller, which its guards have already
  * done by the time this runs. The method is the request's own unless the
  * route names the one the service's contract gives it.
@@ -45,6 +51,9 @@ export async function forwardTo(
   });
   if (answer.contentType) {
     void reply.header('content-type', answer.contentType);
+  }
+  for (const [name, value] of Object.entries(answer.headers)) {
+    void reply.header(name, value);
   }
   void reply.code(answer.status).send(answer.body);
 }

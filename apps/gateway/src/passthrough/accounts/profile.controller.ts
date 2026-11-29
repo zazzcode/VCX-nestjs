@@ -1,4 +1,5 @@
-import { Controller, Patch, Post, Put, Req, Res } from '@nestjs/common';
+import { Controller, Get, Patch, Post, Put, Req, Res } from '@nestjs/common';
+import { Public } from '@vcx/internal-auth';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { InternalClientService } from '../../internal/internal-client.service.js';
 import { forwardTo } from '../forwarding.js';
@@ -7,6 +8,13 @@ import { forwardTo } from '../forwarding.js';
 @Controller('api/v1/profile')
 export class ProfileController {
   constructor(private readonly internal: InternalClientService) {}
+
+  /** The legacy profile read, which names the caller by a header. */
+  @Public()
+  @Get('me')
+  me(@Req() request: FastifyRequest, @Res() reply: FastifyReply) {
+    return forwardTo(this.internal, 'accounts', request, reply, '/internal/me');
+  }
 
   /** Replaces the profile's typed fields. */
   @Put()
