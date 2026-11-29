@@ -171,12 +171,13 @@ export const counterpartsOf = (entry) => [
   ]),
 ];
 
-/** Every file that must exist for an entry: its own, its counterparts', its documentation and its test. */
+/** Every file that must exist for an entry: its own, its counterparts', its documentation, its test and its end-to-end test. */
 export const filesOf = (entry) => [
   entry.source,
   ...counterpartsOf(entry),
   entry.documentation,
   entry.test,
+  entry.e2e,
 ];
 
 /**

@@ -254,6 +254,7 @@ The Project Owner asked for about two safe for every vulnerable one, or one to o
   "safeControls": ["apps/trading/src/markets/markets-by-assets.resolver.ts"],
   "documentation": "docs/vulnerabilities/sql/SQL-003.md",
   "test": "apps/trading/test/scenarios/sql.int-spec.ts",
+  "e2e": "tests/e2e/scenarios-trading-sql.e2e-spec.ts",
   "expectedFinding": true
 }
 ```
