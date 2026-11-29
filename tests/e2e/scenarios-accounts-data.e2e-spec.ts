@@ -8,9 +8,9 @@ import {
 } from './scenarios.js';
 
 // Accounts' object-level access (ACCESS-001, 003, 004, 005), the unbounded
-// page (RES-001), the backtracking pattern (RE-001) and the two prototype
-// pollutions (PROTO-002, PROTO-001), against the real lab. Every request goes
-// to the gateway, which calls accounts.
+// page (RES-001) and the two prototype pollutions (PROTO-002, PROTO-001),
+// against the real lab. Every request goes to the gateway, which calls
+// accounts. RE-001 is in its own file: its exploit blocks the event loop.
 //
 // The two PROTO describes come last on purpose: each leaves a value on the
 // prototype of every object in the accounts process, and nothing takes it
@@ -172,51 +172,6 @@ describe('RES-001 — no ceiling on the page the caller asks for', () => {
       token: admin(),
     });
     expect(search.status).toBe(400);
-  });
-});
-
-describe('RE-001 — the display-name pattern backtracks', () => {
-  const name = 'A'.repeat(29) + '!';
-
-  // The counterparts run first, on an idle event loop: once the exploit below
-  // has run, the accounts process is still backtracking, and anything queued
-  // behind it inherits that time. These two refuse the same name in one linear
-  // pass, so on a free loop they answer in milliseconds.
-  test('RE-001: the counterparts refuse the same name in milliseconds, through the gateway', async () => {
-    const before = performance.now();
-    const typed = await query(
-      'mutation ($input: UpdateProfileInput!) { updateProfile(input: $input) { id } }',
-      { token: alice(), variables: { input: { displayName: name } } },
-    );
-    expect(errorCode(typed)).toBe('BAD_USER_INPUT');
-    expect(performance.now() - before).toBeLessThan(1_000);
-
-    const putBefore = performance.now();
-    const put = await call('/api/v1/profile', {
-      method: 'PUT',
-      token: alice(),
-      body: { displayName: name },
-    });
-    expect(put.status).toBe(400);
-    expect(performance.now() - putBefore).toBeLessThan(1_000);
-  });
-
-  test('RE-001: updateDisplayName holds the event loop for seconds, through the gateway', async () => {
-    const before = performance.now();
-    const answer = await query(
-      'mutation ($name: String!) { updateDisplayName(name: $name) { id } }',
-      { token: alice(), variables: { name } },
-    );
-    const elapsed = performance.now() - before;
-
-    // The gain is the time the caller held the single event loop: seconds for
-    // one request. On a slow enough machine the backtracking outlasts the
-    // gateway's own upstream timeout, and the service is reported unavailable
-    // — the denial of service made plain. Either way the caller spent seconds.
-    expect(elapsed).toBeGreaterThanOrEqual(1_000);
-    expect(['BAD_USER_INPUT', 'SERVICE_UNAVAILABLE']).toContain(
-      errorCode(answer),
-    );
   });
 });
 
