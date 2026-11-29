@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import type { ServiceName } from '@zazzles/exchange-config';
+import type { ServiceName } from '@vcx/config';
 import { BACKENDS } from '../config/ports.js';
 import { InternalClientService } from '../internal/internal-client.service.js';
 

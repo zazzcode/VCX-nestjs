@@ -1,4 +1,4 @@
-import { request } from '@zazzles/exchange-testing';
+import { request } from '@vcx/testing';
 import { useLab } from './lab.js';
 import { tokenOf } from './scenarios.js';
 

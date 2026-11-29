@@ -3,7 +3,7 @@ import {
   LOOPBACK_HOST,
   assertLoopbackListener,
   stopOnSignal,
-} from '@zazzles/exchange-config';
+} from '@vcx/config';
 import { NestFactory } from '@nestjs/core';
 import {
   FastifyAdapter,

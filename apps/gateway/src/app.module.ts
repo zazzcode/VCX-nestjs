@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
-import { AuthModule } from '@zazzles/exchange-internal-auth';
-import { EnvironmentModule } from '@zazzles/exchange-config';
-import { Http2Module } from '@zazzles/exchange-http2';
+import { AuthModule } from '@vcx/internal-auth';
+import { EnvironmentModule } from '@vcx/config';
+import { Http2Module } from '@vcx/http2';
 import { ApiDocsModule } from './api-docs/api-docs.module.js';
 import { Environment } from './config/environment.js';
 import { DebugModule } from './debug/debug.module.js';

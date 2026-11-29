@@ -1,5 +1,5 @@
 import { Controller, Get, NotFoundException, Param, Res } from '@nestjs/common';
-import { Public } from '@zazzles/exchange-internal-auth';
+import { Public } from '@vcx/internal-auth';
 import type { Response } from 'express';
 import { AnnouncementsService } from './announcements.service.js';
 

@@ -1,10 +1,6 @@
 import { UseGuards } from '@nestjs/common';
 import { ID, ObjectType, Query, Resolver, Field } from '@nestjs/graphql';
-import {
-  CurrentUser,
-  Public,
-  type TokenPayload,
-} from '@zazzles/exchange-internal-auth';
+import { CurrentUser, Public, type TokenPayload } from '@vcx/internal-auth';
 import { Role } from '../users/user.model.js';
 import { UsersService } from '../users/users.service.js';
 import { LegacyTokenGuard } from './legacy-token.guard.js';

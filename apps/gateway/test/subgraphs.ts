@@ -8,8 +8,8 @@ import {
   type Http2Server,
 } from 'node:http2';
 import type { AddressInfo } from 'node:net';
-import { labMarkets, labUsers } from '@zazzles/exchange-lab-data';
-import { SERVICE_TOKEN_HEADER } from '@zazzles/exchange-internal-auth';
+import { labMarkets, labUsers } from '@vcx/lab-data';
+import { SERVICE_TOKEN_HEADER } from '@vcx/internal-auth';
 import { GraphQLError, parse, print } from 'graphql';
 
 const require = createRequire(import.meta.url);
@@ -18,7 +18,7 @@ const { graphql } = require('graphql') as typeof import('graphql');
 /**
  * The three subgraphs as this gateway's tests stand them in: accounts and
  * trading over HTTP/2 in cleartext, notifications over HTTP/1.1, each with the
- * fake data of `@zazzles/exchange-lab-data` and the federation queries a real
+ * fake data of `@vcx/lab-data` and the federation queries a real
  * subgraph answers. No real service runs.
  */
 

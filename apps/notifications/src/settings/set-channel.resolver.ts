@@ -1,5 +1,5 @@
 import { Args, Mutation, Resolver } from '@nestjs/graphql';
-import { UserId } from '@zazzles/exchange-internal-auth';
+import { UserId } from '@vcx/internal-auth';
 import { ChannelName, UserSettings } from './user-settings.model.js';
 import { UserSettingsService } from './user-settings.service.js';
 

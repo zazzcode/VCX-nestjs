@@ -4,8 +4,8 @@ import {
   type NestModule,
   RequestMethod,
 } from '@nestjs/common';
-import { AuthModule } from '@zazzles/exchange-internal-auth';
-import { EnvironmentModule } from '@zazzles/exchange-config';
+import { AuthModule } from '@vcx/internal-auth';
+import { EnvironmentModule } from '@vcx/config';
 import { AlertsModule } from './alerts/alerts.module.js';
 import { AnnouncementsModule } from './announcements/announcements.module.js';
 import { DatabaseModule } from './database/database.module.js';

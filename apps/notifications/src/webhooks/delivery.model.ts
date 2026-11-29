@@ -5,7 +5,7 @@ import {
   ObjectType,
   registerEnumType,
 } from '@nestjs/graphql';
-import { DateTimeScalar } from '@zazzles/exchange-graphql';
+import { DateTimeScalar } from '@vcx/graphql';
 
 /** How one delivery attempt ended. */
 export enum DeliveryStatus {

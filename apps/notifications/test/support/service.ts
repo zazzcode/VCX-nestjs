@@ -1,5 +1,5 @@
 import { ExpressAdapter } from '@nestjs/platform-express';
-import { startService, type ServiceHandle } from '@zazzles/exchange-testing';
+import { startService, type ServiceHandle } from '@vcx/testing';
 import { AppModule } from '../../src/app.module.js';
 
 /**

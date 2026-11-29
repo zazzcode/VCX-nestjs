@@ -7,7 +7,7 @@ import {
   sessionToken,
   startService,
   type ServiceHandle,
-} from '@zazzles/exchange-testing';
+} from '@vcx/testing';
 import { AppModule } from '../../src/app.module.js';
 
 // The LOGIC family: five business-logic flaws. One payload per scenario, sent

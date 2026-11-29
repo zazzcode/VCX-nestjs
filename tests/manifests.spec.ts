@@ -174,23 +174,17 @@ describe('the structure the architecture depends on', () => {
         if (service === other) {
           continue;
         }
-        expect(dependingOn(`@zazzles/exchange-${other}`)).not.toContain(
-          `apps/${service}`,
-        );
+        expect(dependingOn(`@vcx/${other}`)).not.toContain(`apps/${service}`);
       }
     }
-    expect(dependingOn('@zazzles/exchange-http2')).toEqual(['apps/gateway']);
+    expect(dependingOn('@vcx/http2')).toEqual(['apps/gateway']);
   });
 
   // Every service authenticates by itself and starts with the same environment.
   test('every service authenticates, configures itself and stops on a signal through the shared libraries', () => {
     for (const service of services) {
-      expect(dependingOn('@zazzles/exchange-internal-auth')).toContain(
-        `apps/${service}`,
-      );
-      expect(dependingOn('@zazzles/exchange-config')).toContain(
-        `apps/${service}`,
-      );
+      expect(dependingOn('@vcx/internal-auth')).toContain(`apps/${service}`);
+      expect(dependingOn('@vcx/config')).toContain(`apps/${service}`);
     }
   });
 });

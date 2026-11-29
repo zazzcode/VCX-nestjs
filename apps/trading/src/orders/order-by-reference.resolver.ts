@@ -1,10 +1,7 @@
 import { ForbiddenException, NotFoundException } from '@nestjs/common';
 import { Args, Query, Resolver } from '@nestjs/graphql';
 import { InjectDataSource } from '@nestjs/typeorm';
-import {
-  CurrentUser,
-  type TokenPayload,
-} from '@zazzles/exchange-internal-auth';
+import { CurrentUser, type TokenPayload } from '@vcx/internal-auth';
 import { DataSource } from 'typeorm';
 import { OrderEntity } from './order.entity.js';
 import { Order } from './order.model.js';

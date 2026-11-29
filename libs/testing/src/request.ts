@@ -1,6 +1,6 @@
 import { connect, constants } from 'node:http2';
 import { setTimeout as delay } from 'node:timers/promises';
-import { services, type ServiceName } from '@zazzles/exchange-config';
+import { services, type ServiceName } from '@vcx/config';
 
 /**
  * The transport a listener speaks, from the registry: a service on its default

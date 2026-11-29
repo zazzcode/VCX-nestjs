@@ -13,10 +13,7 @@ import {
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import {
-  CurrentUser,
-  type TokenPayload,
-} from '@zazzles/exchange-internal-auth';
+import { CurrentUser, type TokenPayload } from '@vcx/internal-auth';
 import type { DocumentRecord } from '../documents/document.record.js';
 import { DocumentsRepository } from '../documents/documents.repository.js';
 import {

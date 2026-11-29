@@ -1,6 +1,6 @@
 import type { ChildProcess } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import type { ServiceName } from '@zazzles/exchange-config';
+import type { ServiceName } from '@vcx/config';
 import { START_ORDER, portOf, startLab } from '../../scripts/start.mjs';
 import { answersOn, type Relay } from '../../scripts/relay.mjs';
 import { elsewhere, outboundReports, type OutboundReport } from './outbound.js';

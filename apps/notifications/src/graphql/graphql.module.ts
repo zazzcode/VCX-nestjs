@@ -4,11 +4,8 @@ import {
   type ApolloFederationDriverConfig,
 } from '@nestjs/apollo';
 import { GraphQLModule } from '@nestjs/graphql';
-import {
-  SharedScalarsModule,
-  formatGraphQLError,
-} from '@zazzles/exchange-graphql';
-import { TokenVerifier, graphContext } from '@zazzles/exchange-internal-auth';
+import { SharedScalarsModule, formatGraphQLError } from '@vcx/graphql';
+import { TokenVerifier, graphContext } from '@vcx/internal-auth';
 import { fileURLToPath } from 'node:url';
 import { User } from '../alerts/user.model.js';
 

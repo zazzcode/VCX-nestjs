@@ -1,5 +1,5 @@
 import { Args, ID, Query, Resolver } from '@nestjs/graphql';
-import { Roles, UserId } from '@zazzles/exchange-internal-auth';
+import { Roles, UserId } from '@vcx/internal-auth';
 import { Wallet } from './wallet.model.js';
 import { WalletsService } from './wallets.service.js';
 

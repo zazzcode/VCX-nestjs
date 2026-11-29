@@ -1,7 +1,7 @@
 import { NotFoundException } from '@nestjs/common';
 import { Args, Query, Resolver } from '@nestjs/graphql';
-import { Public } from '@zazzles/exchange-internal-auth';
-import { DecimalScalar } from '@zazzles/exchange-graphql';
+import { Public } from '@vcx/internal-auth';
+import { DecimalScalar } from '@vcx/graphql';
 import { SqlClient } from '../database/sql-client.js';
 import { sql } from '../database/sql-tag.js';
 import { DOLLAR_SCALE, toDecimal } from '../money/money.js';

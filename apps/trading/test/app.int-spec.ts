@@ -9,7 +9,7 @@ import {
   sessionToken,
   startService,
   type ServiceHandle,
-} from '@zazzles/exchange-testing';
+} from '@vcx/testing';
 import { AppModule } from '../src/app.module.js';
 
 // The service is started with the adapter it uses, on its own port, with a store it starts itself.

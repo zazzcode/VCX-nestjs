@@ -7,7 +7,7 @@ import {
   sessionToken,
   startService,
   type ServiceHandle,
-} from '@zazzles/exchange-testing';
+} from '@vcx/testing';
 import { AppModule } from '../../src/app.module.js';
 
 // The ACCESS family: five ways authorization was left out. One payload per

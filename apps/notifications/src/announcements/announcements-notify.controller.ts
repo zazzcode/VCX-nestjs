@@ -1,9 +1,5 @@
 import { Body, Controller, HttpCode, Post } from '@nestjs/common';
-import {
-  CurrentUser,
-  Roles,
-  type TokenPayload,
-} from '@zazzles/exchange-internal-auth';
+import { CurrentUser, Roles, type TokenPayload } from '@vcx/internal-auth';
 import { AnnouncementInput } from './announcement.input.js';
 import { plainNotice } from './notice.service.js';
 import { AnnouncementsService } from './announcements.service.js';

@@ -5,7 +5,7 @@ import {
   runSecret,
   sessionToken,
   type ServiceHandle,
-} from '@zazzles/exchange-testing';
+} from '@vcx/testing';
 import { startNotificationsService } from '../support/service.js';
 import { UserSettingsEntity } from '../../src/settings/user-settings.entity.js';
 

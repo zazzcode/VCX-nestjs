@@ -4,7 +4,7 @@ import {
   Logger,
   NotFoundException,
 } from '@nestjs/common';
-import { clampLimit } from '@zazzles/exchange-graphql';
+import { clampLimit } from '@vcx/graphql';
 import { AlertDirection, toAlert } from './alert.model.js';
 import { AlertsRepository } from './alerts.repository.js';
 import type { Alert } from './alert.model.js';

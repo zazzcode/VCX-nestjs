@@ -5,7 +5,7 @@ import {
   runSecret,
   sessionToken,
   type ServiceHandle,
-} from '@zazzles/exchange-testing';
+} from '@vcx/testing';
 import { startNotificationsService } from '../support/service.js';
 
 // INJECT-002: one payload, a label whose second line reads as an

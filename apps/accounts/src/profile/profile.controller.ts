@@ -1,9 +1,6 @@
 import { Body, Controller, HttpCode, Post, Put } from '@nestjs/common';
 import { IsEmail, IsOptional, IsString, Matches } from 'class-validator';
-import {
-  CurrentUser,
-  type TokenPayload,
-} from '@zazzles/exchange-internal-auth';
+import { CurrentUser, type TokenPayload } from '@vcx/internal-auth';
 import { UsersService, toUser } from '../users/users.service.js';
 import { AvatarClient, type AvatarRefusal } from './avatar.client.js';
 

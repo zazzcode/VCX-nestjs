@@ -1,5 +1,5 @@
 import { Directive, Field, ID, ObjectType } from '@nestjs/graphql';
-import { DateTimeScalar, DecimalScalar } from '@zazzles/exchange-graphql';
+import { DateTimeScalar, DecimalScalar } from '@vcx/graphql';
 import { OrderSide } from '../orders/order.entity.js';
 
 /** A trade of the graph: an order filled at a price. */

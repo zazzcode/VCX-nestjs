@@ -1,9 +1,5 @@
-import {
-  runSecret,
-  request,
-  type ServiceHandle,
-} from '@zazzles/exchange-testing';
-import { labStart } from '@zazzles/exchange-lab-data';
+import { runSecret, request, type ServiceHandle } from '@vcx/testing';
+import { labStart } from '@vcx/lab-data';
 import { startNotificationsService } from './support/service.js';
 import { AlertsRepository } from '../src/alerts/alerts.repository.js';
 import { AnnouncementsRepository } from '../src/announcements/announcements.repository.js';

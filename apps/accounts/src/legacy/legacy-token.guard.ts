@@ -10,7 +10,7 @@ import {
   requestOf,
   type AuthenticatedRequest,
   type TokenPayload,
-} from '@zazzles/exchange-internal-auth';
+} from '@vcx/internal-auth';
 import jwt from 'jsonwebtoken';
 import { TokenKeys } from '../auth/token-keys.js';
 

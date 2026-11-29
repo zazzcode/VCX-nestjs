@@ -1,5 +1,5 @@
 import { Controller, Get, Injectable } from '@nestjs/common';
-import { Roles } from '@zazzles/exchange-internal-auth';
+import { Roles } from '@vcx/internal-auth';
 import type { FastifyReply } from 'fastify';
 import { Res } from '@nestjs/common';
 import { UsersService } from '../users/users.service.js';

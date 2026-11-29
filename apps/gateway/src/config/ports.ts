@@ -1,4 +1,4 @@
-import { services, type ServiceName } from '@zazzles/exchange-config';
+import { services, type ServiceName } from '@vcx/config';
 
 /** The backend services this gateway reaches: each composes into the graph and serves `/internal/*`. */
 export const BACKENDS: readonly ServiceName[] = [

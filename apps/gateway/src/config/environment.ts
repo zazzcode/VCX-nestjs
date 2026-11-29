@@ -6,7 +6,7 @@ import {
   Min,
   MinLength,
 } from 'class-validator';
-import { Integer } from '@zazzles/exchange-config';
+import { Integer } from '@vcx/config';
 
 /** The variables this service reads. Checked at start: one that is missing or malformed stops it before it listens. */
 export class Environment {

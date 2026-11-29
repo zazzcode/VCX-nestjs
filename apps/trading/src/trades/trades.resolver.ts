@@ -1,7 +1,7 @@
 import { Args, Int, Query, Resolver } from '@nestjs/graphql';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Public } from '@zazzles/exchange-internal-auth';
-import { clampLimit } from '@zazzles/exchange-graphql';
+import { Public } from '@vcx/internal-auth';
+import { clampLimit } from '@vcx/graphql';
 import { Repository } from 'typeorm';
 import { TradeEntity } from './trade.entity.js';
 import { Trade } from './trade.model.js';

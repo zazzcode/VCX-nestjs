@@ -1,6 +1,6 @@
 import { Field, InputType } from '@nestjs/graphql';
 import { IsIn, IsOptional, IsString, Length, MaxLength } from 'class-validator';
-import { DecimalScalar } from '@zazzles/exchange-graphql';
+import { DecimalScalar } from '@vcx/graphql';
 import { AlertDirection } from './alert.model.js';
 
 /** A structured alert: a market, a direction and a threshold. */

@@ -1,4 +1,4 @@
-import { errorCode, graphql, request } from '@zazzles/exchange-testing';
+import { errorCode, graphql, request } from '@vcx/testing';
 import { useLab } from './lab.js';
 import { tokenOf } from './scenarios.js';
 

@@ -1,7 +1,7 @@
 import { connect } from 'node:http2';
 import { networkInterfaces } from 'node:os';
-import type { ServiceName } from '@zazzles/exchange-config';
-import { request, sessionToken } from '@zazzles/exchange-testing';
+import type { ServiceName } from '@vcx/config';
+import { request, sessionToken } from '@vcx/testing';
 import { useLab } from './lab.js';
 
 const lab = useLab();

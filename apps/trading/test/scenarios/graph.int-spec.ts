@@ -8,7 +8,7 @@ import {
   sessionToken,
   startService,
   type ServiceHandle,
-} from '@zazzles/exchange-testing';
+} from '@vcx/testing';
 import { AppModule } from '../../src/app.module.js';
 
 // The graph family: an unbounded limit (RES-002) and an entity reference built

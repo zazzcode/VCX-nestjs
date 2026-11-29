@@ -1,5 +1,5 @@
 import { Field, ID, ObjectType } from '@nestjs/graphql';
-import { DecimalScalar } from '@zazzles/exchange-graphql';
+import { DecimalScalar } from '@vcx/graphql';
 import { Asset } from '../money/money.js';
 
 /** A wallet of the graph. The stored balance is an integer in the asset's minor units. */

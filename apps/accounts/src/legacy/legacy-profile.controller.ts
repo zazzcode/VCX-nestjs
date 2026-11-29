@@ -1,8 +1,5 @@
 import { Body, Controller, Patch } from '@nestjs/common';
-import {
-  CurrentUser,
-  type TokenPayload,
-} from '@zazzles/exchange-internal-auth';
+import { CurrentUser, type TokenPayload } from '@vcx/internal-auth';
 import { UsersService, toUser } from '../users/users.service.js';
 
 /**

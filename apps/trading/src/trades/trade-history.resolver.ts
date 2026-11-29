@@ -1,7 +1,7 @@
 import { IsEnum, IsOptional, IsString } from 'class-validator';
 import { Args, InputType, Query, Resolver } from '@nestjs/graphql';
 import { InjectRepository } from '@nestjs/typeorm';
-import { DecimalScalar } from '@zazzles/exchange-graphql';
+import { DecimalScalar } from '@vcx/graphql';
 import { OrderSide } from '../orders/order.entity.js';
 import { Field } from '@nestjs/graphql';
 import { Repository } from 'typeorm';

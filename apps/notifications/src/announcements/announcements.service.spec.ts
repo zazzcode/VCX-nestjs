@@ -1,4 +1,4 @@
-import { labStart } from '@zazzles/exchange-lab-data';
+import { labStart } from '@vcx/lab-data';
 import type { AnnouncementEntity } from './announcement.entity.js';
 import type { AnnouncementsRepository } from './announcements.repository.js';
 import { AnnouncementsService } from './announcements.service.js';

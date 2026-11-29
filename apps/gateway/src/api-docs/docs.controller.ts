@@ -1,5 +1,5 @@
 import { Controller, Get, Res } from '@nestjs/common';
-import { Public } from '@zazzles/exchange-internal-auth';
+import { Public } from '@vcx/internal-auth';
 import type { FastifyReply } from 'fastify';
 import { OpenapiService } from '../openapi/openapi.service.js';
 

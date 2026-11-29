@@ -1,7 +1,7 @@
-import { AuthModule } from '@zazzles/exchange-internal-auth';
-import { EnvironmentModule } from '@zazzles/exchange-config';
-import { Http2Module } from '@zazzles/exchange-http2';
-import { runSecret } from '@zazzles/exchange-testing';
+import { AuthModule } from '@vcx/internal-auth';
+import { EnvironmentModule } from '@vcx/config';
+import { Http2Module } from '@vcx/http2';
+import { runSecret } from '@vcx/testing';
 import { type DynamicModule, type Type } from '@nestjs/common';
 import {
   FastifyAdapter,

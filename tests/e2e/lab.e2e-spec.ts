@@ -1,4 +1,4 @@
-import { graphql, request, sessionToken } from '@zazzles/exchange-testing';
+import { graphql, request, sessionToken } from '@vcx/testing';
 import { useLab } from './lab.js';
 
 const lab = useLab();

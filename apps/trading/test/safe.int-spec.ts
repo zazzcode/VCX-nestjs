@@ -9,7 +9,7 @@ import {
   sessionToken,
   startService,
   type ServiceHandle,
-} from '@zazzles/exchange-testing';
+} from '@vcx/testing';
 import { AppModule } from '../src/app.module.js';
 
 // The safe operations of the service: what each row of the service

@@ -1,7 +1,7 @@
 import { Controller, Get, HttpCode, Post } from '@nestjs/common';
 import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource } from 'typeorm';
-import { Public, ServiceToken } from '@zazzles/exchange-internal-auth';
+import { Public, ServiceToken } from '@vcx/internal-auth';
 import { SeedService } from '../seed/seed.service.js';
 
 /** The two endpoints every backend service serves: one that says it is up, one that returns its store to the fake data. */

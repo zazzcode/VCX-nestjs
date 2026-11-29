@@ -1,4 +1,4 @@
-import { runSecret, sessionToken } from '@zazzles/exchange-testing';
+import { runSecret, sessionToken } from '@vcx/testing';
 import {
   FastifyAdapter,
   NestFastifyApplication,
