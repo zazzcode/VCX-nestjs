@@ -1,5 +1,5 @@
 import { Field, ID, ObjectType } from '@nestjs/graphql';
-import { DateTimeScalar, DecimalScalar } from '@zazzles/exchange-graphql';
+import { DateTimeScalar, DecimalScalar } from '@vcx/graphql';
 
 /** One move of a market's reference price. */
 @ObjectType()

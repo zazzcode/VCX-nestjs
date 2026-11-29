@@ -1,6 +1,6 @@
 import { NotFoundException } from '@nestjs/common';
 import { Args, Mutation, Resolver } from '@nestjs/graphql';
-import { DecimalScalar } from '@zazzles/exchange-graphql';
+import { DecimalScalar } from '@vcx/graphql';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { DOLLAR_SCALE, requireAboveZero } from '../money/money.js';

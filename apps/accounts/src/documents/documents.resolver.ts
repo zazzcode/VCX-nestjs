@@ -1,9 +1,6 @@
 import { Field, ID, Int, ObjectType, Query, Resolver } from '@nestjs/graphql';
-import { DateTimeScalar } from '@zazzles/exchange-graphql';
-import {
-  CurrentUser,
-  type TokenPayload,
-} from '@zazzles/exchange-internal-auth';
+import { DateTimeScalar } from '@vcx/graphql';
+import { CurrentUser, type TokenPayload } from '@vcx/internal-auth';
 import { toStored, type StoredDocument } from './documents.service.js';
 import { DocumentsService } from './documents.service.js';
 

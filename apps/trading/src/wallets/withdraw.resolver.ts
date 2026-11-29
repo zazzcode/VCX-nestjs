@@ -1,7 +1,7 @@
 import { BadRequestException } from '@nestjs/common';
 import { Args, Mutation, Resolver } from '@nestjs/graphql';
-import { UserId } from '@zazzles/exchange-internal-auth';
-import { DecimalScalar } from '@zazzles/exchange-graphql';
+import { UserId } from '@vcx/internal-auth';
+import { DecimalScalar } from '@vcx/graphql';
 import { DOLLAR_SCALE, toMinorUnits } from '../money/money.js';
 import { LedgerKind } from './ledger-entry.entity.js';
 import { Wallet } from './wallet.model.js';

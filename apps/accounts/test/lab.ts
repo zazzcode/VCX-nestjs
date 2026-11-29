@@ -1,5 +1,5 @@
 import { FastifyAdapter } from '@nestjs/platform-fastify';
-import { administrator, labUsers } from '@zazzles/exchange-lab-data';
+import { administrator, labUsers } from '@vcx/lab-data';
 import {
   graphql,
   request,
@@ -7,7 +7,7 @@ import {
   sessionToken,
   startService,
   type ServiceHandle,
-} from '@zazzles/exchange-testing';
+} from '@vcx/testing';
 import { AppModule } from '../src/app.module.js';
 
 /** The service under test, started the way every file in this directory starts it. */

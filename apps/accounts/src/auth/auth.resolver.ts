@@ -4,7 +4,7 @@ import {
   Public,
   Roles,
   type TokenPayload,
-} from '@zazzles/exchange-internal-auth';
+} from '@vcx/internal-auth';
 import { AuthPayload, Session } from './auth.models.js';
 import { SessionsService } from '../sessions/sessions.service.js';
 import { UsersService, toUser } from '../users/users.service.js';

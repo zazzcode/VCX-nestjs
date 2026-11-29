@@ -1,5 +1,5 @@
 {
-  "name": "@zazzles/exchange-config",
+  "name": "@vcx/config",
   "version": "0.0.0",
   "description": "Typed environment, the service registry and the loopback assertion of VCX",
   "private": true,

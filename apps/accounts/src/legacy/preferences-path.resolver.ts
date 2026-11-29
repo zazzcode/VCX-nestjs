@@ -1,9 +1,6 @@
 import { Args, Mutation, Resolver } from '@nestjs/graphql';
 import { BadRequestException } from '@nestjs/common';
-import {
-  CurrentUser,
-  type TokenPayload,
-} from '@zazzles/exchange-internal-auth';
+import { CurrentUser, type TokenPayload } from '@vcx/internal-auth';
 import { User } from '../users/user.model.js';
 import { UsersService, toUser } from '../users/users.service.js';
 

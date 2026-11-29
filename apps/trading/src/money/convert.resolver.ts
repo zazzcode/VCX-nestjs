@@ -1,6 +1,6 @@
 import { Args, Query, Resolver } from '@nestjs/graphql';
-import { UserId } from '@zazzles/exchange-internal-auth';
-import { DecimalScalar } from '@zazzles/exchange-graphql';
+import { UserId } from '@vcx/internal-auth';
+import { DecimalScalar } from '@vcx/graphql';
 import { Asset, scaleOf, toDecimal } from './money.js';
 
 /** Converts an amount into an asset's minor units. */

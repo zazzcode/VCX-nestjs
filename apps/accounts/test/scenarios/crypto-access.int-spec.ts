@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, expect, test } from 'vitest';
-import { errorCode } from '@zazzles/exchange-testing';
+import { errorCode } from '@vcx/testing';
 import { bearer, call, gql, startLab, type Lab } from '../lab.js';
 
 let lab: Lab;

@@ -1,6 +1,6 @@
 import { NotFoundException } from '@nestjs/common';
 import { Args, ID, Mutation, Resolver } from '@nestjs/graphql';
-import { Roles } from '@zazzles/exchange-internal-auth';
+import { Roles } from '@vcx/internal-auth';
 import { InjectDataSource } from '@nestjs/typeorm';
 import { Decimal } from 'decimal.js';
 import { DataSource } from 'typeorm';

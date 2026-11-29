@@ -1,6 +1,6 @@
 import { Args, Int, Query, Resolver } from '@nestjs/graphql';
-import { UserId } from '@zazzles/exchange-internal-auth';
-import { clampLimit } from '@zazzles/exchange-graphql';
+import { UserId } from '@vcx/internal-auth';
+import { clampLimit } from '@vcx/graphql';
 import { Asset } from '../money/money.js';
 import { LedgerEntry } from './ledger-entry.model.js';
 import { WalletsService } from './wallets.service.js';

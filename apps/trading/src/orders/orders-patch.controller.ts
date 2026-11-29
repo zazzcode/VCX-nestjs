@@ -7,7 +7,7 @@ import {
   ParseIntPipe,
   Patch,
 } from '@nestjs/common';
-import { UserId } from '@zazzles/exchange-internal-auth';
+import { UserId } from '@vcx/internal-auth';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { OrderEntity } from './order.entity.js';

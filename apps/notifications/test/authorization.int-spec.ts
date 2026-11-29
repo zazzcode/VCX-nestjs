@@ -5,7 +5,7 @@ import {
   runSecret,
   sessionToken,
   type ServiceHandle,
-} from '@zazzles/exchange-testing';
+} from '@vcx/testing';
 import { startNotificationsService } from './support/service.js';
 
 // Authorization: every admin operation refuses a user and no token; every

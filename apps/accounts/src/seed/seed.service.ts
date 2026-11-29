@@ -1,6 +1,6 @@
 import { Injectable, OnApplicationBootstrap } from '@nestjs/common';
 import { createHash } from 'node:crypto';
-import { labStart, labUsers } from '@zazzles/exchange-lab-data';
+import { labStart, labUsers } from '@vcx/lab-data';
 import { Role } from '../users/user.model.js';
 import type { UserDocument } from '../users/user.document.js';
 import { UsersRepository } from '../users/users.repository.js';

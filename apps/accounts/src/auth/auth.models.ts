@@ -1,5 +1,5 @@
 import { Field, ID, ObjectType } from '@nestjs/graphql';
-import { DateTimeScalar } from '@zazzles/exchange-graphql';
+import { DateTimeScalar } from '@vcx/graphql';
 import { User } from '../users/user.model.js';
 
 /** A sign-in session. Its `id` is the `sid` a token carries. */

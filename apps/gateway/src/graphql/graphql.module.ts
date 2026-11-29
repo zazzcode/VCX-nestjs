@@ -5,9 +5,9 @@ import {
 } from '@nestjs/apollo';
 import { IntrospectAndCompose } from '@apollo/gateway';
 import { GraphQLModule } from '@nestjs/graphql';
-import { formatGraphQLError } from '@zazzles/exchange-graphql';
-import { Http2ClientService } from '@zazzles/exchange-http2';
-import { serviceUrl } from '@zazzles/exchange-config';
+import { formatGraphQLError } from '@vcx/graphql';
+import { Http2ClientService } from '@vcx/http2';
+import { serviceUrl } from '@vcx/config';
 import { Environment } from '../config/environment.js';
 import { BACKENDS, portOf } from '../config/ports.js';
 import { SubgraphDataSource } from './subgraph-data.source.js';

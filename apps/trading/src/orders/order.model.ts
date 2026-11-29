@@ -1,5 +1,5 @@
 import { Directive, Field, ID, ObjectType } from '@nestjs/graphql';
-import { DateTimeScalar, DecimalScalar } from '@zazzles/exchange-graphql';
+import { DateTimeScalar, DecimalScalar } from '@vcx/graphql';
 import { OrderSide, OrderStatus, OrderType } from './order.entity.js';
 import { User } from './user.model.js';
 

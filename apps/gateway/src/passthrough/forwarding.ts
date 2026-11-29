@@ -1,5 +1,5 @@
 import type { FastifyReply, FastifyRequest } from 'fastify';
-import type { ServiceName } from '@zazzles/exchange-config';
+import type { ServiceName } from '@vcx/config';
 import type { InternalClientService } from '../internal/internal-client.service.js';
 
 /** What identifies the caller, and nothing else, crosses to the service. */

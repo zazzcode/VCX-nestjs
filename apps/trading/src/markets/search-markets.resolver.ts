@@ -1,6 +1,6 @@
 import { Args, Query, Resolver } from '@nestjs/graphql';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Public } from '@zazzles/exchange-internal-auth';
+import { Public } from '@vcx/internal-auth';
 import { Repository } from 'typeorm';
 import { MarketEntity } from './market.entity.js';
 import { Market } from './market.model.js';

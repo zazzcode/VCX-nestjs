@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
-import { AuthModule } from '@zazzles/exchange-internal-auth';
-import { EnvironmentModule } from '@zazzles/exchange-config';
+import { AuthModule } from '@vcx/internal-auth';
+import { EnvironmentModule } from '@vcx/config';
 import { DatabaseModule } from './database/database.module.js';
 import { Environment } from './config/environment.js';
 import { GraphqlModule } from './graphql/graphql.module.js';

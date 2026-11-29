@@ -1,6 +1,6 @@
 import { Injectable, OnApplicationBootstrap } from '@nestjs/common';
 import { InjectDataSource } from '@nestjs/typeorm';
-import { labMarkets, labStart, labUsers } from '@zazzles/exchange-lab-data';
+import { labMarkets, labStart, labUsers } from '@vcx/lab-data';
 import { DataSource, type DeepPartial } from 'typeorm';
 import {
   COIN_SCALE,

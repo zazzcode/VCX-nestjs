@@ -10,7 +10,7 @@ import {
   Post,
   Put,
 } from '@nestjs/common';
-import { Roles, UserId } from '@zazzles/exchange-internal-auth';
+import { Roles, UserId } from '@vcx/internal-auth';
 import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource } from 'typeorm';
 import { DOLLAR_SCALE, requireAboveZero } from '../money/money.js';

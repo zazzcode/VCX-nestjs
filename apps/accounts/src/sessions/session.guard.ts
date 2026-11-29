@@ -5,7 +5,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { IS_PUBLIC_KEY, requestOf } from '@zazzles/exchange-internal-auth';
+import { IS_PUBLIC_KEY, requestOf } from '@vcx/internal-auth';
 import { SessionsService } from './sessions.service.js';
 
 /**

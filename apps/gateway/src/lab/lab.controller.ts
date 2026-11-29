@@ -1,6 +1,6 @@
 import { Controller, Get, HttpCode, Post, Res } from '@nestjs/common';
 import type { FastifyReply } from 'fastify';
-import { Public } from '@zazzles/exchange-internal-auth';
+import { Public } from '@vcx/internal-auth';
 import { LabService } from './lab.service.js';
 
 /** The lab's own endpoints: one that says whether everything is up, one that returns every store to the fake data. */

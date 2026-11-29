@@ -4,7 +4,7 @@ import {
   request,
   type GraphQLErrorShape,
   type GraphQLResponse,
-} from '@zazzles/exchange-testing';
+} from '@vcx/testing';
 import { useLab } from './lab.js';
 import { tokenOf } from './scenarios.js';
 

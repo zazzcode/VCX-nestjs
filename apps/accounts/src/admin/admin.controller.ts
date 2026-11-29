@@ -8,7 +8,7 @@ import {
   Matches,
   MinLength,
 } from 'class-validator';
-import { Roles } from '@zazzles/exchange-internal-auth';
+import { Roles } from '@vcx/internal-auth';
 import { render } from 'ejs';
 import { Role, type User } from '../users/user.model.js';
 import { UsersService } from '../users/users.service.js';

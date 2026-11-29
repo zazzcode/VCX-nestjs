@@ -1,5 +1,5 @@
 import { Args, ID, Mutation, Resolver } from '@nestjs/graphql';
-import { UserId } from '@zazzles/exchange-internal-auth';
+import { UserId } from '@vcx/internal-auth';
 import { Order } from './order.model.js';
 import { PlaceOrderInput, PlaceOrderResolver } from './place-order.resolver.js';
 

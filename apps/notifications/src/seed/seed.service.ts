@@ -1,7 +1,7 @@
 import { Injectable, OnApplicationBootstrap } from '@nestjs/common';
 import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource } from 'typeorm';
-import { labStart, labUsers } from '@zazzles/exchange-lab-data';
+import { labStart, labUsers } from '@vcx/lab-data';
 import { AlertsRepository } from '../alerts/alerts.repository.js';
 import { AnnouncementsRepository } from '../announcements/announcements.repository.js';
 import { DeliveriesRepository } from '../webhooks/deliveries.repository.js';

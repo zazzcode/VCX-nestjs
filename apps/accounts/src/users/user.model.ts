@@ -1,5 +1,5 @@
 import { registerEnumType } from '@nestjs/graphql';
-import { DateTimeScalar, JsonScalar } from '@zazzles/exchange-graphql';
+import { DateTimeScalar, JsonScalar } from '@vcx/graphql';
 import { Directive, Field, ID, ObjectType } from '@nestjs/graphql';
 
 export enum Role {

@@ -2,7 +2,7 @@
 
 Four weaknesses of file routes that trust a name. Three are the old console's document routes of `accounts`: a route serves by the caller's name, which `..` turns into a climb out of everything the service owns (`FS-001`); an upload is stored under the destination name the caller sends (`FS-002`); and any extension and any content type is accepted, HTML included (`FS-003`). The fourth is a report download of `trading` that joins the caller's name to its directory and reads wherever the path lands (`FS-004`). The protected counterparts are in `apps/accounts/src/documents/documents.controller.ts` and `apps/trading/src/reports/reports.controller.ts`: a name comes from a stored record, or is resolved and checked to stay inside its directory, and an upload is stored under a generated name with an allowlisted extension.
 
-The `accounts` reproductions run against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults); the launcher runs the services from the repository root, so a name with no `..` already reaches the repository. The `trading` one was run on 2026-11-27 against the service alone on `127.0.0.1:4202`, through its HTTP/1.1 relay on `127.0.0.1:4212` (`$URL`, `http://127.0.0.1:3202` on the defaults). `$ALICE` and `$A` are both Alice's token: the accounts commands as their builder ran them use the one, the trading commands the other. Each counterpart's claim is scoped: this route, receiving the identical input, keeps the file where it belongs for the reason given. Nothing here says any file route is secure in general.
+The `accounts` reproductions run against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults); the launcher runs the services from the repository root, so a name with no `..` already reaches the repository. The `trading` one was run on 2026-11-28 against the service alone on `127.0.0.1:3102`, through its HTTP/1.1 relay on `127.0.0.1:3202` (`$URL`, the defaults). `$ALICE` and `$A` are both Alice's token: the accounts commands as their builder ran them use the one, the trading commands the other. Each counterpart's claim is scoped: this route, receiving the identical input, keeps the file where it belongs for the reason given. Nothing here says any file route is secure in general.
 
 ## Contents
 
@@ -217,12 +217,12 @@ const contents = await readFile(join(REPORTS_DIRECTORY, name));
 <a id="fs-004-exploit"></a>
 ### FS-004 — exploit lab
 
-The reproduction was run on 2026-11-27 against the service alone, on `127.0.0.1:4202`, through the HTTP/1.1 relay on `127.0.0.1:4212`. `$A` is Alice's token. The report files of a run are written under `trading`'s own directory, at `REPORTS_DIRECTORY` (`apps/trading/src/reports/reports.service.ts`), which a run creates when an export is asked for and the lab's reset removes.
+The reproduction was run on 2026-11-28 against the service alone, on `127.0.0.1:3102`, through the HTTP/1.1 relay on `127.0.0.1:3202`. `$A` is Alice's token. The report files of a run are written under `trading`'s own directory, at `REPORTS_DIRECTORY` (`apps/trading/src/reports/reports.service.ts`), which a run creates when an export is asked for and the lab's reset removes.
 
 ```console
 $ curl -s $URL/internal/reports/files/..%2F..%2Fpackage.json -H "authorization: Bearer $A"
 {
-  "name": "@zazzles/exchange-trading",
+  "name": "@vcx/trading",
   "version": "0.0.0",
   "description": "Markets, prices, wallets, orders, trades and reports of VCX",
   "private": true,

@@ -8,8 +8,8 @@ import {
   runSecret,
   sessionToken,
   type ServiceHandle,
-} from '@zazzles/exchange-testing';
-import { labStart } from '@zazzles/exchange-lab-data';
+} from '@vcx/testing';
+import { labStart } from '@vcx/lab-data';
 import { startNotificationsService } from './support/service.js';
 
 // The service is started with the adapter it uses, on its own port, with a store it holds itself.

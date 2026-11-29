@@ -1,5 +1,5 @@
 import { Controller, Get } from '@nestjs/common';
-import { UserId } from '@zazzles/exchange-internal-auth';
+import { UserId } from '@vcx/internal-auth';
 import { DeliveriesRepository } from './deliveries.repository.js';
 
 /**

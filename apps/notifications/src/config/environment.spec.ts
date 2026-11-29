@@ -1,4 +1,4 @@
-import { validateEnvironment } from '@zazzles/exchange-config';
+import { validateEnvironment } from '@vcx/config';
 import { Environment } from './environment.js';
 
 const BASE = {

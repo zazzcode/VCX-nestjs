@@ -1,7 +1,7 @@
 import 'reflect-metadata';
-import { SERVICE_TOKEN_HEADER } from '@zazzles/exchange-internal-auth';
-import { Http2ClientService } from '@zazzles/exchange-http2';
-import { runSecret, sessionToken } from '@zazzles/exchange-testing';
+import { SERVICE_TOKEN_HEADER } from '@vcx/internal-auth';
+import { Http2ClientService } from '@vcx/http2';
+import { runSecret, sessionToken } from '@vcx/testing';
 import {
   FastifyAdapter,
   NestFastifyApplication,

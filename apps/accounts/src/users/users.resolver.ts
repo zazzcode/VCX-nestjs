@@ -12,7 +12,7 @@ import {
   Field,
 } from '@nestjs/graphql';
 import { BadRequestException } from '@nestjs/common';
-import { MAX_LIMIT } from '@zazzles/exchange-graphql';
+import { MAX_LIMIT } from '@vcx/graphql';
 import {
   IsEmail,
   IsEnum,
@@ -22,7 +22,7 @@ import {
   MaxLength,
   MinLength,
 } from 'class-validator';
-import { Roles } from '@zazzles/exchange-internal-auth';
+import { Roles } from '@vcx/internal-auth';
 import lodash from 'lodash';
 import { Role, User, UserOrderBy } from './user.model.js';
 import { UsersService } from './users.service.js';

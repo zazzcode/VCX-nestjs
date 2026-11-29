@@ -5,7 +5,7 @@ import {
   sessionToken,
   startService,
   type ServiceHandle,
-} from '@zazzles/exchange-testing';
+} from '@vcx/testing';
 import { AppModule } from '../../src/app.module.js';
 
 // The exports family: a memo that becomes a spreadsheet formula (INJECT-001)
@@ -93,7 +93,7 @@ describe('FS-004 — reports/files/:name joins the name to the directory', () =>
     const body = await response.text();
     // What was gained: a file outside the reports directory, on a user's token.
     expect(response.status).toBe(200);
-    expect(body).toContain('"@zazzles/exchange-trading"');
+    expect(body).toContain('"@vcx/trading"');
   });
 
   test('the by-id counterpart: the name comes from the database row', async () => {

@@ -1,5 +1,5 @@
 import { Args, Mutation, Resolver } from '@nestjs/graphql';
-import { UserId } from '@zazzles/exchange-internal-auth';
+import { UserId } from '@vcx/internal-auth';
 import { RuleInput } from './alert.inputs.js';
 import { Alert } from './alert.model.js';
 import { AlertsService } from './alerts.service.js';
