@@ -210,7 +210,7 @@
             "url": "{{tradingUrl}}/graphql",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"query\": \"query($id: String!) { orderLookup(id: $id) { id userId symbol } }\",\n  \"variables\": {\n    \"id\": \"1 OR 1=1\"\n  }\n}",
+              "raw": "{\n  \"query\": \"query($id: String!) { orderLookup(id: $id) { id userId symbol } }\",\n  \"variables\": {\n    \"id\": \"0 OR 1=1\"\n  }\n}",
               "options": {
                 "raw": {
                   "language": "json"

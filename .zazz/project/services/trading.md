@@ -218,7 +218,7 @@ The service is tested on its own: `apps/trading/test/` starts it with its own in
 | Scenario, both directions | For each of the 21 scenarios: one payload, sent to the vulnerable operation and to each counterpart |
 | Reset and stop | The data is back after `POST /internal/lab/reset`. After a stop, no `mysqld` process and no temporary directory remain |
 
-Harmless markers: `1 OR 1=1` reads an order that belongs to another user; a `memo` of `=zazzles-lab-marker`; `package.json` read through FS-004. For the three where a template literal was taken for a prepared statement: `\' OR 1=1 -- ` gets through `sqlText` and reads every market's volume; `' OR '1'='1` is prepared as SQL by `feesPaid` and reads another user's fees; `0) OR (1=1`, sent as one of the ids, reads every user's orders.
+Harmless markers: `0 OR 1=1` reads an order that belongs to another user; a `memo` of `=zazzles-lab-marker`; `package.json` read through FS-004. For the three where a template literal was taken for a prepared statement: `\' OR 1=1 -- ` gets through `sqlText` and reads every market's volume; `' OR '1'='1` is prepared as SQL by `feesPaid` and reads another user's fees; `0) OR (1=1`, sent as one of the ids, reads every user's orders.
 
 ## 7. Out of scope
 

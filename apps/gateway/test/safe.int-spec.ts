@@ -445,12 +445,16 @@ describe('the REST pass-through, through the stand-ins', () => {
     expect(reached?.body).toEqual({ email: 'alice@vcx.exchange' });
   });
 
-  test('auth: whoami answers to any token the service issued', async () => {
-    const refused = await app.inject({
+  test('auth: whoami is a public pass-through to the decoded endpoint', async () => {
+    // whoami reaches /internal/sessions/decoded, which decides for itself what
+    // a token is worth: the edge adds no guard of its own, so the request
+    // crosses with or without a bearer header (AUTH-002 lives behind it).
+    const anonymous = await app.inject({
       method: 'GET',
       url: '/api/v1/auth/whoami',
     });
-    expect(refused.statusCode).toBe(401);
+    expect(anonymous.statusCode).toBe(200);
+    expect(anonymous.json().reached.path).toBe('/internal/sessions/decoded');
 
     const response = await app.inject({
       method: 'GET',

@@ -22,7 +22,21 @@ export class AuthController {
     );
   }
 
-  /** A signed-in caller's own session, read back from the service that holds it. */
+  /** The published verification key, as a JWKS-like endpoint any caller may read. */
+  @Public()
+  @Get('public-key')
+  publicKey(@Req() request: FastifyRequest, @Res() reply: FastifyReply) {
+    return forwardTo(
+      this.internal,
+      'accounts',
+      request,
+      reply,
+      '/internal/sessions/public-key',
+    );
+  }
+
+  /** Open. The credentials the same way, answered with a signed session cookie. */
+  @Public()
   @Post('session')
   session(@Req() request: FastifyRequest, @Res() reply: FastifyReply) {
     return forwardTo(
@@ -72,6 +86,7 @@ export class AuthController {
   }
 
   /** What a caller's own token decodes to, asked with any token the service issued. */
+  @Public()
   @Get('whoami')
   whoami(@Req() request: FastifyRequest, @Res() reply: FastifyReply) {
     return forwardTo(

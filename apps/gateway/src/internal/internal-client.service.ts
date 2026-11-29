@@ -99,6 +99,36 @@ export interface UpstreamAnswer {
   contentType: string | undefined;
   /** Parsed for a JSON answer, the bytes as they came for any other. */
   body: unknown;
+  /** The headers of the answer the caller needs to read it as the service wrote it. */
+  headers: Record<string, string | string[]>;
+}
+
+/**
+ * The headers of a service's answer that cross back to the caller: how to
+ * save it, how to render it, and the cookies the service set. Every other
+ * header is the edge's own.
+ */
+const ANSWER_HEADERS: readonly string[] = [
+  'content-disposition',
+  'content-security-policy',
+  'x-content-type-options',
+];
+
+function answerHeadersOf(
+  response: Response,
+): Record<string, string | string[]> {
+  const headers: Record<string, string | string[]> = {};
+  for (const name of ANSWER_HEADERS) {
+    const value = response.headers.get(name);
+    if (value !== null) {
+      headers[name] = value;
+    }
+  }
+  const cookies = response.headers.getSetCookie();
+  if (cookies.length > 0) {
+    headers['set-cookie'] = cookies;
+  }
+  return headers;
 }
 
 /** A body as the transport takes it: text and bytes as they are, anything else as JSON. */
@@ -133,6 +163,7 @@ function contentTypeOf(body: unknown, asArrived?: string): string | undefined {
 
 async function readAnswer(response: Response): Promise<UpstreamAnswer> {
   const contentType = response.headers.get('content-type') ?? undefined;
+  const headers = answerHeadersOf(response);
   const bytes = Buffer.from(await response.arrayBuffer());
   if (contentType?.includes('json')) {
     let parsed: unknown = bytes.toString();
@@ -142,7 +173,7 @@ async function readAnswer(response: Response): Promise<UpstreamAnswer> {
     } catch {
       // Not JSON after all: the bytes cross as they came.
     }
-    return { status: response.status, contentType, body: parsed };
+    return { status: response.status, contentType, body: parsed, headers };
   }
-  return { status: response.status, contentType, body: bytes };
+  return { status: response.status, contentType, body: bytes, headers };
 }
