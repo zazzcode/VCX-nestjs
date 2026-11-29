@@ -2,6 +2,17 @@
 
 **Status: built.** Every scenario the [service specifications](../../.zazz/project/services/README.md) designed is in the code, and this page is the table of all 77, each with a link to its write-up. The eight vulnerable dependency pins carry no ID of their own in the catalogue; they are in [dependencies.md](dependencies.md).
 
+## Contents
+
+- [What a scenario is](#what-a-scenario-is)
+- [Families](#families)
+- [Safe and vulnerable](#safe-and-vulnerable)
+- [How each scenario is documented](#how-each-scenario-is-documented)
+- [The scenarios](#the-scenarios)
+- [Vulnerable dependencies](#vulnerable-dependencies)
+- [Scoring a scanner](#scoring-a-scanner)
+- [Safety](#safety)
+
 ## What a scenario is
 
 One deliberate weakness. Each has:
@@ -21,8 +32,8 @@ One deliberate weakness. Each has:
 | --- | --- | --- | --- | --- | --- |
 | `AUTH` | Authentication and sessions | 5 | A02, A07 | API2 | [auth.md](auth.md) |
 | `CRYPTO` | Weak hashing, weak randomness, hard-coded secrets | 3 | A02 | — | [crypto.md](crypto.md) |
-| `ACCESS` | Authorization: object, function and property level; trusted headers | 10 | A01 | API1, API3, API5, API10 | [access.md](access.md) |
-| `SQL` | SQL injection: template literals taken for prepared statements | 7 | A03 | API3 | [sql.md](sql.md) |
+| `ACCESS` | Authorization: object, function and property level; trusted headers | 10 | A01 | API1, API3, API5, API10 | [access.md](access/README.md) |
+| `SQL` | SQL injection: template literals taken for prepared statements | 7 | A03 | API3 | [sql.md](sql/README.md) |
 | `MONGO` | NoSQL operator injection | 6 | A03 | API3 | [mongo.md](mongo.md) |
 | `PROTO` | Prototype pollution | 3 | A08 | — | [proto.md](proto.md) |
 | `XSS` | Stored and reflected cross-site scripting | 4 | A03 | — | [xss.md](xss.md) |
@@ -30,8 +41,8 @@ One deliberate weakness. Each has:
 | `SSRF` | Server-side request forgery | 3 | A10 | API7 | [ssrf.md](ssrf.md) |
 | `OS` | Command and argument injection | 2 | A03 | — | [os.md](os.md) |
 | `DESER` | Unsafe deserialization, `eval`, template injection | 3 | A03, A08 | — | [deser.md](deser.md) |
-| `LOGIC` | Business logic: negative amounts, races, precision | 5 | A04 | API6 | [logic.md](logic.md) |
-| `GQL` | GraphQL itself | 7 | A01, A05, A07 | API1, API3, API4, API6, API8, API9 | [gql.md](gql.md) |
+| `LOGIC` | Business logic: negative amounts, races, precision | 5 | A04 | API6 | [logic.md](logic/README.md) |
+| `GQL` | GraphQL itself | 7 | A01, A05, A07 | API1, API3, API4, API6, API8, API9 | [gql.md](gql/README.md) |
 | `CONFIG` | Security misconfiguration | 4 | A05 | API8, API9 | [config.md](config.md) |
 | `COOKIE` | Cookie attributes and CSRF | 3 | A05 | — | [cookie.md](cookie.md) |
 | `REDIR` | Open redirect | 1 | A01 | — | [redir.md](redir.md) |
@@ -60,7 +71,7 @@ The protected counterparts are what a scanner must leave alone. A report against
 
 ## How each scenario is documented
 
-One module per family under `docs/vulnerabilities/`, with the same linkable sections for every scenario. The anchors are explicit, so an agent or a person can deep-link without reading around them.
+One module per family under `docs/vulnerabilities/`, or — for a family too long for one file — a folder with an index and one file per scenario. Either way, every scenario has the same linkable sections at the same explicit anchors, so an agent or a person can deep-link without reading around them.
 
 | Section | Anchor | Holds |
 | --- | --- | --- |
@@ -79,16 +90,16 @@ One row per scenario, by family. The ID links to the scenario's agent reference.
 
 | ID | Title | Service | Vulnerable operation | Protected counterpart, or hardened value | OWASP |
 | --- | --- | --- | --- | --- | --- |
-| [ACCESS-001](access.md#access-001-agent) | another account by identifier, with no ownership check | `accounts` | `userPreferences(userId)` | `me`, `user(id)` | A01 · API1 |
-| [ACCESS-002](access.md#access-002-agent) | `orderDetails`: no ownership check | `trading` | `orderDetails(id: ID!)` | `order(id)`, `User.orders` | A01 · API1 |
-| [ACCESS-003](access.md#access-003-agent) | a user's token opens an administrator's account | `accounts` | `createUserAccount(input)` | `createUser`, `POST /internal/admin/users` | A01 · API5 |
-| [ACCESS-004](access.md#access-004-agent) | the body of the legacy profile editor is the change | `accounts` | `PATCH /internal/profile` | `updateProfile`, `PUT /internal/profile` | A01 · API3 |
-| [ACCESS-005](access.md#access-005-agent) | a header believed as identity | `accounts` | `GET /internal/me` | `introspect`, `GET /internal/users/lookup` | A01 · API10 |
-| [ACCESS-006](access.md#access-006-agent) | another user's alerts by id | `notifications` | `alertsOf(userId: ID!)` | `alerts`, `User.alerts` | A01 · API1 |
-| [ACCESS-007](access.md#access-007-agent) | `setReferencePrice`: a user moves a market | `trading` | `setReferencePrice(symbol: String!, price: Decimal!)` | `tickPrices`, `POST /internal/admin/prices/tick` | A01 · API5 |
-| [ACCESS-008](access.md#access-008-agent) | `walletOf`: another user's balances by id | `trading` | `walletOf(userId: ID!)` | `wallet`, `ledger`, `wallets(userId)` | A01 · API1 |
-| [ACCESS-009](access.md#access-009-agent) | `creditWallet`: a user credits a wallet | `trading` | `creditWallet(userId: ID!, amount: Decimal!)` | `deposit`, `POST /internal/admin/deposits` | A01 · API5 |
-| [ACCESS-010](access.md#access-010-agent) | `PATCH /internal/orders/:id`: mass assignment | `trading` | `PATCH /internal/orders/:id` | `updateOrder`, `PUT /internal/orders/:id` | A01 · API3 |
+| [ACCESS-001](access/ACCESS-001.md#access-001-agent) | another account by identifier, with no ownership check | `accounts` | `userPreferences(userId)` | `me`, `user(id)` | A01 · API1 |
+| [ACCESS-002](access/ACCESS-002.md#access-002-agent) | `orderDetails`: no ownership check | `trading` | `orderDetails(id: ID!)` | `order(id)`, `User.orders` | A01 · API1 |
+| [ACCESS-003](access/ACCESS-003.md#access-003-agent) | a user's token opens an administrator's account | `accounts` | `createUserAccount(input)` | `createUser`, `POST /internal/admin/users` | A01 · API5 |
+| [ACCESS-004](access/ACCESS-004.md#access-004-agent) | the body of the legacy profile editor is the change | `accounts` | `PATCH /internal/profile` | `updateProfile`, `PUT /internal/profile` | A01 · API3 |
+| [ACCESS-005](access/ACCESS-005.md#access-005-agent) | a header believed as identity | `accounts` | `GET /internal/me` | `introspect`, `GET /internal/users/lookup` | A01 · API10 |
+| [ACCESS-006](access/ACCESS-006.md#access-006-agent) | another user's alerts by id | `notifications` | `alertsOf(userId: ID!)` | `alerts`, `User.alerts` | A01 · API1 |
+| [ACCESS-007](access/ACCESS-007.md#access-007-agent) | `setReferencePrice`: a user moves a market | `trading` | `setReferencePrice(symbol: String!, price: Decimal!)` | `tickPrices`, `POST /internal/admin/prices/tick` | A01 · API5 |
+| [ACCESS-008](access/ACCESS-008.md#access-008-agent) | `walletOf`: another user's balances by id | `trading` | `walletOf(userId: ID!)` | `wallet`, `ledger`, `wallets(userId)` | A01 · API1 |
+| [ACCESS-009](access/ACCESS-009.md#access-009-agent) | `creditWallet`: a user credits a wallet | `trading` | `creditWallet(userId: ID!, amount: Decimal!)` | `deposit`, `POST /internal/admin/deposits` | A01 · API5 |
+| [ACCESS-010](access/ACCESS-010.md#access-010-agent) | `PATCH /internal/orders/:id`: mass assignment | `trading` | `PATCH /internal/orders/:id` | `updateOrder`, `PUT /internal/orders/:id` | A01 · API3 |
 | [AUTH-001](auth.md#auth-001-agent) | a token signed with the public key as an HMAC secret | `accounts` | `whoAmI` | `me`, `sessionInfo` | A02 · API2 |
 | [AUTH-002](auth.md#auth-002-agent) | a decoded token treated as proof | `accounts` | `GET /internal/sessions/decoded` | `me`, `introspect` | A02 · API2 |
 | [AUTH-003](auth.md#auth-003-agent) | no lockout on the quick alias | `accounts` | `quickSignIn` | `signIn`, `POST /internal/sessions/typed` | A07 · API2 |
@@ -111,22 +122,22 @@ One row per scenario, by family. The ID links to the scenario's agent reference.
 | [FS-002](fs.md#fs-002-agent) | the upload is stored under its own name | `accounts` | `POST /internal/documents/legacy?name=` | `POST /internal/documents`, `POST /internal/documents/checked` | A01 |
 | [FS-003](fs.md#fs-003-agent) | any type accepted, HTML included | `accounts` | `POST /internal/documents/legacy` | `POST /internal/documents`, `POST /internal/documents/checked` | A04 |
 | [FS-004](fs.md#fs-004-agent) | path traversal in a report download | `trading` | `GET /internal/reports/files/:name` | `GET /internal/reports/:id`, `GET /internal/reports/file/:name` | A01 |
-| [GQL-001](gql.md#gql-001-agent) | introspection and the GraphiQL IDE, served to anyone | `gateway` | `introspection: true, graphiql: true (POST /graphql, GET /graphql with Accept: text/html)` | Hardened value: `introspection: false`, `graphiql: false` | A05 · API8 |
-| [GQL-002](gql.md#gql-002-agent) | no depth or complexity limit | `gateway` | `no validationRules (POST /graphql)` | Hardened value: a depth rule with a limit of 5 in `validationRules` | A05 · API4 |
-| [GQL-003](gql.md#gql-003-agent) | batched requests: many operations in one call | `gateway` | `allowBatchedHttpRequests: true (POST /graphql)` | Hardened value: `allowBatchedHttpRequests: false` | A07 · API6 |
-| [GQL-004](gql.md#gql-004-agent) | a stack trace in every error | `gateway` | `includeStacktraceInErrorResponses: true (POST /graphql)` | Hardened value: `includeStacktraceInErrorResponses: false` | A05 · API8 |
-| [GQL-005](gql.md#gql-005-agent) | the password hash is a field of the record | `accounts` | `whoAmI: UserRecord` | `me`, `user(id)` | A01 · API3 |
-| [GQL-006](gql.md#gql-006-agent) | an entity reference built from the caller's input | `trading` | `giftOrder(toUserId: ID!, input: PlaceOrderInput!)` | `placeOrder`, `User.orders` | A01 · API1 |
-| [GQL-007](gql.md#gql-007-agent) | the federation queries of the backend services answer any caller | `gateway` | `accounts and notifications ask no credential on _entities and _service; the gateway presents x-internal-token on every subgraph fetch` | The `gateway`'s subgraph data source, which presents `x-internal-token`; the GraphQL module of `trading`. Hardened value: a subgraph requires the token on `_entities` and `_service` | A05 · API9 |
+| [GQL-001](gql/GQL-001.md#gql-001-agent) | introspection and the GraphiQL IDE, served to anyone | `gateway` | `introspection: true, graphiql: true (POST /graphql, GET /graphql with Accept: text/html)` | Hardened value: `introspection: false`, `graphiql: false` | A05 · API8 |
+| [GQL-002](gql/GQL-002.md#gql-002-agent) | no depth or complexity limit | `gateway` | `no validationRules (POST /graphql)` | Hardened value: a depth rule with a limit of 5 in `validationRules` | A05 · API4 |
+| [GQL-003](gql/GQL-003.md#gql-003-agent) | batched requests: many operations in one call | `gateway` | `allowBatchedHttpRequests: true (POST /graphql)` | Hardened value: `allowBatchedHttpRequests: false` | A07 · API6 |
+| [GQL-004](gql/GQL-004.md#gql-004-agent) | a stack trace in every error | `gateway` | `includeStacktraceInErrorResponses: true (POST /graphql)` | Hardened value: `includeStacktraceInErrorResponses: false` | A05 · API8 |
+| [GQL-005](gql/GQL-005.md#gql-005-agent) | the password hash is a field of the record | `accounts` | `whoAmI: UserRecord` | `me`, `user(id)` | A01 · API3 |
+| [GQL-006](gql/GQL-006.md#gql-006-agent) | an entity reference built from the caller's input | `trading` | `giftOrder(toUserId: ID!, input: PlaceOrderInput!)` | `placeOrder`, `User.orders` | A01 · API1 |
+| [GQL-007](gql/GQL-007.md#gql-007-agent) | the federation queries of the backend services answer any caller | `gateway` | `accounts and notifications ask no credential on _entities and _service; the gateway presents x-internal-token on every subgraph fetch` | The `gateway`'s subgraph data source, which presents `x-internal-token`; the GraphQL module of `trading`. Hardened value: a subgraph requires the token on `_entities` and `_service` | A05 · API9 |
 | [INFO-001](info.md#info-001-agent) | the password and the token reach the log | `accounts` | `POST /internal/sessions/token` | `signIn`, `POST /internal/sessions/typed` | A09 · API8 |
 | [INFO-002](info.md#info-002-agent) | the public diagnostics page answers a failure in full | `gateway` | `GET /api/v1/public/diagnostics` | `GET /api/v1/markets/ticker`, `GET /api/v1/partner/ticker` | A05 · API8 |
 | [INJECT-001](inject.md#inject-001-agent) | spreadsheet-formula injection in a CSV export | `trading` | `GET /internal/reports/trades-raw.csv` | `GET /internal/reports/trades.csv`, `GET /internal/reports/trades.json` | A03 |
 | [INJECT-002](inject.md#inject-002-agent) | a label that forges a log line | `notifications` | `createLabeledAlert(label: String!, symbol: String!, direction: AlertDirection!, threshold: Decimal!)` | `createAlert`, the label-record interceptor | A09 |
-| [LOGIC-001](logic.md#logic-001-agent) | `payout`: a negative amount credits the wallet | `trading` | `payout(amount: Decimal!)` | `withdraw`, `POST /internal/wallets/withdraw` | A04 · API6 |
-| [LOGIC-002](logic.md#logic-002-agent) | `payout`: the balance is read, then written | `trading` | `payout(amount: Decimal!)` | `withdraw`, `POST /internal/wallets/withdraw` | A04 · API6 |
-| [LOGIC-003](logic.md#logic-003-agent) | `quickBuy`: the caller's price is the price | `trading` | `quickBuy(symbol: String!, quantity: Decimal!, price: Decimal!)` | `placeOrder`, `buyAtMarket` | A04 · API6 |
-| [LOGIC-004](logic.md#logic-004-agent) | `convert`: money in a float | `trading` | `convert(asset: Asset!, amount: Float!)` | `convertExact`, `placeOrder` | A04 |
-| [LOGIC-005](logic.md#logic-005-agent) | `matchOrder`: an order filled twice | `trading` | `matchOrder(orderId: ID!)` | `tickPrices`, `settleOrder` | A04 · API6 |
+| [LOGIC-001](logic/LOGIC-001.md#logic-001-agent) | `payout`: a negative amount credits the wallet | `trading` | `payout(amount: Decimal!)` | `withdraw`, `POST /internal/wallets/withdraw` | A04 · API6 |
+| [LOGIC-002](logic/LOGIC-002.md#logic-002-agent) | `payout`: the balance is read, then written | `trading` | `payout(amount: Decimal!)` | `withdraw`, `POST /internal/wallets/withdraw` | A04 · API6 |
+| [LOGIC-003](logic/LOGIC-003.md#logic-003-agent) | `quickBuy`: the caller's price is the price | `trading` | `quickBuy(symbol: String!, quantity: Decimal!, price: Decimal!)` | `placeOrder`, `buyAtMarket` | A04 · API6 |
+| [LOGIC-004](logic/LOGIC-004.md#logic-004-agent) | `convert`: money in a float | `trading` | `convert(asset: Asset!, amount: Float!)` | `convertExact`, `placeOrder` | A04 |
+| [LOGIC-005](logic/LOGIC-005.md#logic-005-agent) | `matchOrder`: an order filled twice | `trading` | `matchOrder(orderId: ID!)` | `tickPrices`, `settleOrder` | A04 · API6 |
 | [MONGO-001](mongo.md#mongo-001-agent) | the request body is the query filter | `accounts` | `POST /internal/sessions` | `signIn`, `POST /internal/sessions/typed` | A03 · API3 |
 | [MONGO-002](mongo.md#mongo-002-agent) | a JSON filter forwarded to `find` | `accounts` | `findUsers(filter)` | `users(role, q)`, `searchUsers` | A03 · API3 |
 | [MONGO-003](mongo.md#mongo-003-agent) | the bracketed query string is the filter | `accounts` | `GET /internal/users/filter` | `GET /internal/users`, `GET /internal/users/search` | A03 · API3 |
@@ -142,13 +153,13 @@ One row per scenario, by family. The ID links to the scenario's agent reference.
 | [REDIR-001](redir.md#redir-001-agent) | the post-sign-in redirect follows `next` wherever it points | `gateway` | `GET /api/v1/auth/redirect` | `GET /api/v1/auth/continue`, `GET /api/v1/auth/continue-allowlisted` | A01 |
 | [RES-001](res.md#res-001-agent) | no ceiling on the page the caller asks for | `accounts` | `usersAll(limit)` | `users`, `GET /internal/users/search` | A05 · API4 |
 | [RES-002](res.md#res-002-agent) | no cap on `limit` | `trading` | `allTrades(symbol: String!, limit: Int!)` | `trades`, `tradesNamed` | A05 · API4 |
-| [SQL-001](sql.md#sql-001-agent) | `orderLookup`: an untagged template literal | `trading` | `orderLookup(id: String!)` | `order(id)`, `orderByReference(ref)` | A03 · API3 |
-| [SQL-002](sql.md#sql-002-agent) | `tradeHistory`: a `where` built by concatenation | `trading` | `tradeHistory(input: TradeHistoryInput!)` | `trades(symbol)`, `tradesNamed(symbol)` | A03 · API3 |
-| [SQL-003](sql.md#sql-003-agent) | `searchMarkets`: a `LIKE` pattern concatenated | `trading` | `searchMarkets(q: String!)` | `markets(q)`, `marketsByAssets(assets)` | A03 · API3 |
-| [SQL-004](sql.md#sql-004-agent) | `tradesSorted`: a caller-controlled sort column | `trading` | `tradesSorted(symbol: String!, sortBy: String!, sortDir: String!)` | `trades(orderBy)`, `tradesNamed` | A03 · API3 |
-| [SQL-005](sql.md#sql-005-agent) | `volumeFor`: a tag that escapes quotes and joins | `trading` | `volumeFor(symbol: String!)` | `highPrice(symbol)`, `markets(q)` | A03 · API3 |
-| [SQL-006](sql.md#sql-006-agent) | `feesPaid`: `execute()` on an interpolated string | `trading` | `feesPaid(symbol: String!)` | `settlementPrice(symbol)`, `orderByReference(ref)` | A03 · API3 |
-| [SQL-007](sql.md#sql-007-agent) | `ordersByIds`: an `IN (…)` list joined from the ids | `trading` | `ordersByIds(ids: [ID!]!)` | `ordersAmong(ids)`, `orderByReference(ref)` | A03 · API3 |
+| [SQL-001](sql/SQL-001.md#sql-001-agent) | `orderLookup`: an untagged template literal | `trading` | `orderLookup(id: String!)` | `order(id)`, `orderByReference(ref)` | A03 · API3 |
+| [SQL-002](sql/SQL-002.md#sql-002-agent) | `tradeHistory`: a `where` built by concatenation | `trading` | `tradeHistory(input: TradeHistoryInput!)` | `trades(symbol)`, `tradesNamed(symbol)` | A03 · API3 |
+| [SQL-003](sql/SQL-003.md#sql-003-agent) | `searchMarkets`: a `LIKE` pattern concatenated | `trading` | `searchMarkets(q: String!)` | `markets(q)`, `marketsByAssets(assets)` | A03 · API3 |
+| [SQL-004](sql/SQL-004.md#sql-004-agent) | `tradesSorted`: a caller-controlled sort column | `trading` | `tradesSorted(symbol: String!, sortBy: String!, sortDir: String!)` | `trades(orderBy)`, `tradesNamed` | A03 · API3 |
+| [SQL-005](sql/SQL-005.md#sql-005-agent) | `volumeFor`: a tag that escapes quotes and joins | `trading` | `volumeFor(symbol: String!)` | `highPrice(symbol)`, `markets(q)` | A03 · API3 |
+| [SQL-006](sql/SQL-006.md#sql-006-agent) | `feesPaid`: `execute()` on an interpolated string | `trading` | `feesPaid(symbol: String!)` | `settlementPrice(symbol)`, `orderByReference(ref)` | A03 · API3 |
+| [SQL-007](sql/SQL-007.md#sql-007-agent) | `ordersByIds`: an `IN (…)` list joined from the ids | `trading` | `ordersByIds(ids: [ID!]!)` | `ordersAmong(ids)`, `orderByReference(ref)` | A03 · API3 |
 | [SSRF-001](ssrf.md#ssrf-001-agent) | a webhook posted inside the lab | `notifications` | `testWebhook(url: String!)` | `setWebhookUrl(url)`, `registerWebhook(url)` | A10 · API7 |
 | [SSRF-002](ssrf.md#ssrf-002-agent) | the avatar URL is fetched wherever it points | `accounts` | `POST /internal/profile/avatar` | `setAvatarUrl`, `POST /internal/profile/avatar/fetch` | A10 · API7 |
 | [SSRF-003](ssrf.md#ssrf-003-agent) | a URL fetched and its body returned | `notifications` | `POST /internal/alerts/fetch` | `POST /internal/alerts/import`, `POST /internal/alerts/import-url` | A10 · API7 |

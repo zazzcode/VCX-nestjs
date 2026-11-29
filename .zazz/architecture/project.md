@@ -2,6 +2,33 @@
 
 **Status:** revised on 2026-11-26 after review by the Project Owner. The gateway-on-Fastify questions were answered by a spike the same day.
 
+## Contents
+
+- [1. What this system is](#1-what-this-system-is)
+- [2. Context and constraints](#2-context-and-constraints)
+- [3. System context](#3-system-context)
+- [4. Services](#4-services)
+  - [Why services do not call each other](#why-services-do-not-call-each-other)
+  - [Why three backend services and not two](#why-three-backend-services-and-not-two)
+  - [Why one service uses Express](#why-one-service-uses-express)
+  - [Why these stores](#why-these-stores)
+- [5. Communication at a glance](#5-communication-at-a-glance)
+- [6. Data ownership](#6-data-ownership)
+- [7. Cross-cutting concerns](#7-cross-cutting-concerns)
+  - [Configuration](#configuration)
+  - [Authentication and authorization](#authentication-and-authorization)
+  - [Developer conveniences are on](#developer-conveniences-are-on)
+  - [Logging and errors](#logging-and-errors)
+  - [Process lifecycle](#process-lifecycle)
+  - [Telemetry](#telemetry)
+- [8. The important flows](#8-the-important-flows)
+  - [8.1 A federated query that crosses services](#81-a-federated-query-that-crosses-services)
+  - [8.2 Placing an order](#82-placing-an-order)
+  - [8.3 A price tick, then the alerts](#83-a-price-tick-then-the-alerts)
+  - [8.4 Reset](#84-reset)
+- [9. Decisions](#9-decisions)
+- [10. Risks and open questions](#10-risks-and-open-questions)
+
 ## 1. What this system is
 
 VCX (Vulnerable Crypto Exchange) is a **short-lived sample application**. It is started, preloaded with fake data, exercised by a test, a scanner or a person, and shut down. Nothing in it is meant to survive: there is no data worth keeping, no user depending on it, and no deployment.

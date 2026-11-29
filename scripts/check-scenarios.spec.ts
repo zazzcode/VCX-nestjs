@@ -104,6 +104,32 @@ describe('the schema', () => {
       'the catalogue: expected array, received an object',
     ]);
   });
+
+  test("admits a family's module and a file of a scenario, and refuses the index of a family", () => {
+    expect(
+      validateAgainst(
+        [entry({ documentation: 'docs/vulnerabilities/sql.md' })],
+        schema,
+        schema,
+      ),
+    ).toEqual([]);
+    expect(
+      validateAgainst(
+        [entry({ documentation: 'docs/vulnerabilities/sql/SQL-003.md' })],
+        schema,
+        schema,
+      ),
+    ).toEqual([]);
+    expect(
+      validateAgainst(
+        [entry({ documentation: 'docs/vulnerabilities/access/README.md' })],
+        schema,
+        schema,
+      ),
+    ).toEqual([
+      '[0].documentation: "docs/vulnerabilities/access/README.md" does not match /^docs/vulnerabilities/([a-z0-9-]+|[a-z0-9-]+/[A-Z]+-[0-9]{3})\\.md$/',
+    ]);
+  });
 });
 
 describe('the catalogue as a catalogue', () => {

@@ -4,6 +4,12 @@ Three weaknesses of the legacy account path of `accounts`. The old client's sign
 
 Reproductions run against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults). Each counterpart's claim is scoped: this operation, receiving the identical input, keeps it inert for the reason given. Nothing here says any operation is secure in general.
 
+## Contents
+
+- [CRYPTO-001 — the sign-up of the old client stores an unsalted SHA-1](#crypto-001)
+- [CRYPTO-002 — the recovery code of the old client comes from `Math.random()`](#crypto-002)
+- [CRYPTO-003 — the committed fallback secret verifies tokens](#crypto-003)
+
 <a id="crypto-001"></a>
 ## CRYPTO-001 — the sign-up of the old client stores an unsalted SHA-1
 

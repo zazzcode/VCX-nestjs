@@ -4,6 +4,24 @@
 
 Every command on this page was run on macOS on arm64, with Node 24.21.0 and pnpm 12.23.0, and its output is as it came back. None was written before it was run. Where a command was run against the lab on other than its default ports, the page says so.
 
+## Contents
+
+- [1. What you need](#1-what-you-need)
+- [2. Install and build](#2-install-and-build)
+- [3. Start, look, stop](#3-start-look-stop)
+- [4. Why there are relays](#4-why-there-are-relays)
+- [5. Exercise it by hand](#5-exercise-it-by-hand)
+  - [Over HTTP/1.1: the gateway, notifications, and the relays](#over-http11-the-gateway-notifications-and-the-relays)
+  - [Over HTTP/2, straight to a service](#over-http2-straight-to-a-service)
+  - [From Postman](#from-postman)
+  - [Under Newman](#under-newman)
+  - [With other tools](#with-other-tools)
+- [6. Run the tests](#6-run-the-tests)
+  - [What the end-to-end suite proves beyond the requests](#what-the-end-to-end-suite-proves-beyond-the-requests)
+- [7. The ground truth](#7-the-ground-truth)
+- [8. Moving the lab to other ports](#8-moving-the-lab-to-other-ports)
+- [9. If something goes wrong](#9-if-something-goes-wrong)
+
 ## 1. What you need
 
 - Node 24.11 or later, and pnpm 12.23.0: the version `package.json` names under `packageManager`. Continuous integration installs that version with `pnpm/action-setup`.

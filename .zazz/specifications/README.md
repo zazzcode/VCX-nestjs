@@ -31,7 +31,7 @@ The steps are defined in the [implementation plan](../project/implementation-pla
 | Specification | Step | Branch | Status |
 | --- | --- | --- | --- |
 | — the plan and the service specifications are this change | 0 — Plan, architecture, service specifications | `phase-0-plan-and-architecture` | Merged on 2026-11-26 in [pull request 1](https://github.com/zazzcode/vuln-nestjs/pull/1) |
-| [`001-foundation.md`](001-foundation.md) | 1 — Scaffolding | `phase-1-foundation` | In implementation |
+| [`001-foundation.md`](001-foundation/README.md) | 1 — Scaffolding | `phase-1-foundation` | In implementation |
 | `002a-accounts.md` | 2a — The `accounts` service | `phase-2a-accounts` | Planned |
 | `002b-trading.md` | 2b — The `trading` service | `phase-2b-trading` | Planned |
 | `002c-notifications.md` | 2c — The `notifications` service | `phase-2c-notifications` | Planned |
@@ -40,6 +40,7 @@ The steps are defined in the [implementation plan](../project/implementation-pla
 | `003a-vulnerability-docs.md` | The documentation pass over `docs/vulnerabilities/`, beside Step 3 | `phase-3a-vulnerability-docs` | In implementation since 2026-11-28 |
 | `003b-cleanup.md` | The cleanup after Step 2: dependencies nothing imports, the contracts' counts, SC10's lint rule | `phase-2-cleanup` | In implementation since 2026-11-28 |
 | `003c-package-scope.md` | The package scope: the ten workspace packages are `@vcx/*`, the lab's own name | `phase-3c-package-scope` | In implementation since 2026-11-28, [pull request 11](https://github.com/zazzcode/vuln-nestjs/pull/11) |
+| [`003d-documents-size.md`](003d-documents-size.md) | 3d — Documents under 400 lines: a folder with an index for the seven long ones, a table of contents for every other long document | `phase-3d-documents-size` | Built on 2026-11-28, in [pull request 12](https://github.com/zazzcode/vuln-nestjs/pull/12) as a draft |
 | `004-dependencies.md` | 4 — The dependency pins | `phase-4-dependencies` | Planned |
 | `005-release.md` | 5 — Verification and release | `phase-5-release` | Planned |
 

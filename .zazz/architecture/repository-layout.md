@@ -2,6 +2,15 @@
 
 **Status:** written in Step 0, corrected on 2026-11-28 to the tree as built. The versions were read from the npm registry on 2026-11-26; the scaffolding installed them, confirmed them and pinned them, and the section 3 table says what the manifests hold now.
 
+## Contents
+
+- [1. Shape](#1-shape)
+- [2. Packages](#2-packages)
+- [3. Tooling and versions](#3-tooling-and-versions)
+- [4. Conventions](#4-conventions)
+- [5. Root scripts](#5-root-scripts)
+- [6. Branches](#6-branches)
+
 ## 1. Shape
 
 One repository, a pnpm workspace, one package per service.

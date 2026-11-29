@@ -11,7 +11,7 @@ For everyone who uses the lab: what it is, how it is built, how to run it, and w
 | [architecture.md](architecture.md) | How the system is put together, and why. The lifecycle, the services, how they talk | Written |
 | [vulnerabilities/index.md](vulnerabilities/index.md) | What a scenario is, the families, how each one is documented, how to score a scanner | Written as a design. Becomes the table of every scenario as the services are built |
 | [vulnerabilities/dependencies.md](vulnerabilities/dependencies.md) | The vulnerable dependency pins and every advisory they carry, checked against the GitHub Advisory Database | Written as a plan |
-| `vulnerabilities/<family>.md` | One module per family: the flaw explained, reproduction with curl, Postman and Burp, the protected counterparts, the tests | Added with each scenario, as the services are built |
+| `vulnerabilities/<family>.md` or `vulnerabilities/<family>/` | One module per family, or a folder with an index and one file per scenario — the same sections and anchors in both: the flaw explained, reproduction with curl, Postman and Burp, the protected counterparts, the tests | Added with each scenario, as the services are built |
 | [setup-and-testing.md](setup-and-testing.md) | How to set up, test and exercise the lab: install, start, stop, every test command with what it proves, curl and Postman against each service, and why there are relays | Written for the scaffolding |
 | `adding-scenarios.md` | Checklist for adding a scenario | The scaffolding |
 

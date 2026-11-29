@@ -4,6 +4,12 @@ Three weaknesses, two of the legacy settings paths of `accounts` and one of `not
 
 The `accounts` reproductions run against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults), with Alice's token in `$ALICE`; the `notifications` one was run on 2026-11-27 against the service alone on `127.0.0.1:3103`, with the same token in `$A`. Each counterpart's claim is scoped: this operation, receiving the identical input, writes nothing outside the caller's own document for the reason given. Nothing here says any operation is secure in general.
 
+## Contents
+
+- [PROTO-001 — the dotted path is walked without checks](#proto-001)
+- [PROTO-002 — the settings string is parsed and deep-merged](#proto-002)
+- [PROTO-003 — a path that reaches every object](#proto-003)
+
 <a id="proto-001"></a>
 ## PROTO-001 — the dotted path is walked without checks
 

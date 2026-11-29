@@ -18,6 +18,34 @@
 
 ---
 
+## Contents
+
+- [0. Capability](#0-capability)
+- [1. Required reading](#1-required-reading)
+- [2. Invariants](#2-invariants)
+- [3. Scope](#3-scope)
+  - [Approved review shape](#approved-review-shape)
+  - [Strict scope constraint](#strict-scope-constraint)
+  - [In scope](#in-scope)
+  - [Out of scope](#out-of-scope)
+- [4. Decisions](#4-decisions)
+  - [D-1 — The scope is `@vcx/*`, and the service's or library's name follows the slash](#d-1--the-scope-is-vcx-and-the-services-or-librarys-name-follows-the-slash)
+  - [D-2 — One script changes every file, and three kinds of text stay out of it](#d-2--one-script-changes-every-file-and-three-kinds-of-text-stay-out-of-it)
+  - [D-3 — The specifications written before keep the names of their day](#d-3--the-specifications-written-before-keep-the-names-of-their-day)
+  - [D-4 — The lockfile and the hash snapshot follow by command, in the same commit as the rename](#d-4--the-lockfile-and-the-hash-snapshot-follow-by-command-in-the-same-commit-as-the-rename)
+  - [D-5 — FS-004's output is re-run, and its Newman assertion follows the name](#d-5--fs-004s-output-is-re-run-and-its-newman-assertion-follows-the-name)
+  - [D-6 — `AGENTS.md` carries the rule of file size from this pull request](#d-6--agentsmd-carries-the-rule-of-file-size-from-this-pull-request)
+  - [D-7 — The Lead Agent works alone; two reviewers read](#d-7--the-lead-agent-works-alone-two-reviewers-read)
+- [5. Agent implementation rules](#5-agent-implementation-rules)
+- [6. Acceptance criteria](#6-acceptance-criteria)
+- [7. Test strategy](#7-test-strategy)
+- [8. Execution sequence](#8-execution-sequence)
+- [9. Definition of done](#9-definition-of-done)
+- [10. Open questions](#10-open-questions)
+- [11. Run log protocol](#11-run-log-protocol)
+- [12. Agent implementation prompt](#12-agent-implementation-prompt)
+- [13. Implementation and review changes](#13-implementation-and-review-changes)
+
 ## 0. Capability
 
 After it, the ten workspace packages are `@vcx/accounts`, `@vcx/trading`, `@vcx/notifications`, `@vcx/gateway`, `@vcx/config`, `@vcx/graphql`, `@vcx/http2`, `@vcx/internal-auth`, `@vcx/lab-data` and `@vcx/testing`, and nothing outside the specifications that record their day names the old scope. The lab behaves as it did: **no flaw is touched, no line of a service's behaviour changes, and every test keeps its name and its assertions** — where an assertion names a package, it follows the name the code now prints. `AGENTS.md` gains the rule that a document or a code file stays under about 400 lines, with the Project Owner's reason.

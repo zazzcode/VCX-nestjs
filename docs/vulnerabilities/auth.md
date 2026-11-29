@@ -4,6 +4,14 @@ Five weaknesses of the legacy token path of `accounts`: how the old clients sign
 
 Every reproduction below was run against a lab on the builder's port set, with the accounts relay exported as `$RELAY` (`http://127.0.0.1:4111` there; `http://127.0.0.1:3201` on the defaults). Each counterpart's claim is scoped: this operation, receiving the identical input, refuses it for the reason given. Nothing here says any operation is secure in general.
 
+## Contents
+
+- [AUTH-001 — a token signed with the public key as an HMAC secret](#auth-001)
+- [AUTH-002 — a decoded token treated as proof](#auth-002)
+- [AUTH-003 — no lockout on the quick alias](#auth-003)
+- [AUTH-004 — the legacy sign-out revokes nothing](#auth-004)
+- [AUTH-005 — the answer differs for an account that exists](#auth-005)
+
 <a id="auth-001"></a>
 ## AUTH-001 — a token signed with the public key as an HMAC secret
 

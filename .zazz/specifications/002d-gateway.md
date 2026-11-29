@@ -11,6 +11,23 @@
 **Implementation coordination:** one Contributor Agent, working alone · **Companion skills:** none
 **Standards:** none adopted. `AGENTS.md` stands in for the index.
 
+## Contents
+
+- [0. Capability](#0-capability)
+- [1. Required reading](#1-required-reading)
+- [2. Invariants](#2-invariants)
+- [3. Scope](#3-scope)
+- [4. Decisions](#4-decisions)
+- [5. Agent implementation rules](#5-agent-implementation-rules)
+- [6. Acceptance criteria](#6-acceptance-criteria)
+- [7. Safe operations](#7-safe-operations)
+- [8. The scenarios](#8-the-scenarios)
+- [9. Execution sequence](#9-execution-sequence)
+- [10. Open questions](#10-open-questions)
+- [11. Run log protocol](#11-run-log-protocol)
+- [12. Agent implementation prompt](#12-agent-implementation-prompt)
+- [13. Implementation and review changes](#13-implementation-and-review-changes)
+
 ## 0. Capability
 
 Builds the `gateway` of the lab as its [service specification](../project/services/gateway.md) describes: the federated graph over three subgraphs, the REST pass-through to the services' `/internal/*` paths, its own thirteen safe endpoints, and the edge's security middleware. Thirteen scenarios: eight vulnerable endpoints, four process-wide GraphQL settings, and one deployment-level setting whose counterpart is shared with the subgraphs. Each is built, has a test in both directions that passes (a setting's test asserts the exploit and records the hardened value), a documentation module with a reproduction that was run, a request in the gateway's Postman collection and a catalogue entry. The flaws are the product: none is fixed, and no safe operation claims more than it proves.

@@ -6,6 +6,24 @@ The versions and their advisories were checked on 2026-11-26 against the GitHub 
 
 The pins have no reproduction of their own beyond `pnpm audit:lab`, the raw production audit. Run on 2026-11-28, it reports 24 vulnerabilities (8 moderate, 12 high, 4 critical) and exits 1: a nonzero exit is the lab working. Three of the pins are needed by a scenario's exploit, which is reproduced in that scenario's module: [AUTH-001](auth.md#auth-001-exploit), [DESER-001](deser.md#deser-001-exploit) and [PROTO-003](proto.md#proto-003-exploit).
 
+## Contents
+
+- [Rules](#rules)
+- [The pins](#the-pins)
+  - [SCA-001 — `jsonwebtoken` 8.5.1 in `apps/accounts`](#sca-001--jsonwebtoken-851-in-appsaccounts)
+  - [SCA-002 — `lodash` 4.17.20 in `apps/accounts`](#sca-002--lodash-41720-in-appsaccounts)
+  - [SCA-003 — `node-fetch` 2.6.6 in `apps/notifications`](#sca-003--node-fetch-266-in-appsnotifications)
+  - [SCA-004 — `ejs` 3.1.6 in `apps/notifications`](#sca-004--ejs-316-in-appsnotifications)
+  - [SCA-005 — `mysql2` 3.9.3 in `apps/trading`](#sca-005--mysql2-393-in-appstrading)
+  - [SCA-006 — `dot-prop` 4.1.0 in `apps/notifications`](#sca-006--dot-prop-410-in-appsnotifications)
+  - [SCA-007 — `node-serialize` 0.0.4 in `apps/accounts`](#sca-007--node-serialize-004-in-appsaccounts)
+  - [SCA-008 — `@nestjs/platform-fastify` 12.0.1 in `apps/trading`](#sca-008--nestjsplatform-fastify-1201-in-appstrading)
+- [How the pins were installed](#how-the-pins-were-installed)
+- [Reachability](#reachability)
+- [Candidates if a pin has to be replaced](#candidates-if-a-pin-has-to-be-replaced)
+- [Considered and left out](#considered-and-left-out)
+- [Why the snapshot will change](#why-the-snapshot-will-change)
+
 ## Rules
 
 - **One workspace per pin.** Each vulnerable version is declared in one service's `package.json`. Where the lab has a real use for the same library elsewhere, that service uses a patched version, and it is the control.

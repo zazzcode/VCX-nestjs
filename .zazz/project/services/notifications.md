@@ -3,6 +3,24 @@
 **Adapter:** Express, HTTP/1.1 on `127.0.0.1:3103` · **Store:** SQLite in memory, database `vcx_notifications`
 **Status:** design agreed with the Project Owner on 2026-11-26. Ready to build.
 
+## Contents
+
+- [1. What it owns](#1-what-it-owns)
+- [2. Data](#2-data)
+  - [How an alert is delivered](#how-an-alert-is-delivered)
+- [3. Fake data](#3-fake-data)
+- [4. API](#4-api)
+  - [GraphQL types](#graphql-types)
+  - [GraphQL operations](#graphql-operations)
+  - [REST endpoints](#rest-endpoints)
+- [5. Scenarios](#5-scenarios)
+  - [`SSRF` — server-side request forgery](#ssrf--server-side-request-forgery)
+  - [`OS` — command and argument injection](#os--command-and-argument-injection)
+  - [`DESER` — code and template injection](#deser--code-and-template-injection)
+  - [`XSS`, `PROTO`, `INJECT`, `ACCESS`](#xss-proto-inject-access)
+- [6. API tests](#6-api-tests)
+- [7. Out of scope](#7-out-of-scope)
+
 ## 1. What it owns
 
 Price alerts, the deliveries they cause, the webhook settings of a user, and announcements. It adds `alerts`, `deliveries`, `webhookUrl` and `notificationSettings` to the `User` entity owned by [`accounts`](accounts.md).
@@ -104,7 +122,7 @@ input AnnouncementInput { title: String! body: String! }
 | `POST /api/v1/admin/announcements/send` → `POST /internal/announcements/send` | vulnerable | admin | OS-001, DESER-003 |
 | `GET /api/v1/announcements/:id.html` → `GET /internal/announcements/:id/html` | vulnerable | public | XSS-001 |
 
-**Counts.** 10 scenarios on 9 vulnerable operations. 22 safe operations are built: 16 protected counterparts and 6 others, about two and a half for every vulnerable one. Six more were designed and are not built: the owner decided on 2026-11-26 to fewer safe routes, and [the deliverable specification](../../specifications/002c-notifications.md), D-2, names the six and why. See [ADR-013](../../architecture/decisions/ADR-013-counterpart-and-one-and-a-half-safe-per-vulnerable.md).
+**Counts.** 10 scenarios on 9 vulnerable operations. 22 safe operations are built: 16 protected counterparts and 6 others, about two and a half for every vulnerable one. Six more were designed and are not built: the owner decided on 2026-11-26 to fewer safe routes, and [the deliverable specification](../../specifications/002c-notifications/README.md), D-2, names the six and why. See [ADR-013](../../architecture/decisions/ADR-013-counterpart-and-one-and-a-half-safe-per-vulnerable.md).
 
 **Dependency versions this service is built with.** `node-fetch` 2.6.6, `ejs` 3.1.6 and `dot-prop` 4.1.0: three vulnerable pins, each an exact version and each reached at run time, by SSRF-001, DESER-003 and PROTO-003. They are SCA-003, SCA-004 and SCA-006 in the [dependency document](../../../docs/vulnerabilities/dependencies.md); the controls are the patched versions it names in `apps/accounts`. Until 2026-11-27 this line named two of those patched versions as this service's own.
 
