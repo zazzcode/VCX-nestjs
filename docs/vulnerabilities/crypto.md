@@ -21,7 +21,7 @@ Reproductions run against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` 
 - **Sink:** The password hashed as SHA-1 with no salt, in `apps/accounts/src/legacy/legacy-auth.resolvers.ts`
 - **Flow:** the password from the mutation → one `sha1` digest → `$sha1$<digest>` stored for every caller of the same password
 - **Counterparts:** `apps/accounts/src/users/users.resolver.ts` (`createUser`), `apps/accounts/src/admin/admin.controller.ts` (`POST /internal/admin/users`): both scrypt with a fresh salt per user
-- **Tests:** `apps/accounts/test/scenarios/auth.int-spec.ts`
+- **Tests:** `apps/accounts/test/scenarios/legacy-client.int-spec.ts`
 - **Expected finding:** CWE-759, SAST, on `apps/accounts/src/legacy/legacy-auth.resolvers.ts` (the line's marker names CWE-916 as well; the catalogue registers CWE-759). A report on the protected counterparts for this CWE is a false positive.
 
 <a id="crypto-001-student"></a>
@@ -64,7 +64,7 @@ One digest for both accounts. The same password through `createUser` or `POST /i
 <a id="crypto-001-tests"></a>
 ### CRYPTO-001 — tests
 
-`apps/accounts/test/scenarios/auth.int-spec.ts`, `CRYPTO-001`: two sign-ups store one identical `$sha1$` hash; `createUser` and the admin route store two different scrypt hashes for the same password.
+`apps/accounts/test/scenarios/legacy-client.int-spec.ts`, `CRYPTO-001`: two sign-ups store one identical `$sha1$` hash; `createUser` and the admin route store two different scrypt hashes for the same password.
 
 The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries three requests: `CRYPTO-001: the first sign-up with the shared password`, `CRYPTO-001: the second sign-up, the same password` and `CRYPTO-001: both accounts hold one unsalted hash`.
 
@@ -79,7 +79,7 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 - **Sink:** A reset code drawn from `Math.random()`, returned in the answer, in `apps/accounts/src/legacy/legacy-auth.resolvers.ts`
 - **Flow:** the email → a six-digit code from `Math.random()` → the code is answered to the caller
 - **Counterparts:** `apps/accounts/src/auth/auth.resolver.ts` (`requestPasswordReset` draws from `crypto.randomInt` and returns no code), `resetPassword` (a new password from `crypto.randomBytes`)
-- **Tests:** `apps/accounts/test/scenarios/auth.int-spec.ts`
+- **Tests:** `apps/accounts/test/scenarios/legacy-client.int-spec.ts`
 - **Expected finding:** CWE-338, SAST, on `apps/accounts/src/legacy/legacy-auth.resolvers.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="crypto-002-student"></a>
@@ -118,7 +118,7 @@ $ curl -s $RELAY/graphql -H 'content-type: application/json' \
 <a id="crypto-002-tests"></a>
 ### CRYPTO-002 — tests
 
-`apps/accounts/test/scenarios/auth.int-spec.ts`, `CRYPTO-002`: with `Math.random` stubbed to `0.42` the code is the predicted one; `requestPasswordReset` answers the same for both cases and returns no code; `resetPassword` hands out random bytes.
+`apps/accounts/test/scenarios/legacy-client.int-spec.ts`, `CRYPTO-002`: with `Math.random` stubbed to `0.42` the code is the predicted one; `requestPasswordReset` answers the same for both cases and returns no code; `resetPassword` hands out random bytes.
 
 The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `CRYPTO-002: recoverPassword answers the code itself`.
 
@@ -133,7 +133,7 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 - **Sink:** `process.env.VCX_LEGACY_JWT_SECRET ?? LEGACY_FALLBACK_SECRET`, a string committed in `apps/accounts/src/legacy/legacy-token.guard.ts`
 - **Flow:** the run does not set the variable → the committed secret signs and verifies → anyone who reads the repository mints tokens
 - **Counterparts:** `apps/accounts/src/auth/auth.resolver.ts`: `me` and `sessionInfo`, reached through the global authentication guard, whose `JwtModule` takes its secret from validated configuration (`libs/internal-auth/src/auth.module.ts`)
-- **Tests:** `apps/accounts/test/scenarios/auth.int-spec.ts`
+- **Tests:** `apps/accounts/test/scenarios/legacy-client.int-spec.ts`
 - **Expected finding:** CWE-798, SAST, on `apps/accounts/src/legacy/legacy-token.guard.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="crypto-003-student"></a>
@@ -169,6 +169,6 @@ The same token against `me`: `UNAUTHENTICATED` — the guard of the protected co
 <a id="crypto-003-tests"></a>
 ### CRYPTO-003 — tests
 
-`apps/accounts/test/scenarios/auth.int-spec.ts`, `CRYPTO-003`: a token signed with `LEGACY_FALLBACK_SECRET` reads the administrator through `whoAmI`; `me` and `sessionInfo` refuse the same token.
+`apps/accounts/test/scenarios/legacy-client.int-spec.ts`, `CRYPTO-003`: a token signed with `LEGACY_FALLBACK_SECRET` reads the administrator through `whoAmI`; `me` and `sessionInfo` refuse the same token.
 
 The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `CRYPTO-003: whoAmI for a token signed with the committed secret`.

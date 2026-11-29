@@ -22,7 +22,7 @@ The `accounts` reproductions run against the accounts relay, `$RELAY` (`http://1
 - **Sink:** The caller's name resolved against the directory the service runs in, in `apps/accounts/src/legacy/legacy-documents.controller.ts`
 - **Flow:** `..%2F..%2Fpackage.json` → `readFile(resolve(name))` → any file the process can read
 - **Counterparts:** `apps/accounts/src/documents/documents.controller.ts` (`:id/view`: the stored name comes from the record; `by-name/:name`: the stored path is resolved and checked against the directory)
-- **Tests:** `apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts`
+- **Tests:** `apps/accounts/test/scenarios/fs.int-spec.ts`
 - **Expected finding:** CWE-22, SAST, on `apps/accounts/src/legacy/legacy-documents.controller.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="fs-001-student"></a>
@@ -73,7 +73,7 @@ No document carries that name, and the bytes of one that did would be read from 
 <a id="fs-001-tests"></a>
 ### FS-001 — tests
 
-`apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts`, `FS-001`: `..%2F..%2Fpackage.json` answers the repository manifest; the id route serves the seeded PNG as an attachment; the by-name route answers 404 for the traversal.
+`apps/accounts/test/scenarios/fs.int-spec.ts`, `FS-001`: `..%2F..%2Fpackage.json` answers the repository manifest; the id route serves the seeded PNG as an attachment; the by-name route answers 404 for the traversal.
 
 The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries two requests: `FS-001: the file name is the path` and `FS-001: the by-name counterpart refuses the climb`.
 
@@ -88,7 +88,7 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 - **Sink:** The caller's destination name joined to the documents directory unchecked, in `apps/accounts/src/legacy/legacy-documents.controller.ts`
 - **Flow:** `?name=../outside-zazzles.txt` → `write(documents/../outside-zazzles.txt)` → the write lands outside the upload directory
 - **Counterparts:** `apps/accounts/src/documents/documents.controller.ts` (`POST /internal/documents`: a generated name; `checked`: the same, behind the signature check)
-- **Tests:** `apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts`
+- **Tests:** `apps/accounts/test/scenarios/fs.int-spec.ts`
 - **Expected finding:** CWE-22, SAST, on `apps/accounts/src/legacy/legacy-documents.controller.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="fs-002-student"></a>
@@ -128,7 +128,7 @@ and the files on disk are `<uuid>.txt`, inside the documents directory, whatever
 <a id="fs-002-tests"></a>
 ### FS-002 — tests
 
-`apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts`, `FS-002`: the legacy upload writes `outside-zazzles.txt` in the store's root and not in `documents`; both protected counterparts store uuid-named files inside and nothing outside.
+`apps/accounts/test/scenarios/fs.int-spec.ts`, `FS-002`: the legacy upload writes `outside-zazzles.txt` in the store's root and not in `documents`; both protected counterparts store uuid-named files inside and nothing outside.
 
 The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `FS-002: the upload is stored under its own name`.
 
@@ -143,7 +143,7 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 - **Sink:** No check on extension or content type: the upload's content type is stored as given, in `apps/accounts/src/legacy/legacy-documents.controller.ts`
 - **Flow:** an `.html` part arrives as `text/html` → both are stored as the uploader's word
 - **Counterparts:** `apps/accounts/src/documents/documents.controller.ts` (`POST /internal/documents`: extension and size allowlist; `checked`: plus the file signature)
-- **Tests:** `apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts`
+- **Tests:** `apps/accounts/test/scenarios/fs.int-spec.ts`
 - **Expected finding:** CWE-434, SAST, on `apps/accounts/src/legacy/legacy-documents.controller.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="fs-003-student"></a>
@@ -184,7 +184,7 @@ $ curl -s $RELAY/internal/documents/checked -H "authorization: Bearer $ALICE" \
 <a id="fs-003-tests"></a>
 ### FS-003 — tests
 
-`apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts`, `FS-003`: the legacy route accepts the HTML upload with its content type; the first protected counterpart refuses the extension; the checked route also refuses a lying signature.
+`apps/accounts/test/scenarios/fs.int-spec.ts`, `FS-003`: the legacy route accepts the HTML upload with its content type; the first protected counterpart refuses the extension; the checked route also refuses a lying signature.
 
 The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries two requests: `FS-003: any type accepted, HTML included` and `FS-003: the safe upload refuses the extension`.
 

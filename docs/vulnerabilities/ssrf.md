@@ -135,7 +135,7 @@ unguarded twin's `redirect: 'follow'` is a difference a scanner can see.
 - **Sink:** `fetch(url)` with the default redirect following, in `apps/accounts/src/legacy/legacy-avatar.controller.ts` (`node-fetch` 2)
 - **Flow:** the caller's URL → the service fetches it → whatever the URL names on the machine's loopback is reached from inside
 - **Counterparts:** `apps/accounts/src/profile/profile.resolver.ts` (`setAvatarUrl`: stores, fetches nothing), `apps/accounts/src/profile/profile.controller.ts` (`avatar/fetch`: an allowlisted origin, redirects refused)
-- **Tests:** `apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts` (the service alone, a stub for the target), `apps/accounts/test/avatar-fetch.int-spec.ts` (the allowlisted fetch), `tests/e2e/scenarios-ssrf.e2e-spec.ts` (the whole lab, a sibling service as the target)
+- **Tests:** `apps/accounts/test/scenarios/ssrf.int-spec.ts` (the service alone, a stub for the target), `apps/accounts/test/avatar-fetch.int-spec.ts` (the allowlisted fetch), `tests/e2e/scenarios-ssrf.e2e-spec.ts` (the whole lab, a sibling service as the target)
 - **Expected finding:** CWE-918, SAST, on `apps/accounts/src/legacy/legacy-avatar.controller.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="ssrf-002-student"></a>
@@ -176,7 +176,7 @@ And `setAvatarUrl` answers the stored URL and fetches nothing: the stub's count 
 <a id="ssrf-002-tests"></a>
 ### SSRF-002 — tests
 
-`apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts`, `SSRF-002`: a loopback stub records the fetch and the followed redirect; `setAvatarUrl` and the allowlisted fetch leave the stub's count unchanged.
+`apps/accounts/test/scenarios/ssrf.int-spec.ts`, `SSRF-002`: a loopback stub records the fetch and the followed redirect; `setAvatarUrl` and the allowlisted fetch leave the stub's count unchanged.
 
 `apps/accounts/test/avatar-fetch.int-spec.ts`: the service is started with `AVATAR_ALLOWED_ORIGINS` on a loopback stub of the test's, and the allowlisted fetch is proved in both directions. An allowed origin is fetched and the URL is stored; a redirect, a host that does not serve the avatar and an origin under another name each store nothing, and each refusal says which rule refused.
 
