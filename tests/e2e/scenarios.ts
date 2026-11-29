@@ -40,18 +40,24 @@ export function gatewayCall(lab: () => LabRun) {
     if (options.token !== undefined) {
       headers.authorization = `Bearer ${options.token}`;
     }
-    let body: string | undefined;
+    let body: string | Buffer | undefined;
     if (options.body !== undefined) {
-      headers['content-type'] ??= 'application/json';
-      body =
-        typeof options.body === 'string'
-          ? options.body
-          : JSON.stringify(options.body);
+      if (
+        typeof options.body === 'string' ||
+        options.body instanceof Buffer ||
+        ArrayBuffer.isView(options.body)
+      ) {
+        // A raw body (a multipart upload, a hand-written payload) crosses as it is.
+        body = options.body as string | Buffer;
+      } else {
+        headers['content-type'] ??= 'application/json';
+        body = JSON.stringify(options.body);
+      }
     }
     return request(`${lab().url}${path}`, {
       method: options.method ?? 'GET',
       headers,
-      body,
+      body: body as BodyInit | undefined,
     });
   };
 }
@@ -101,4 +107,22 @@ export async function printedContains(
     await new Promise((resolve) => setTimeout(resolve, 20));
   }
   return lab().printed().includes(text);
+}
+
+/** A multipart/form-data body with one file part, as a browser would send it. */
+export function multipart(
+  field: string,
+  filename: string,
+  contents: string | Buffer,
+  contentType = 'application/octet-stream',
+): { headers: Record<string, string>; body: Buffer } {
+  const boundary = `----vcx${Math.random().toString(16).slice(2)}`;
+  const head = Buffer.from(
+    `--${boundary}\r\ncontent-disposition: form-data; name="${field}"; filename="${filename}"\r\ncontent-type: ${contentType}\r\n\r\n`,
+  );
+  const tail = Buffer.from(`\r\n--${boundary}--\r\n`);
+  return {
+    headers: { 'content-type': `multipart/form-data; boundary=${boundary}` },
+    body: Buffer.concat([head, Buffer.from(contents), tail]),
+  };
 }
