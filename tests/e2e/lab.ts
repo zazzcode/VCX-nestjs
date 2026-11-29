@@ -31,6 +31,8 @@ export interface LabRun {
   process(service: ServiceName): ChildProcess;
   /** Stops one service the way the launcher stops it, with an interrupt, and waits until it has exited. */
   stopService(service: ServiceName): Promise<void>;
+  /** Everything the services have printed so far, each line with its service name in front. */
+  printed(): string;
 }
 
 /**
@@ -88,6 +90,7 @@ export function useLab(): () => LabRun {
         relays.find((relay) => relay.service === service)?.url ??
         `http://127.0.0.1:${portOf(definitionOf(service))}`,
       process: childOf,
+      printed: () => printed(),
       stopService: async (service) => {
         const child = childOf(service);
         const exited = new Promise<void>((resolve) =>
