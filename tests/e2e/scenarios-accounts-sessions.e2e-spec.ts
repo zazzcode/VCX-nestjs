@@ -113,7 +113,7 @@ describe('AUTH-003 — no lockout on the quick alias', () => {
     // password reached the log, captured from the service's own output.
     expect(answer.errors).toBeUndefined();
     expect(
-      (answer.data?.quickSignIn as { accessToken: string }).accessToken,
+      (answer.data!.quickSignIn as { accessToken: string }).accessToken,
     ).toBeTruthy();
     expect(await printedContains(lab, 'carol-lab-only')).toBe(true);
   });
@@ -134,7 +134,7 @@ describe('AUTH-004 — the legacy sign-out revokes nothing', () => {
     const answer = await query(
       'mutation { signIn(email: "dave@vcx.exchange", password: "dave-lab-only") { accessToken } }',
     );
-    return (answer.data?.signIn as { accessToken: string }).accessToken;
+    return (answer.data!.signIn as { accessToken: string }).accessToken;
   };
 
   test('AUTH-004: the token still works after signOutLegacy answers, through the gateway', async () => {
@@ -207,7 +207,7 @@ describe('CRYPTO-001 — the old sign-up stores an unsalted SHA-1', () => {
     const answer = await query('{ whoAmI { id passwordHash } }', {
       token: legacyToken(await publicKey(), { sub: userId, role: 'USER' }),
     });
-    return (answer.data?.whoAmI as { passwordHash: string }).passwordHash;
+    return (answer.data!.whoAmI as { passwordHash: string }).passwordHash;
   };
 
   test('CRYPTO-001: two sign-ups of one password store one unsalted hash, through the gateway', async () => {
@@ -220,8 +220,8 @@ describe('CRYPTO-001 — the old sign-up stores an unsalted SHA-1', () => {
     expect(first.errors).toBeUndefined();
     expect(second.errors).toBeUndefined();
 
-    const oneId = (first.data?.signUp as { user: { id: string } }).user.id;
-    const twoId = (second.data?.signUp as { user: { id: string } }).user.id;
+    const oneId = (first.data!.signUp as { user: { id: string } }).user.id;
+    const twoId = (second.data!.signUp as { user: { id: string } }).user.id;
     const [oneHash, twoHash] = [await hashOf(oneId), await hashOf(twoId)];
     expect(oneHash).toMatch(/^\$sha1\$[0-9a-f]{40}$/);
     expect(oneHash).toBe(twoHash);
@@ -236,8 +236,8 @@ describe('CRYPTO-001 — the old sign-up stores an unsalted SHA-1', () => {
       'mutation { createUser(input: { email: "four@vcx.exchange", displayName: "Four", password: "shared-lab-only" }) { id } }',
       { token: tokenOf(lab, 'u-admin', 'ADMIN') },
     );
-    const threeId = (three.data?.createUser as { id: string }).id;
-    const fourId = (four.data?.createUser as { id: string }).id;
+    const threeId = (three.data!.createUser as { id: string }).id;
+    const fourId = (four.data!.createUser as { id: string }).id;
     const [threeHash, fourHash] = [await hashOf(threeId), await hashOf(fourId)];
     expect(threeHash).toMatch(/^scrypt\$16384\$8\$1\$/);
     expect(threeHash).not.toBe(fourHash);

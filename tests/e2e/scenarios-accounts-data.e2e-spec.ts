@@ -275,7 +275,7 @@ describe('PROTO-001 — the dotted path is walked without checks', () => {
     );
     expect(own.errors).toBeUndefined();
     expect(
-      (own.data?.setPreference as { preferences: { theme: string } })
+      (own.data!.setPreference as { preferences: { theme: string } })
         .preferences.theme,
     ).toBe('zazzles-lab-marker');
 
