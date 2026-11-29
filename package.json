@@ -24,7 +24,8 @@
     "scenario:update": "node scripts/check-scenarios.mjs --update",
     "audit:check": "node scripts/check-audit.mjs",
     "audit:update": "node scripts/check-audit.mjs --update",
-    "audit:lab": "pnpm audit --prod"
+    "audit:lab": "pnpm audit --prod",
+    "coverage:check": "node scripts/check-coverage.mjs"
   },
   "devDependencies": {
     "@nestjs/common": "12.6.3",
