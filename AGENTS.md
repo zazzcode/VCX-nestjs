@@ -45,6 +45,7 @@ All from the root. Each was last run on 2026-11-26, the `git config` line on 202
 | `pnpm start` | Builds what is missing, starts the lab, prints its addresses, stops everything on Ctrl-C. |
 | `pnpm lint` | oxlint with type awareness, then every workspace's typecheck. Zero warnings is the baseline. It reads the built types of the libraries, so on a fresh checkout `pnpm build` comes first. |
 | `pnpm format`, `pnpm format:check` | Prettier over the repository. |
+| `pnpm size:check` | Fails naming every tracked document (`.md` outside `.agents/`) or code file (`.ts`, `.mts`, `.js`, `.mjs`, `.cjs`) of 400 lines or more; when it passes it names the longest of each kind. |
 | `pnpm test` | Unit tests: every workspace, then the root's own. |
 | `pnpm test:int` | Each service's integration tests, one service at a time. Starts a database engine. |
 | `pnpm test:e2e` | The whole lab as four processes. Uses ports 3000, 3101–3103 and the relays on 3201, 3202. |
