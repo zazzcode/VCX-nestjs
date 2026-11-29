@@ -22,6 +22,7 @@
         "flow",
         "documentation",
         "test",
+        "e2e",
         "expectedFinding"
       ],
       "properties": {
@@ -93,6 +94,11 @@
           "description": "The test that proves the exploit and the counterparts inert.",
           "type": "string",
           "pattern": "\\.(int|e2e)-spec\\.ts$"
+        },
+        "e2e": {
+          "description": "The end-to-end test that proves the exploit and the counterparts inert through the gateway, which calls the service.",
+          "type": "string",
+          "pattern": "\\.e2e-spec\\.ts$"
         },
         "expectedFinding": { "type": "boolean" }
       }

@@ -45,6 +45,7 @@ const entry = (
   safeControls: ['apps/lab/src/markets/markets-by-assets.resolver.ts'],
   documentation: 'docs/vulnerabilities/sql.md',
   test: 'apps/lab/test/scenarios/sql.int-spec.ts',
+  e2e: 'tests/e2e/scenarios-sql.e2e-spec.ts',
   expectedFinding: true,
   ...overrides,
 });
@@ -74,6 +75,26 @@ describe('the schema', () => {
     const invented = entry({ likely: true });
     expect(validateAgainst([invented], schema, schema)).toEqual([
       '[0]: "likely" is not a field of an entry',
+    ]);
+  });
+
+  // Every scenario names its end-to-end file, the proof through the gateway,
+  // as it names its service-level test — and that file is an e2e spec.
+  test('requires the end-to-end file of a scenario, and it is an e2e spec', () => {
+    const missing = entry();
+    delete missing.e2e;
+    expect(validateAgainst([missing], schema, schema)).toEqual([
+      '[0]: "e2e" is missing',
+    ]);
+
+    expect(
+      validateAgainst(
+        [entry({ e2e: 'apps/lab/test/scenarios/sql.int-spec.ts' })],
+        schema,
+        schema,
+      ),
+    ).toEqual([
+      '[0].e2e: "apps/lab/test/scenarios/sql.int-spec.ts" does not match /\\.e2e-spec\\.ts$/',
     ]);
   });
 
@@ -189,7 +210,7 @@ describe('the catalogue as a catalogue', () => {
     expect(await problemsIn([entry()], designed, exists)).toEqual([
       'SQL-003: docs/vulnerabilities/sql.md does not exist',
     ]);
-    expect(filesOf(entry())).toHaveLength(5);
+    expect(filesOf(entry())).toHaveLength(6);
   });
 
   // The answer key is the catalogue. A file named for what it is would hand the answer to a scanner.

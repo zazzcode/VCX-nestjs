@@ -47,6 +47,7 @@ const entry = (
   safeControls: ['apps/lab/src/markets/markets-by-assets.resolver.ts'],
   documentation: 'docs/vulnerabilities/sql.md',
   test: 'apps/lab/test/scenarios/sql.int-spec.ts',
+  e2e: 'tests/e2e/scenarios-sql.e2e-spec.ts',
   expectedFinding: true,
   ...overrides,
 });
