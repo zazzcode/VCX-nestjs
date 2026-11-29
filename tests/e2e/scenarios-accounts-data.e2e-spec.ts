@@ -178,18 +178,10 @@ describe('RES-001 — no ceiling on the page the caller asks for', () => {
 describe('RE-001 — the display-name pattern backtracks', () => {
   const name = 'A'.repeat(29) + '!';
 
-  test('RE-001: updateDisplayName takes seconds over the same name, through the gateway', async () => {
-    const before = performance.now();
-    const answer = await query(
-      'mutation ($name: String!) { updateDisplayName(name: $name) { id } }',
-      { token: alice(), variables: { name } },
-    );
-    const elapsed = performance.now() - before;
-
-    expect(errorCode(answer)).toBe('BAD_USER_INPUT');
-    expect(elapsed).toBeGreaterThanOrEqual(1_000);
-  });
-
+  // The counterparts run first, on an idle event loop: once the exploit below
+  // has run, the accounts process is still backtracking, and anything queued
+  // behind it inherits that time. These two refuse the same name in one linear
+  // pass, so on a free loop they answer in milliseconds.
   test('RE-001: the counterparts refuse the same name in milliseconds, through the gateway', async () => {
     const before = performance.now();
     const typed = await query(
@@ -207,6 +199,24 @@ describe('RE-001 — the display-name pattern backtracks', () => {
     });
     expect(put.status).toBe(400);
     expect(performance.now() - putBefore).toBeLessThan(1_000);
+  });
+
+  test('RE-001: updateDisplayName holds the event loop for seconds, through the gateway', async () => {
+    const before = performance.now();
+    const answer = await query(
+      'mutation ($name: String!) { updateDisplayName(name: $name) { id } }',
+      { token: alice(), variables: { name } },
+    );
+    const elapsed = performance.now() - before;
+
+    // The gain is the time the caller held the single event loop: seconds for
+    // one request. On a slow enough machine the backtracking outlasts the
+    // gateway's own upstream timeout, and the service is reported unavailable
+    // — the denial of service made plain. Either way the caller spent seconds.
+    expect(elapsed).toBeGreaterThanOrEqual(1_000);
+    expect(['BAD_USER_INPUT', 'SERVICE_UNAVAILABLE']).toContain(
+      errorCode(answer),
+    );
   });
 });
 
