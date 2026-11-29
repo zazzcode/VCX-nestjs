@@ -18,6 +18,36 @@
 
 ---
 
+## Contents
+
+- [0. Capability](#0-capability)
+- [1. Required reading](#1-required-reading)
+- [2. Invariants](#2-invariants)
+- [3. Scope](#3-scope)
+  - [Approved review shape](#approved-review-shape)
+  - [Strict scope constraint](#strict-scope-constraint)
+  - [In scope](#in-scope)
+  - [Out of scope](#out-of-scope)
+- [4. Decisions](#4-decisions)
+  - [D-1 — A test file over the line becomes files which each start the service themselves](#d-1--a-test-file-over-the-line-becomes-files-which-each-start-the-service-themselves)
+  - [D-2 — A file of a split sits in a folder named for the suite, and is named for the operations it holds](#d-2--a-file-of-a-split-sits-in-a-folder-named-for-the-suite-and-is-named-for-the-operations-it-holds)
+  - [D-3 — The launcher keeps its entry, and its parts are four modules](#d-3--the-launcher-keeps-its-entry-and-its-parts-are-four-modules)
+  - [D-4 — The scenario checker keeps its entry, and its parts are four modules](#d-4--the-scenario-checker-keeps-its-entry-and-its-parts-are-four-modules)
+  - [D-5 — The seed's data leaves its service by entity](#d-5--the-seeds-data-leaves-its-service-by-entity)
+  - [D-6 — A specification of a script splits by the function under test](#d-6--a-specification-of-a-script-splits-by-the-function-under-test)
+  - [D-7 — Nothing split that is under the line, and no helper invented for the split alone](#d-7--nothing-split-that-is-under-the-line-and-no-helper-invented-for-the-split-alone)
+  - [D-8 — A check of the repository fails on a file over the line, from now on](#d-8--a-check-of-the-repository-fails-on-a-file-over-the-line-from-now-on)
+  - [D-9 — Every path which names a file that moved follows, where it is not a record](#d-9--every-path-which-names-a-file-that-moved-follows-where-it-is-not-a-record)
+- [5. Agent implementation rules](#5-agent-implementation-rules)
+- [6. Acceptance criteria](#6-acceptance-criteria)
+- [7. Test strategy](#7-test-strategy)
+- [8. Execution sequence](#8-execution-sequence)
+- [9. Definition of done](#9-definition-of-done)
+- [10. Open questions](#10-open-questions)
+- [11. Run log protocol](#11-run-log-protocol)
+- [12. Agent implementation prompt](#12-agent-implementation-prompt)
+- [13. Implementation and review changes](#13-implementation-and-review-changes)
+
 ## 0. Capability
 
 After it, `pnpm size:check` exits 0: no document outside `.agents/skills/` and no code file is 400 lines or more. **Every test keeps its full name and its body, and every service runs the same tests as before** — the count per service and the list of names are compared before and after. The launcher and the scenario checker are folders of modules behind the entries every importer already uses, whose exported names do not change. The lab's seeded data is what it was. No flaw is touched, no assertion changes.
