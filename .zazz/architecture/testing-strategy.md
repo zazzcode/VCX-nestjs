@@ -98,7 +98,7 @@ Generated from `catalog/catalog.json`, committed, and never edited by hand. The 
 
 | Check | Fails when |
 | --- | --- |
-| `pnpm scenario:check` | A registered file changed, a catalogue entry points at a file that does not exist, or a registered scenario has no request named after it under `postman/` |
+| `pnpm scenario:check` | A registered file changed, a catalogue entry points at a file that does not exist, a registered scenario names no end-to-end file (`e2e`), or a registered scenario has no request named after it under `postman/` |
 | `pnpm audit:check` | The audit differs from the snapshot. It is its own CI job, because a new upstream advisory must be visible and must not stop the tests |
 | `pnpm audit:update` | The audit returns an advisory the snapshot has and the update was not told to retire it by name |
 
