@@ -1,5 +1,5 @@
 import { Controller, Post, Req, Res } from '@nestjs/common';
-import { Roles } from '@zazzles/exchange-internal-auth';
+import { Roles } from '@vcx/internal-auth';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { InternalClientService } from '../../internal/internal-client.service.js';
 import { forwardTo } from '../forwarding.js';

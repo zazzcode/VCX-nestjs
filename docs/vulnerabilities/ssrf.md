@@ -6,6 +6,12 @@ Every other outbound path in `notifications` goes through the outbound guard: th
 
 The `accounts` reproduction runs against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults), with Alice's token in `$ALICE`, which the `notifications` commands name `$A`. Its in-lab target is the lab's own HTTP/1.1 health route, the gateway's, because the backend services speak HTTP/2 in cleartext, which an HTTP/1.1 client cannot fetch; the scenario's test observes the fetch with a stub the test itself starts on loopback, and proves the redirect-following with a 302 from that stub. The `notifications` reproductions were run on 2026-11-27 against the service alone on `127.0.0.1:3103`, with Alice's token in `$A` and a one-line listener on `4310` standing in for another service's internal endpoint. Each counterpart's claim is scoped: this operation, receiving the identical URL, sends nothing for the reason given. Nothing here says any operation is secure in general.
 
+## Contents
+
+- [SSRF-001 — a webhook posted inside the lab](#ssrf-001)
+- [SSRF-002 — the avatar URL is fetched wherever it points](#ssrf-002)
+- [SSRF-003 — a URL fetched and its body returned](#ssrf-003)
+
 <a id="ssrf-001"></a>
 ## SSRF-001 — a webhook posted inside the lab
 

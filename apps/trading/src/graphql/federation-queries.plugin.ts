@@ -1,9 +1,6 @@
 import type { ApolloServerPlugin } from '@apollo/server';
 import { BREAK, GraphQLError, visit, type DocumentNode } from 'graphql';
-import {
-  SERVICE_TOKEN_HEADER,
-  sameSecret,
-} from '@zazzles/exchange-internal-auth';
+import { SERVICE_TOKEN_HEADER, sameSecret } from '@vcx/internal-auth';
 
 /** The two queries a subgraph answers for its gateway: `_service` at composition, `_entities` at every join. */
 const FEDERATION_QUERIES: readonly string[] = ['_entities', '_service'];

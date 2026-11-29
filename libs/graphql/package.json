@@ -1,5 +1,5 @@
 {
-  "name": "@zazzles/exchange-graphql",
+  "name": "@vcx/graphql",
   "version": "0.0.0",
   "description": "The scalars every subgraph of VCX shares, and the pagination limit",
   "private": true,

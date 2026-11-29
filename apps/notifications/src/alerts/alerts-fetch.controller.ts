@@ -5,7 +5,7 @@ import {
   HttpCode,
   Post,
 } from '@nestjs/common';
-import { UserId } from '@zazzles/exchange-internal-auth';
+import { UserId } from '@vcx/internal-auth';
 import { IsString, MaxLength } from 'class-validator';
 import { WebhookClientService } from '../webhooks/webhook-client.service.js';
 

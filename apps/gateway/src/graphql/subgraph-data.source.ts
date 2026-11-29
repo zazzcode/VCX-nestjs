@@ -1,11 +1,7 @@
 import { RemoteGraphQLDataSource } from '@apollo/gateway';
-import type { ServiceName } from '@zazzles/exchange-config';
-import {
-  Http2ClientService,
-  callService,
-  fetcherFor,
-} from '@zazzles/exchange-http2';
-import { SERVICE_TOKEN_HEADER } from '@zazzles/exchange-internal-auth';
+import type { ServiceName } from '@vcx/config';
+import { Http2ClientService, callService, fetcherFor } from '@vcx/http2';
+import { SERVICE_TOKEN_HEADER } from '@vcx/internal-auth';
 
 type WillSendRequest = NonNullable<RemoteGraphQLDataSource['willSendRequest']>;
 

@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { connect } from 'node:net';
-import { runSecret, type ServiceHandle } from '@zazzles/exchange-testing';
+import { runSecret, type ServiceHandle } from '@vcx/testing';
 import { startNotificationsService } from './support/service.js';
 import { WebhookReceiver } from './support/receiver.js';
 import { StandInListener } from './support/stand-in.js';

@@ -9,10 +9,7 @@ import {
 } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
 import { BadRequestException } from '@nestjs/common';
-import {
-  CurrentUser,
-  type TokenPayload,
-} from '@zazzles/exchange-internal-auth';
+import { CurrentUser, type TokenPayload } from '@vcx/internal-auth';
 import { PreferenceName, User } from '../users/user.model.js';
 import { PREFERENCE_KEYS } from '../users/users.repository.js';
 import { UsersService, toUser } from '../users/users.service.js';

@@ -1,10 +1,7 @@
 import { INestApplication, Type } from '@nestjs/common';
 import type { NestApplicationOptions } from '@nestjs/common';
 import { AbstractHttpAdapter, NestFactory } from '@nestjs/core';
-import {
-  LOOPBACK_HOST,
-  assertLoopbackListener,
-} from '@zazzles/exchange-config';
+import { LOOPBACK_HOST, assertLoopbackListener } from '@vcx/config';
 import type { Server } from 'node:http';
 import {
   assertFootprintGone,

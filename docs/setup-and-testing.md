@@ -4,6 +4,24 @@
 
 Every command on this page was run on macOS on arm64, with Node 24.21.0 and pnpm 12.23.0, and its output is as it came back. None was written before it was run. Where a command was run against the lab on other than its default ports, the page says so.
 
+## Contents
+
+- [1. What you need](#1-what-you-need)
+- [2. Install and build](#2-install-and-build)
+- [3. Start, look, stop](#3-start-look-stop)
+- [4. Why there are relays](#4-why-there-are-relays)
+- [5. Exercise it by hand](#5-exercise-it-by-hand)
+  - [Over HTTP/1.1: the gateway, notifications, and the relays](#over-http11-the-gateway-notifications-and-the-relays)
+  - [Over HTTP/2, straight to a service](#over-http2-straight-to-a-service)
+  - [From Postman](#from-postman)
+  - [Under Newman](#under-newman)
+  - [With other tools](#with-other-tools)
+- [6. Run the tests](#6-run-the-tests)
+  - [What the end-to-end suite proves beyond the requests](#what-the-end-to-end-suite-proves-beyond-the-requests)
+- [7. The ground truth](#7-the-ground-truth)
+- [8. Moving the lab to other ports](#8-moving-the-lab-to-other-ports)
+- [9. If something goes wrong](#9-if-something-goes-wrong)
+
 ## 1. What you need
 
 - Node 24.11 or later, and pnpm 12.23.0: the version `package.json` names under `packageManager`. Continuous integration installs that version with `pnpm/action-setup`.
@@ -22,7 +40,7 @@ git config core.hooksPath .githooks
 
 Both `pnpm` commands exit 0. The first installs exactly what the lockfile says and refuses if a manifest changed without it. The second builds every library and service into its `dist/`. `pnpm start` builds anything that is missing by itself. The third prints nothing: it enables the pre-push hook, which runs `pnpm lint`, `pnpm format:check` and `pnpm test` and refuses a push that fails any of them. An issue they report is fixed before the push. The setting is made once per clone, because Git does not commit it.
 
-Build before you lint, on a fresh checkout: a workspace's typecheck reads the built types of the libraries it uses. Continuous integration ran the two the other way round once, on 2026-11-26, and failed with `Cannot find module '@zazzles/exchange-config'` in two libraries.
+Build before you lint, on a fresh checkout: a workspace's typecheck reads the built types of the libraries it uses. Continuous integration ran the two the other way round once, on 2026-11-26, and failed with a `Cannot find module` error on the config library, in two libraries.
 
 ## 3. Start, look, stop
 

@@ -1,7 +1,4 @@
-import {
-  CurrentUser,
-  type TokenPayload,
-} from '@zazzles/exchange-internal-auth';
+import { CurrentUser, type TokenPayload } from '@vcx/internal-auth';
 import { Parent, ResolveField, Resolver } from '@nestjs/graphql';
 import { requireOwnUser } from './require-own-user.js';
 import { User } from './user.model.js';

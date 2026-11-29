@@ -1,9 +1,6 @@
 import { Body, Controller, HttpCode, Injectable, Post } from '@nestjs/common';
 import fetch from 'node-fetch';
-import {
-  CurrentUser,
-  type TokenPayload,
-} from '@zazzles/exchange-internal-auth';
+import { CurrentUser, type TokenPayload } from '@vcx/internal-auth';
 import { UsersService, toUser } from '../users/users.service.js';
 
 /** What the avatar route accepts: a URL, nothing else. */

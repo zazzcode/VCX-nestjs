@@ -6,7 +6,7 @@ import {
   startService,
   type GraphQLResponse,
   type ServiceHandle,
-} from '@zazzles/exchange-testing';
+} from '@vcx/testing';
 import { AppModule } from '../src/app.module.js';
 
 // GQL-007, the counterpart, in this subgraph alone. The federation queries

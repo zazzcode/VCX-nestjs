@@ -1,5 +1,5 @@
 import { Directive, Field, ObjectType } from '@nestjs/graphql';
-import { DateTimeScalar, DecimalScalar } from '@zazzles/exchange-graphql';
+import { DateTimeScalar, DecimalScalar } from '@vcx/graphql';
 import { Asset } from '../money/money.js';
 
 /** A market of the graph. The stored row carries the same fields, prices in cents. */

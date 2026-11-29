@@ -87,7 +87,7 @@
         },
         "documentation": {
           "type": "string",
-          "pattern": "^docs/vulnerabilities/[a-z0-9-]+\\.md$"
+          "pattern": "^docs/vulnerabilities/([a-z0-9-]+|[a-z0-9-]+/[A-Z]+-[0-9]{3})\\.md$"
         },
         "test": {
           "description": "The test that proves the exploit and the counterparts inert.",

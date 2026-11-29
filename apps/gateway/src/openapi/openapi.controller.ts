@@ -1,5 +1,5 @@
 import { Controller, Get } from '@nestjs/common';
-import { Roles, ServiceToken } from '@zazzles/exchange-internal-auth';
+import { Roles, ServiceToken } from '@vcx/internal-auth';
 import { OpenapiService } from './openapi.service.js';
 
 /** The OpenAPI document, for the two callers the contract names. */

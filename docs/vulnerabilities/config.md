@@ -4,6 +4,13 @@ The edge of the `gateway`. Its default configuration is strong: `@fastify/helmet
 
 The reproductions were run on 2026-11-27 against the gateway alone on `127.0.0.1:4400`, with stand-ins for the three subgraphs. Each counterpart's claim is scoped: this route, receiving the identical request, refuses it for the reason given. Nothing here says any endpoint is secure in general.
 
+## Contents
+
+- [CONFIG-001 — CORS reflects any origin, with credentials](#config-001)
+- [CONFIG-002 — no security headers on the public scope](#config-002)
+- [CONFIG-003 — the API document served with no authentication](#config-003)
+- [CONFIG-004 — a debug endpoint answers the environment and the versions](#config-004)
+
 <a id="config-001"></a>
 ## CONFIG-001 — CORS reflects any origin, with credentials
 

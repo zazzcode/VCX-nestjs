@@ -1,10 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { Collection } from 'mongodb';
-import {
-  DEFAULT_LIMIT,
-  MAX_LIMIT,
-  clampLimit,
-} from '@zazzles/exchange-graphql';
+import { DEFAULT_LIMIT, MAX_LIMIT, clampLimit } from '@vcx/graphql';
 import type { MongoDatabase } from '../database/database.module.js';
 import { MONGO_DATABASE } from '../database/mongo.store.js';
 import {

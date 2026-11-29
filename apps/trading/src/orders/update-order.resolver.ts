@@ -6,7 +6,7 @@ import {
 import { Args, ID, InputType, Mutation, Resolver } from '@nestjs/graphql';
 import { Field } from '@nestjs/graphql';
 import { IsOptional, IsString } from 'class-validator';
-import { UserId } from '@zazzles/exchange-internal-auth';
+import { UserId } from '@vcx/internal-auth';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { OrderEntity } from './order.entity.js';

@@ -1,7 +1,4 @@
-import {
-  CurrentUser,
-  type TokenPayload,
-} from '@zazzles/exchange-internal-auth';
+import { CurrentUser, type TokenPayload } from '@vcx/internal-auth';
 import { Parent, ResolveField, Resolver } from '@nestjs/graphql';
 import { Alert } from './alert.model.js';
 import { AlertsService } from './alerts.service.js';

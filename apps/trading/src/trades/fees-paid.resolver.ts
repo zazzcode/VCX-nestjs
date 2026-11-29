@@ -1,6 +1,6 @@
 import { Args, Query, Resolver } from '@nestjs/graphql';
-import { UserId } from '@zazzles/exchange-internal-auth';
-import { DecimalScalar } from '@zazzles/exchange-graphql';
+import { UserId } from '@vcx/internal-auth';
+import { DecimalScalar } from '@vcx/graphql';
 import { SqlClient } from '../database/sql-client.js';
 import { DOLLAR_SCALE, toDecimal } from '../money/money.js';
 

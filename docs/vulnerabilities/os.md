@@ -9,6 +9,11 @@ Two operations of `notifications` reach for a process, and both put a caller's s
 
 The reproductions were run on 2026-11-27 against the service alone on `127.0.0.1:3103`, with Alice's token in `$A` and an administrator's in `$T`. Each counterpart's claim is scoped: this operation, receiving the identical input, keeps the string inert for the reason given. Nothing here says any operation is secure in general.
 
+## Contents
+
+- [OS-001 — a title that reaches a shell](#os-001)
+- [OS-002 — an option where a URL was expected](#os-002)
+
 <a id="os-001"></a>
 ## OS-001 — a title that reaches a shell
 

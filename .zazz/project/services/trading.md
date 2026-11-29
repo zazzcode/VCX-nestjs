@@ -3,6 +3,24 @@
 **Adapter:** Fastify, HTTP/2 on `127.0.0.1:3102` · **Store:** MySQL, database `vcx_trading`
 **Status:** design agreed with the Project Owner on 2026-11-26. Ready to build. Extended the same day, at the Project Owner's request, with three scenarios in which a template literal was taken for a prepared statement: [SQL-005 to SQL-007](#sql--sql-injection).
 
+## Contents
+
+- [1. What it owns](#1-what-it-owns)
+- [2. Data](#2-data)
+  - [How money moves](#how-money-moves)
+- [3. Fake data](#3-fake-data)
+- [4. API](#4-api)
+  - [GraphQL types](#graphql-types)
+  - [GraphQL operations](#graphql-operations)
+  - [REST endpoints](#rest-endpoints)
+- [5. Scenarios](#5-scenarios)
+  - [`SQL` — SQL injection](#sql--sql-injection)
+  - [`ACCESS` — authorization](#access--authorization)
+  - [`LOGIC` — business logic](#logic--business-logic)
+  - [`INJECT`, `FS`, `RES`, `GQL`](#inject-fs-res-gql)
+- [6. API tests](#6-api-tests)
+- [7. Out of scope](#7-out-of-scope)
+
 ## 1. What it owns
 
 Markets and their prices, wallets and the ledger, deposits and withdrawals, orders and trades, and the reports built from them. Money lives here, so that placing an order needs one service only. It adds `wallets`, `orders`, `trades` and `ledger` to the `User` entity owned by [`accounts`](accounts.md).

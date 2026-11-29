@@ -2,6 +2,30 @@
 
 **Status:** revised on 2026-11-26. The gateway-on-Fastify parts were run in a spike the same day. Revised again that day, once the scaffolding ran, for the relays in front of the two services on HTTP/2 ([ADR-012](decisions/ADR-012-http1-relay-in-front-of-http2-services.md)).
 
+## Contents
+
+- [1. Principles](#1-principles)
+- [2. The edge: HTTP/1.1](#2-the-edge-http11)
+- [3. The graph: Apollo Federation 2](#3-the-graph-apollo-federation-2)
+  - [Packages](#packages)
+  - [Subgraphs](#subgraphs)
+  - [Gateway](#gateway)
+  - [What a subgraph does with a request](#what-a-subgraph-does-with-a-request)
+  - [Developer conveniences are on](#developer-conveniences-are-on)
+- [4. HTTP/2, and where it is HTTP/1.1](#4-http2-and-where-it-is-http11)
+  - [Server side](#server-side)
+  - [Client side](#client-side)
+  - [Relays](#relays)
+  - [Timeouts and failures](#timeouts-and-failures)
+  - [Why not gRPC, the NestJS microservices package, or HTTP/2 on Express](#why-not-grpc-the-nestjs-microservices-package-or-http2-on-express)
+- [5. Internal REST contract](#5-internal-rest-contract)
+  - [Request](#request)
+  - [Response](#response)
+  - [Endpoints](#endpoints)
+- [6. Identity propagation](#6-identity-propagation)
+- [7. Outbound: webhooks](#7-outbound-webhooks)
+- [8. Startup order](#8-startup-order)
+
 ## 1. Principles
 
 1. **A star.** The gateway talks to every service. **Services never call each other.** A flow that needs two services is two calls made by the client.

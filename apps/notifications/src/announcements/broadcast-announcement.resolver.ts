@@ -1,9 +1,5 @@
 import { Args, Mutation, Resolver } from '@nestjs/graphql';
-import {
-  CurrentUser,
-  Roles,
-  type TokenPayload,
-} from '@zazzles/exchange-internal-auth';
+import { CurrentUser, Roles, type TokenPayload } from '@vcx/internal-auth';
 import { AnnouncementInput } from './announcement.input.js';
 import { Announcement } from './announcement.model.js';
 import { AnnouncementsService } from './announcements.service.js';

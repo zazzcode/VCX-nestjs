@@ -1,7 +1,7 @@
 import { Args, Query, Resolver } from '@nestjs/graphql';
 import { InjectDataSource } from '@nestjs/typeorm';
-import { Public } from '@zazzles/exchange-internal-auth';
-import { DecimalScalar } from '@zazzles/exchange-graphql';
+import { Public } from '@vcx/internal-auth';
+import { DecimalScalar } from '@vcx/graphql';
 import { DataSource } from 'typeorm';
 import { COIN_SCALE, toDecimal } from '../money/money.js';
 

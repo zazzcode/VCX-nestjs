@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, expect, test } from 'vitest';
-import { labUsers } from '@zazzles/exchange-lab-data';
-import { errorCode } from '@zazzles/exchange-testing';
+import { labUsers } from '@vcx/lab-data';
+import { errorCode } from '@vcx/testing';
 import {
   bearer,
   call,

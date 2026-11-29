@@ -4,6 +4,13 @@ Four weaknesses, each a caller's string written into an answer as markup or as a
 
 The `accounts` reproductions run against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults), with `$ALICE` Alice's token and `$ADMIN` the administrator's. `XSS-001` was reproduced on 2026-11-27 against the service alone on `127.0.0.1:3103`, and `XSS-003` the same day against the gateway alone on `127.0.0.1:4400`, with stand-ins for the three subgraphs. Each counterpart's claim is scoped: this operation, receiving the identical input, keeps the string out of the reader's DOM for the reason given. Nothing here says any page is secure in general.
 
+## Contents
+
+- [XSS-001 — an announcement page that serves script](#xss-001)
+- [XSS-002 — the stored upload served inline as its stored type](#xss-002)
+- [XSS-003 — the public status page greets the caller with their own markup](#xss-003)
+- [XSS-004 — a stored display name rendered unescaped](#xss-004)
+
 <a id="xss-001"></a>
 ## XSS-001 — an announcement page that serves script
 

@@ -1,5 +1,5 @@
 import { Controller, Get, Headers, Injectable } from '@nestjs/common';
-import { Public } from '@zazzles/exchange-internal-auth';
+import { Public } from '@vcx/internal-auth';
 import { UsersService, toUser } from '../users/users.service.js';
 
 /**

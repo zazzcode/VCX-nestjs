@@ -1,6 +1,6 @@
 import { Inject } from '@nestjs/common';
 import { Args, Int, Query, Resolver } from '@nestjs/graphql';
-import { JsonScalar } from '@zazzles/exchange-graphql';
+import { JsonScalar } from '@vcx/graphql';
 import { MONGO_DATABASE } from '../database/mongo.store.js';
 import type { MongoDatabase } from '../database/database.module.js';
 import { USERS_COLLECTION, type UserDocument } from '../users/user.document.js';

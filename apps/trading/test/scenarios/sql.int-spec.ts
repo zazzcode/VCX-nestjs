@@ -7,7 +7,7 @@ import {
   sessionToken,
   startService,
   type ServiceHandle,
-} from '@zazzles/exchange-testing';
+} from '@vcx/testing';
 import { AppModule } from '../../src/app.module.js';
 
 // The SQL family: seven ways a template literal came to be taken for a prepared

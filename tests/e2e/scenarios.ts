@@ -1,4 +1,4 @@
-import { sessionToken } from '@zazzles/exchange-testing';
+import { sessionToken } from '@vcx/testing';
 import type { LabRun } from './lab.js';
 
 /**

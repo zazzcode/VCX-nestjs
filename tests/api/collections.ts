@@ -4,7 +4,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sessionToken } from '@zazzles/exchange-testing';
+import { sessionToken } from '@vcx/testing';
 import type { LabRun } from '../e2e/lab.js';
 
 /** `postman/`: one folder per microservice, holding that microservice's collection. */

@@ -14,7 +14,7 @@ import { JwtService } from '@nestjs/jwt';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import jwt from 'jsonwebtoken';
 import { unserialize } from 'node-serialize';
-import { Public, SESSION_COOKIE } from '@zazzles/exchange-internal-auth';
+import { Public, SESSION_COOKIE } from '@vcx/internal-auth';
 import { SessionsService } from '../sessions/sessions.service.js';
 import { UsersService, toUser } from '../users/users.service.js';
 import { sha1Hex, verifyPassword } from '../users/passwords.js';

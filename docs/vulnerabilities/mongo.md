@@ -4,6 +4,15 @@ Six weaknesses of the legacy console and importer paths of `accounts`, all of th
 
 Reproductions run against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults). `$TOKEN` is any signed-in user's token, `$BOB` and `$ADMIN` those users'. Each counterpart's claim is scoped: this operation, receiving the identical input, keeps it inert for the reason given. Nothing here says any operation is secure in general.
 
+## Contents
+
+- [MONGO-001 — the request body is the query filter](#mongo-001)
+- [MONGO-002 — a JSON filter forwarded to `find`](#mongo-002)
+- [MONGO-003 — the bracketed query string is the filter](#mongo-003)
+- [MONGO-004 — text interpolated into `$regex`](#mongo-004)
+- [MONGO-005 — the caller names the sort and the projection](#mongo-005)
+- [MONGO-006 — the preferences document is the `$set`](#mongo-006)
+
 <a id="mongo-001"></a>
 ## MONGO-001 — the request body is the query filter
 

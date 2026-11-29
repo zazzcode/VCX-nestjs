@@ -1,5 +1,5 @@
 import { Directive, Field, ID, ObjectType } from '@nestjs/graphql';
-import { JsonScalar } from '@zazzles/exchange-graphql';
+import { JsonScalar } from '@vcx/graphql';
 import { Alert } from './alert.model.js';
 
 /**

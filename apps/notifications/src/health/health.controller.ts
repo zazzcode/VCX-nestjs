@@ -1,5 +1,5 @@
 import { Controller, Get, HttpCode, Post } from '@nestjs/common';
-import { Public, ServiceToken } from '@zazzles/exchange-internal-auth';
+import { Public, ServiceToken } from '@vcx/internal-auth';
 import { SeedService } from '../seed/seed.service.js';
 import { SqliteStore } from '../database/sqlite.store.js';
 

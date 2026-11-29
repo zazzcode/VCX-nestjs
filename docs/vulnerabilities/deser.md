@@ -6,6 +6,12 @@ Three weaknesses that treat a caller's string as something to execute. The legac
 
 The `accounts` reproduction runs against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults); the `notifications` ones were run on 2026-11-27 against the service alone on `127.0.0.1:3103`, with Alice's token in `$A` and an administrator's in `$T`. Each counterpart's claim is scoped: this operation, receiving the identical input, keeps the string inert for the reason given. Nothing here says any operation is secure in general.
 
+## Contents
+
+- [DESER-001 — the remember cookie goes to `node-serialize`](#deser-001)
+- [DESER-002 — an alert expression that is code](#deser-002)
+- [DESER-003 — an announcement body that is a template](#deser-003)
+
 <a id="deser-001"></a>
 ## DESER-001 — the remember cookie goes to `node-serialize`
 

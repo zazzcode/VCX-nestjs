@@ -1,6 +1,6 @@
 import { Args, ID, Mutation, Resolver } from '@nestjs/graphql';
-import { Roles } from '@zazzles/exchange-internal-auth';
-import { DecimalScalar } from '@zazzles/exchange-graphql';
+import { Roles } from '@vcx/internal-auth';
+import { DecimalScalar } from '@vcx/graphql';
 import { DOLLAR_SCALE, requireAboveZero } from '../money/money.js';
 import { LedgerKind } from './ledger-entry.entity.js';
 import { Wallet } from './wallet.model.js';

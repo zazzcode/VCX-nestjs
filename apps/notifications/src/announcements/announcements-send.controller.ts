@@ -3,11 +3,7 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 import * as ejs from 'ejs';
 import { Body, Controller, HttpCode, Post } from '@nestjs/common';
-import {
-  CurrentUser,
-  Roles,
-  type TokenPayload,
-} from '@zazzles/exchange-internal-auth';
+import { CurrentUser, Roles, type TokenPayload } from '@vcx/internal-auth';
 import { AnnouncementInput } from './announcement.input.js';
 import { AnnouncementsService } from './announcements.service.js';
 import { DeliveryService } from '../webhooks/delivery.service.js';

@@ -10,7 +10,7 @@ import {
   TOKEN_LIFETIME,
   type Role,
   type TokenPayload,
-} from '@zazzles/exchange-internal-auth';
+} from '@vcx/internal-auth';
 import type { SessionDocument } from './session.document.js';
 import { SessionsRepository } from './sessions.repository.js';
 import type { UserDocument } from '../users/user.document.js';

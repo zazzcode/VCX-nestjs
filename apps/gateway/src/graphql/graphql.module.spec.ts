@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import '@zazzles/exchange-config';
+import '@vcx/config';
 import './graphql.module.js';
 
 // The gateway package exports facts about the machine every hour unless it is told not to (measured on

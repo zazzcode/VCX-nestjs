@@ -1,5 +1,5 @@
 import { Body, Controller, HttpCode, Post } from '@nestjs/common';
-import { UserId } from '@zazzles/exchange-internal-auth';
+import { UserId } from '@vcx/internal-auth';
 import { IsString, MaxLength } from 'class-validator';
 import { DeliveryService } from './delivery.service.js';
 

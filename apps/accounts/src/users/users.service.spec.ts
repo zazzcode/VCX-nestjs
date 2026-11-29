@@ -1,4 +1,4 @@
-import { labStart } from '@zazzles/exchange-lab-data';
+import { labStart } from '@vcx/lab-data';
 import type { UserDocument } from './user.document.js';
 import { Role } from './user.model.js';
 import type { UsersRepository } from './users.repository.js';

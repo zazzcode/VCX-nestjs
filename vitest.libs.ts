@@ -5,12 +5,12 @@ import { defineConfig } from 'vitest/config';
 
 const libraries = fileURLToPath(new URL('./libs/', import.meta.url));
 
-// Resolves every `@zazzles/exchange-*` package to its TypeScript source, so a
+// Resolves every `@vcx/*` package to its TypeScript source, so a
 // test never depends on a build and can never pass against a stale `dist/`.
 const libraryAliases = (): Record<string, string> =>
   Object.fromEntries(
     readdirSync(libraries).map((name) => [
-      `@zazzles/exchange-${name}`,
+      `@vcx/${name}`,
       path.join(libraries, name, 'src', 'index.ts'),
     ]),
   );

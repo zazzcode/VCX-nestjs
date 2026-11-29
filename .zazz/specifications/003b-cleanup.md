@@ -18,6 +18,33 @@
 
 ---
 
+## Contents
+
+- [0. Capability](#0-capability)
+- [1. Required reading](#1-required-reading)
+- [2. Invariants](#2-invariants)
+- [3. Scope](#3-scope)
+  - [Approved review shape](#approved-review-shape)
+  - [Strict scope constraint](#strict-scope-constraint)
+  - [In scope](#in-scope)
+  - [Out of scope](#out-of-scope)
+- [4. Decisions](#4-decisions)
+  - [D-1 — A dependency goes when three things hold: nothing imports it, no advisory names it, and nothing requires it as a peer](#d-1--a-dependency-goes-when-three-things-hold-nothing-imports-it-no-advisory-names-it-and-nothing-requires-it-as-a-peer)
+  - [D-2 — The counts in a contract are counted from the code, in the notifications contract's form](#d-2--the-counts-in-a-contract-are-counted-from-the-code-in-the-notifications-contracts-form)
+  - [D-3 — The rule SC10 promises is an override of the linter, over the three subgraphs](#d-3--the-rule-sc10-promises-is-an-override-of-the-linter-over-the-three-subgraphs)
+  - [D-4 — The test library's `graphql()` stops declaring a status it never returned](#d-4--the-test-librarys-graphql-stops-declaring-a-status-it-never-returned)
+  - [D-5 — The setup page is left to the release step](#d-5--the-setup-page-is-left-to-the-release-step)
+  - [D-6 — Two test names of accounts are made true to the code; nothing else in them changes](#d-6--two-test-names-of-accounts-are-made-true-to-the-code-nothing-else-in-them-changes)
+- [5. Agent implementation rules](#5-agent-implementation-rules)
+- [6. Acceptance criteria](#6-acceptance-criteria)
+- [7. Test strategy](#7-test-strategy)
+- [8. Execution sequence](#8-execution-sequence)
+- [9. Definition of done](#9-definition-of-done)
+- [10. Open questions](#10-open-questions)
+- [11. Run log protocol](#11-run-log-protocol)
+- [12. Agent implementation prompt](#12-agent-implementation-prompt)
+- [13. Implementation and review changes](#13-implementation-and-review-changes)
+
 ## 0. Capability
 
 After it: every scaffold dependency nothing imports is gone from the manifests, and no vulnerable pin and no required peer moved; the contracts of accounts, trading and the gateway count their operations as built and record what they left out, as the notifications contract already does and invariant 4 asks; each contract names the dependency versions its service is built with; a lint rule refuses a subgraph's importing the HTTP client, which success criterion SC10 of the project plan promises; the builder's definition carries the two run-log rules every brief had to repeat; the foundation's specification has the change log of its build; `repository-layout.md` describes the tree as it is; and the descriptions of #2 and #5 say what was merged unfinished and which pull request finished it. Two test names of accounts that say more than the code does are made true to it (D-6). **No service code changes beyond the lint configuration — the one library file of D-4 and the two test names of D-6 aside; no flaw is touched; no assertion changes.**
@@ -30,7 +57,7 @@ After it: every scaffold dependency nothing imports is gone from the manifests, 
 - [ADR-013](../architecture/decisions/ADR-013-counterpart-and-one-and-a-half-safe-per-vulnerable.md): the ratio, and that each service specification records what it left out.
 - [notifications.md](../project/services/notifications.md): its lines "**Counts.**" and "**Dependency versions this service is built with.**", as corrected on 2026-11-27 — the model for the three other contracts.
 - The four deliverable specifications of Step 2, their decision on safe operations (`002a` D-2, `002b`, `002c` D-2, `002d` D-8), and their section 13 change logs: what each service left out and why.
-- [001-foundation.md](001-foundation.md) and its run log (`.zazz/ephemeral/001-foundation-run-log.md` in the main checkout): for the change log.
+- [001-foundation.md](001-foundation/README.md) and its run log (`.zazz/ephemeral/001-foundation-run-log.md` in the main checkout): for the change log.
 - [repository-layout.md](../architecture/repository-layout.md), beside the tree.
 - [project-plan.md](../project/project-plan.md): SC10, section 8 (the pull request workflow).
 

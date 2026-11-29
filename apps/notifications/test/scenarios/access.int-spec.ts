@@ -5,7 +5,7 @@ import {
   runSecret,
   sessionToken,
   type ServiceHandle,
-} from '@zazzles/exchange-testing';
+} from '@vcx/testing';
 import { startNotificationsService } from '../support/service.js';
 
 // ACCESS-006: one payload, another user's id, sent to the vulnerable

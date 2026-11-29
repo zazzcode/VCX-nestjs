@@ -4,6 +4,12 @@ Three weaknesses, two of the session cookies of the legacy sign-in routes of `ac
 
 The `accounts` reproductions run against the accounts relay, `$RELAY` (`http://127.0.0.1:4111` on the builder's port set; `http://127.0.0.1:3201` on the defaults). `COOKIE-003` was reproduced on 2026-11-27 against the gateway alone on `127.0.0.1:4400`, with stand-ins for the three subgraphs; `$A` is Alice's token. Each counterpart's claim is scoped: this operation, receiving the identical input, keeps the browser's credential from being borrowed for the reason given. Nothing here says any operation is secure in general.
 
+## Contents
+
+- [COOKIE-001 — the token cookie is set without `HttpOnly`](#cookie-001)
+- [COOKIE-002 — the remember cookie lives thirty days with no `SameSite`](#cookie-002)
+- [COOKIE-003 — a preference change a cross-site form can submit](#cookie-003)
+
 <a id="cookie-001"></a>
 ## COOKIE-001 — the token cookie is set without `HttpOnly`
 

@@ -1,6 +1,6 @@
 import { FastifyAdapter } from '@nestjs/platform-fastify';
 import { readFileSync } from 'node:fs';
-import { administrator, labStart, labUsers } from '@zazzles/exchange-lab-data';
+import { administrator, labStart, labUsers } from '@vcx/lab-data';
 import {
   errorCode,
   graphql,
@@ -9,7 +9,7 @@ import {
   sessionToken,
   startService,
   type ServiceHandle,
-} from '@zazzles/exchange-testing';
+} from '@vcx/testing';
 import { AppModule } from '../src/app.module.js';
 import type { MongoDatabase } from '../src/database/database.module.js';
 import { MONGO_DATABASE } from '../src/database/mongo.store.js';
