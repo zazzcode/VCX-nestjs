@@ -48,7 +48,8 @@ const reset = () =>
   });
 
 describe('SQL-001 — orderLookup: an untagged template literal', () => {
-  const PAYLOAD = { id: '1 OR 1=1' };
+  // No order has the id 0: an answer at all is the condition's, not the id's.
+  const PAYLOAD = { id: '0 OR 1=1' };
   const LOOKUP =
     'query($id: String!) { orderLookup(id: $id) { id userId symbol } }';
   const BY_ID = 'query($id: ID!) { order(id: $id) { id userId symbol } }';
@@ -58,7 +59,7 @@ describe('SQL-001 — orderLookup: an untagged template literal', () => {
   test('the payload reads an order that is not an id at all', async () => {
     const answer = await query(LOOKUP, { token: bob, variables: PAYLOAD });
 
-    // Bob gained Alice's order: "1 OR 1=1" is not an identifier, and the query answered as though it were.
+    // Bob gained Alice's order: "0 OR 1=1" names no order, and the condition answered with the first.
     expect(answer.errors).toBeUndefined();
     expect(answer.data).toEqual({
       orderLookup: { id: '1', userId: 'u-alice', symbol: 'BTC-USD' },

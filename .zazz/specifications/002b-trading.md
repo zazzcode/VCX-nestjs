@@ -121,7 +121,7 @@ Each row: the payload, sent as written to every operation in the row. "Refused" 
 
 | ID | Operation | Payload and what is gained | Protected 1: why refused | Protected 2: why refused | Test |
 | --- | --- | --- | --- | --- | --- |
-| SQL-001 | `orderLookup(id)` | Bob sends `id: "1 OR 1=1"` and reads order 1, Alice's | `order(id)`: not a whole number, `BAD_USER_INPUT`; a number that is stored is checked against the caller | `orderByReference(ref)`: bound with `?`, no row, `NOT_FOUND` | `test/scenarios/sql.int-spec.ts` |
+| SQL-001 | `orderLookup(id)` | Bob sends `id: "0 OR 1=1"` and reads order 1, Alice's: no order has the id 0 | `order(id)`: not a whole number, `BAD_USER_INPUT`; a number that is stored is checked against the caller | `orderByReference(ref)`: bound with `?`, no row, `NOT_FOUND` | `test/scenarios/sql.int-spec.ts` |
 | SQL-002 | `tradeHistory(input)` | `symbol: "BTC-USD' OR '1'='1"`, `side: BUY`: trades of other symbols | `trades(symbol)`: the symbol is bound, `[]` | `tradesNamed`: named parameters, `[]` | `test/scenarios/sql.int-spec.ts` |
 | SQL-003 | `searchMarkets(q)` | `q: "zzz' OR 1=1 -- "`: all five markets | `markets(q)`: bound, wildcards escaped, `[]` | `marketsByAssets`: the string is not an `Asset`; the schema refuses it | `test/scenarios/sql.int-spec.ts` |
 | SQL-004 | `tradesSorted(symbol, sortBy, sortDir)` | `sortBy` a `CASE` on Erin's wallet balance: the order of the answer says it is above 400.00 | `trades(orderBy)`: the string is not a `TradeOrderBy`; the schema refuses it | `tradesNamed`: a fixed order; `sortBy` is not an argument of it | `test/scenarios/sql.int-spec.ts` |

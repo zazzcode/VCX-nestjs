@@ -103,7 +103,7 @@ GraphQL's type system refuses an object where a scalar is declared, so the class
 | A REST endpoint proxied to a service | `POST /api/v1/auth/login` with a JSON body | MONGO-001 |
 | A `JSON` scalar argument | `findUsers(filter: JSON)` | MONGO-002, MONGO-005, MONGO-006 |
 | A nested query-string parser | `?filter[role]=ADMIN` | MONGO-003 |
-| String concatenation into SQL inside the resolver | `orderLookup(id: "1 OR 1=1")` | SQL-001 to 004 |
+| String concatenation into SQL inside the resolver | `orderLookup(id: "0 OR 1=1")` | SQL-001 to 004 |
 | A dotted path, walked | `setPreferenceByPath(path: "__proto__.role")` | PROTO-001 |
 | JSON inside a string, parsed by the application | `updateNotificationSettings(settings: "{\"__proto__\":…}")` | PROTO-002 |
 

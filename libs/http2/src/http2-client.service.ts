@@ -59,10 +59,10 @@ export class Http2ClientService implements OnApplicationShutdown {
         status = Number(head[':status']);
         for (const [name, value] of Object.entries(head)) {
           if (name.startsWith(':')) continue;
-          responseHeaders.append(
-            name,
-            Array.isArray(value) ? value.join(', ') : String(value),
-          );
+          // Each value on its own: a set-cookie list is not one header joined by commas.
+          for (const one of Array.isArray(value) ? value : [value]) {
+            responseHeaders.append(name, String(one));
+          }
         }
       });
       stream.on('data', (chunk: Buffer) => chunks.push(chunk));
