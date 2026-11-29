@@ -64,7 +64,7 @@ describe('SQL-002 — tradeHistory: a where built by concatenation', () => {
 
     expect(answer.errors).toBeUndefined();
     const symbols = (
-      answer.data?.tradeHistory as Array<{ symbol: string }>
+      answer.data!.tradeHistory as Array<{ symbol: string }>
     ).map((trade) => trade.symbol);
     expect(symbols).toHaveLength(11);
     expect(symbols).toContain('ETH-USD');
@@ -235,7 +235,7 @@ describe('SQL-007 — ordersByIds: an IN list joined from the ids', () => {
     );
 
     expect(answer.errors).toBeUndefined();
-    const owners = (answer.data?.ordersByIds as Array<{ userId: string }>).map(
+    const owners = (answer.data!.ordersByIds as Array<{ userId: string }>).map(
       (order) => order.userId,
     );
     expect(owners).toHaveLength(10);
