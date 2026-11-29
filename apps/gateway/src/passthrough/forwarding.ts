@@ -3,7 +3,12 @@ import type { ServiceName } from '@vcx/config';
 import type { InternalClientService } from '../internal/internal-client.service.js';
 
 /** What identifies the caller, and nothing else, crosses to the service. */
-const CALLER_HEADERS: readonly string[] = ['authorization', 'cookie'];
+const CALLER_HEADERS: readonly string[] = [
+  'authorization',
+  'cookie',
+  // The identity header some legacy routes read in place of a token (ACCESS-005).
+  'x-user-id',
+];
 
 function callerHeaders(request: FastifyRequest): Record<string, string> {
   const headers: Record<string, string> = {};
