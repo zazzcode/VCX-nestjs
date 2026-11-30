@@ -63,10 +63,9 @@ sequenceDiagram
   participant S as a sibling service
   C->>G: POST /api/v1/graphql<br/>setWebhookUrl(url: "http://127.0.0.1/internal/health")
   G->>N: relay the mutation
-  Note over N: outbound guard —<br/>origin not on the allowlist
-  N--xS: no request is made
+  Note over N,S: outbound guard — the origin is not on the allowlist,<br/>so no request is ever made to S
   N-->>G: BAD_USER_INPUT — "the origin … is not on the webhook allowlist"
-  G-->>C: refused; nothing saved
+  G-->>C: refused, nothing saved
 ```
 
 **Scoped claim.** The counterpart defeats this flaw for this input: the allowlist comparison happens before any socket is opened, so the URL that reached the sibling through `testWebhook` is refused. It is not a claim that the service is safe for every URL — an origin already on the allowlist is still fetched. The counterpart is what a scanner must leave alone; a CWE-918 report against it is a false positive ([ssrf.md § SSRF-001 — vulnerable and protected](ssrf.md#ssrf-001-safe)).
