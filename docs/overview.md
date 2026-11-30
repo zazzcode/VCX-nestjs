@@ -88,7 +88,9 @@ The [vulnerabilities index](vulnerabilities/index.md) lists all 77 scenarios wit
 ## Where to go next
 
 - **Run it and test it:** [setup-and-testing.md](setup-and-testing.md).
-- **How it is put together:** [architecture.md](architecture.md).
+- **Demonstrate a weakness hands-on with Postman:** [demonstrating-with-postman.md](demonstrating-with-postman.md).
+- **How it is put together, with diagrams:** [architecture.md](architecture.md).
+- **How an exploit crosses between services:** [vulnerabilities/attack-paths.md](vulnerabilities/attack-paths.md).
 - **The weaknesses by family, and how to score a scanner:** [vulnerabilities/index.md](vulnerabilities/index.md).
 - **The weaknesses by service, each beside its counterpart:** [accounts](services/accounts.md) · [trading](services/trading.md) · [notifications](services/notifications.md) · [gateway](services/gateway.md).
 - **The objective and the safety warning:** the repository [README](../README.md) and [SECURITY.md](../SECURITY.md).

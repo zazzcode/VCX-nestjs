@@ -8,6 +8,8 @@
 - [Families](#families)
 - [Safe and vulnerable](#safe-and-vulnerable)
 - [How each scenario is documented](#how-each-scenario-is-documented)
+- [Attack paths across services](attack-paths.md)
+- [Demonstrating with Postman](../demonstrating-with-postman.md)
 - [The scenarios](#the-scenarios)
 - [Vulnerable dependencies](#vulnerable-dependencies)
 - [Scoring a scanner](#scoring-a-scanner)
@@ -83,6 +85,8 @@ One module per family under `docs/vulnerabilities/`, or — for a family too lon
 | Tests | `#<id>-tests` | The automated coverage of both directions, and the Postman request |
 
 Every reproduction is written only after it has been run. Every exploit uses a harmless marker and a loopback address. A counterpart's claim is scoped: this pattern defeats this flaw for identical input, never more.
+
+**To run a reproduction yourself** — start the lab, import the four collections, and drive one vulnerable operation beside its counterpart from end to end — follow [demonstrating-with-postman.md](../demonstrating-with-postman.md), the consolidated walkthrough for the per-scenario Postman requests named above. **For the weaknesses that cross from one service to another**, [attack-paths.md](attack-paths.md) traces the path with a sequence diagram.
 
 ## The scenarios
 
