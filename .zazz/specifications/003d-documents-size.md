@@ -136,7 +136,7 @@ Every file this deliverable changes, adds or removes is Markdown under `docs/` o
 | `02-decisions-and-rules.md` | 4, 5 | Decisions, agent implementation rules | 202 |
 | `03-criteria-and-tests.md` | 6, 7 | Acceptance criteria, test strategy | 142 |
 | `04-execution-sequence.md` | 8 | The TDD entry point and the execution sequence | 201 |
-| `05-completion-and-prompt.md` | 9, 10, 11, 12 | Definition of done, open questions, run log protocol, agent implementation prompt | 122 |
+| `05-completion-and-prompt.md` | 9, 10, 11, 12 | Definition of done, open questions, run log protocol, agent implementation prompt | 106 |
 | `06-change-log.md` | 13 | The implementation and review change log, whole | 64 |
 
 **Why.** Over one file per section: thirteen files for a 451-line document is harder to find than six, and sections 9 to 12 are six to sixteen lines each. Over two files: section 8 alone is 201 lines and sits with sections which double it. The change log is its own file, whole, as the handoff directs: it is the record a reviewer reads last and all at once.

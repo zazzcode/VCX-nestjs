@@ -80,7 +80,7 @@ One pull request.
 
 ### Strict scope constraint
 
-Every file this deliverable changes, adds or removes is under `apps/<service>/test/` (the six test files and the files they become), `apps/trading/src/seed/`, `scripts/`, `catalog/catalog.json` (its `test` values, by script), `docs/vulnerabilities/*.md` and `.zazz/project/scenario-catalog.md` (the paths of the test files which moved, by script: D-9), `.zazz/specifications/003e-code-file-size.md`, `.zazz/specifications/README.md`, `.zazz/architecture/repository-layout.md`, `AGENTS.md` (one row of its commands table), `package.json` (one script), `.githooks/pre-push` (one line), `.github/workflows/ci.yml` (one step) — or, never committed, a script or a record under `.zazz/ephemeral/` of the worktree. Anything else stops the work. **This widens a sub-agent's own directories for this deliverable alone**, as the cleanup's specification did for its own.
+Every file this deliverable changes, adds or removes is under `apps/<service>/test/` (the six test files and the files they become), `apps/trading/src/seed/`, `scripts/`, `catalog/catalog.json` (its `test` values, and its `e2e` values, by script), `tests/e2e/` (one end-to-end file the line, split by script: see change log 2026-11-29), `docs/vulnerabilities/*.md` and `.zazz/project/scenario-catalog.md` (the paths of the test files which moved, by script: D-9), `.zazz/specifications/003e-code-file-size.md`, `.zazz/specifications/README.md`, `.zazz/architecture/repository-layout.md`, `AGENTS.md` (one row of its commands table), `package.json` (one script), `.githooks/pre-push` (one line), `.github/workflows/ci.yml` (one step) — or, never committed, a script or a record under `.zazz/ephemeral/` of the worktree. Anything else stops the work. **This widens a sub-agent's own directories for this deliverable alone**, as the cleanup's specification did for its own.
 
 ### In scope
 
@@ -295,7 +295,9 @@ The Verifier Agents: after the gate, two `service-reviewer`s, one per axis of `p
 
 ## 13. Implementation and review changes
 
-No changes recorded.
+**2026-11-29 — a thirteenth file over the line, from `tests/e2e/`, added to scope.** This specification was drafted on 2026-11-28 and named twelve files over the line. PR #16 (the end-to-end scenarios) was merged to `main` afterwards and `tests/e2e/scenarios-accounts-sessions.e2e-spec.ts` came in at 445 lines — over the line. AC1 (`pnpm size:check` exits 0, no code file 400 lines or more) cannot pass while it stands, so the file is split, by family, the way its service-level counterparts were (D-2): `scenarios-accounts-auth.e2e-spec.ts` (AUTH-001 to 005, INFO-001, GQL-005) and `scenarios-accounts-legacy.e2e-spec.ts` (CRYPTO-001 to 003, COOKIE-001, COOKIE-002, DESER-001). Every test moves whole, its full name unchanged. The `e2e` value of the 13 entries which named the old file (added to the catalogue by PR #17) is rewritten by script to the file which holds the scenario's end-to-end test now; `pnpm scenario:check` passes; the three snapshots and the lockfile are untouched. `tests/e2e/` is added to the strict scope of section 3 for this one file and its `e2e` catalogue values.
+
+**2026-11-29 — three fixes deferred from PR #12 (the documents round), carried here.** The documents deliverable's review left three small corrections that touch files this deliverable already owns or is permitted (`catalog/`, `docs/`, `.zazz/specifications/`): (a) the `documentation` property of `catalog/catalog.schema.json` is given a `description`, as every other property has; (b) the four mislabelled links of the Families table in `docs/vulnerabilities/index.md` (the ACCESS, SQL, LOGIC and GQL rows pointed their link text at a single page such as `access.md` where the row is a folder) are pointed at the folders they name; (c) `.zazz/specifications/003d-documents-size.md` line 139 corrects a stale count (`122` to `106`). None touches a vulnerable operation, a test or a snapshot.
 
 ---
 
