@@ -107,6 +107,7 @@ Every file modification lives under `docs/` plus this specification under `.zazz
 | `docs/setup-and-testing.md` | Modified | One pointer from the Postman section to the consolidated walkthrough |
 | `docs/vulnerabilities/index.md` | Modified | One pointer, from the Postman reproduction convention, to the walkthrough; one row for `attack-paths.md` |
 | `.zazz/specifications/README.md` | Modified | One index row for this specification |
+| `docs/vulnerabilities/ssrf.md` | Modified | One route: the gateway serves GraphQL at `/graphql`, where this write-up said `/api/v1/graphql` — the error the two new pages had copied (§12, 2026-12-01) |
 
 ### Out of scope
 
@@ -268,7 +269,7 @@ Shared run log: `.zazz/ephemeral/006-user-docs-run-log.md` in the worktree, untr
 
 ## 12. Implementation and review changes
 
-No changes recorded. Delete this line when adding the first change-log entry.
+- 2026-12-01 — **The review's two findings, closed by the Lead Agent.** The sequence diagrams and the walkthrough named the gateway's GraphQL route `/api/v1/graphql`; the gateway serves `/graphql`, and the pages say so now. The vulnerable path drew a sibling answering `200` with the marker `zazzles-lab-marker`; that body is the stand-in listener's, in the reproduction of `ssrf.md`. The path is now the one the whole-lab test sends — a real sibling's own `404`, read back — and §5 of the walkthrough shows it with both counterparts beside it, from a run of 2026-12-01 on the port set 4600 to 4612, the lab stopped cleanly (exit 0, no listener left). The scope gains `docs/vulnerabilities/ssrf.md`, where the wrong route was written first.
 
 ---
 

@@ -84,7 +84,7 @@ The internal endpoint answered, and its body — the marker `zazzles-lab-marker`
 observed the POST arrive. In Postman: the request `SSRF-001: a webhook posted
 inside the lab` in the notifications collection, with `url` pointed at an
 address the allowlist does not name. In Burp: send the same GraphQL mutation
-to the gateway's `/api/v1/graphql` from Repeater and read `responseBody` in
+to the gateway's `/graphql` from Repeater and read `responseBody` in
 the answer.
 
 <a id="ssrf-001-safe"></a>

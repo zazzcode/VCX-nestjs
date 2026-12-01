@@ -43,7 +43,7 @@ The steps are defined in the [implementation plan](../project/implementation-pla
 | [`003d-documents-size.md`](003d-documents-size.md) | 3d — Documents under 400 lines: a folder with an index for the seven long ones, a table of contents for every other long document | `phase-3d-documents-size` | Built on 2026-11-28, in [pull request 12](https://github.com/zazzcode/vuln-nestjs/pull/12) as a draft |
 | `004-dependencies.md` | 4 — The dependency pins | `phase-4-dependencies` | Planned |
 | `005-release.md` | 5 — Verification and release | `phase-5-release` | Planned |
-| [`006-user-docs.md`](006-user-docs.md) | The user-facing diagrams and the consolidated Postman walkthrough, beside the documentation pass | `phase-6b-user-docs` | In implementation since 2026-11-29 |
+| [`006-user-docs.md`](006-user-docs.md) | The user-facing diagrams and the consolidated Postman walkthrough, beside the documentation pass | `phase-6b-user-docs` | Built on 2026-12-01, in [pull request 19](https://github.com/zazzcode/vuln-nestjs/pull/19) as a draft |
 
 The specifications up to `003b-cleanup.md` name the workspace packages as they were until [pull request 11](https://github.com/zazzcode/vuln-nestjs/pull/11): `@zazzles/exchange-*`, since `@vcx/*`.
 

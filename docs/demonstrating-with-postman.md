@@ -88,22 +88,41 @@ It sends **19 requests**, each with its assertions, and exits `0` when they all 
 
 ## 5. Drive one vulnerable operation and its counterpart
 
-The point of the lab is the pair: a vulnerable operation and a protected counterpart that takes the **identical** input and keeps it inert. [SSRF-001](vulnerabilities/ssrf.md#ssrf-001) is a clear one — and it crosses services, so it is also the worked example in [attack-paths.md](vulnerabilities/attack-paths.md).
+The point of the lab is the pair: a vulnerable operation and a protected counterpart that takes the **identical** input and keeps it inert. [SSRF-001](vulnerabilities/ssrf.md#ssrf-001) is a clear one — and it crosses services, so it is also the worked example in [attack-paths.md](vulnerabilities/attack-paths.md). The run below is from 2026-12-01, on the port set of the sections above (on the default ports the gateway is `3000` and `trading`'s relay `3202`), with a session of Alice's in `$A` and one of the administrator's in `$B`, each taken as section 3 describes.
 
-**The vulnerable operation** — `testWebhook(url)` on `notifications` POSTs to any URL with no guard, so a caller can make the service reach an address inside the lab and read the answer back. In the notifications collection it is the request **`SSRF-001: a webhook posted inside the lab`**, with **`SSRF-001: the internal answer read back from the record`** reading the response. Pointed at an internal address the allowlist does not name, with Alice's token (run 2026-11-27, [ssrf.md § exploit lab](vulnerabilities/ssrf.md#ssrf-001-exploit)):
+**The vulnerable operation** — `testWebhook(url)` on `notifications` POSTs to any URL with no guard, so a caller can make the service reach an address inside the lab and read the answer back. In the notifications collection it is the request **`SSRF-001: a webhook posted inside the lab`**, with **`SSRF-001: the internal answer read back from the record`** reading the response. Here the URL is `trading`'s relay, an internal address no allowlist names, and the mutation goes to the gateway, which relays it to `notifications`:
 
 ```console
-$ curl -s http://127.0.0.1:3103/graphql -H 'content-type: application/json' -H "authorization: Bearer $A" \
-    -d '{"query":"mutation($url: String!) { testWebhook(url: $url) { status attempts } }",
-         "variables":{"url":"http://127.0.0.1:4310/internal/health"}}'
-{"data":{"testWebhook":{"status":"DELIVERED","attempts":1}}}
+$ curl -s http://127.0.0.1:4600/graphql -H 'content-type: application/json' -H "authorization: Bearer $A" -d '{"query":"mutation($url: String!) { testWebhook(url: $url) { url status attempts lastError } }","variables":{"url":"http://127.0.0.1:4612/internal/health"}}'
+{"data":{"testWebhook":{"url":"http://127.0.0.1:4612/internal/health","status":"FAILED","attempts":1,"lastError":"the receiver answered 404"}}}
+
+$ curl -s http://127.0.0.1:4600/api/v1/deliveries -H "authorization: Bearer $A"
+[{"id":1,"alertId":null,"userId":"u-alice","url":"http://127.0.0.1:4612/internal/health","status":"FAILED","attempts":1,"lastError":"the receiver answered 404","responseBody":"{\"message\":\"Cannot POST /internal/health\",\"error\":\"Not Found\",\"statusCode\":404}","createdAt":"2026-12-01T23:19:33.000Z","deliveredAt":null}]
 ```
 
-The delivery record carries the internal endpoint's own answer — including the marker `zazzles-lab-marker` — back to the caller. In Burp, send the same mutation to the gateway's `/api/v1/graphql` from Repeater and read `responseBody`.
+`notifications` posted to `trading`, a service it does not know, from inside the machine — and `trading`'s own answer came back to the caller in the delivery record. The route answers `GET` only, so the answer is its `404`: the gain is that an internal endpoint was addressed at all and its answer read. Pointed at a one-line stand-in listener instead of a real sibling, the same mutation comes back `DELIVERED` with the listener's body, which carries the marker `zazzles-lab-marker`: that reproduction, against the service alone, is in [ssrf.md § exploit lab](vulnerabilities/ssrf.md#ssrf-001-exploit) (run 2026-11-27). In Postman the request named above sends the same mutation; in Burp, send it to the gateway's `/graphql` from Repeater.
 
-**The counterpart** — `setWebhookUrl(url)` takes the same URL and runs the outbound guard **before** any connection. As [ssrf.md § vulnerable and protected](vulnerabilities/ssrf.md#ssrf-001-safe) records it, the operation answers `BAD_USER_INPUT` with the message `refused: the origin … is not on the webhook allowlist`, nothing is saved, and `User.webhookUrl` still reads its seeded value. Send the same mutation body with `setWebhookUrl` in place of `testWebhook` to see it.
+**The counterpart** — `setWebhookUrl(url)` takes the same URL and runs the outbound guard **before** any connection. The same call with `setWebhookUrl` in place of `testWebhook`, then the caller's stored webhook read back:
 
-Same input, opposite outcome. **Scoped claim:** the counterpart defeats this flaw for this URL because the allowlist comparison happens before any socket opens — not a claim that every allowed origin is safe to fetch. The counterpart is what a scanner must leave alone; a CWE-918 report against it is a false positive. The second counterpart, `registerWebhook` then `evaluateAlerts`, saves the string and refuses it at delivery time instead — the full table is in [ssrf.md § vulnerable and protected](vulnerabilities/ssrf.md#ssrf-001-safe).
+```console
+$ curl -s http://127.0.0.1:4600/graphql -H 'content-type: application/json' -H "authorization: Bearer $A" -d '{"query":"mutation($url: String!) { setWebhookUrl(url: $url) { webhookUrl } }","variables":{"url":"http://127.0.0.1:4612/internal/health"}}'
+{"errors":[{"message":"refused: the origin http://127.0.0.1:4612 is not on the webhook allowlist","path":["setWebhookUrl"],"extensions":{"code":"BAD_USER_INPUT","stacktrace":["… the stack trace every error of the lab carries, elided here (GQL-004) …"]}}]}
+
+$ curl -s http://127.0.0.1:4600/graphql -H 'content-type: application/json' -H "authorization: Bearer $A" -d '{"query":"{ me { webhookUrl } }"}'
+{"data":{"me":{"webhookUrl":"http://127.0.0.1:4010/webhook/alice"}}}
+```
+
+**The second counterpart** — `registerWebhook(url)` saves the string as given; the guard refuses it when a delivery is made, here by the administrator's `evaluateAlerts`:
+
+```console
+$ curl -s http://127.0.0.1:4600/graphql -H 'content-type: application/json' -H "authorization: Bearer $A" -d '{"query":"mutation($url: String!) { registerWebhook(url: $url) { webhookUrl } }","variables":{"url":"http://127.0.0.1:4612/internal/health"}}'
+{"data":{"registerWebhook":{"webhookUrl":"http://127.0.0.1:4612/internal/health"}}}
+
+$ curl -s http://127.0.0.1:4600/graphql -H 'content-type: application/json' -H "authorization: Bearer $B" -d '{"query":"mutation($prices: [PriceInput!]!) { evaluateAlerts(prices: $prices) { url status lastError } }","variables":{"prices":[{"symbol":"BTC-USD","price":"71000.00"}]}}'
+{"data":{"evaluateAlerts":[{"url":"http://127.0.0.1:4612/internal/health","status":"FAILED","lastError":"refused: the origin http://127.0.0.1:4612 is not on the webhook allowlist"}]}}
+```
+
+Same URL, opposite outcome: where `testWebhook` reached `trading`, `setWebhookUrl` answered `BAD_USER_INPUT` and left Alice's webhook at its seeded value, and the delivery of `registerWebhook`'s URL was refused before any request left the service. **Scoped claim:** the counterpart defeats this flaw for this URL because the allowlist comparison happens before any socket opens — not a claim that every allowed origin is safe to fetch. The counterpart is what a scanner must leave alone; a CWE-918 report against it is a false positive. The full table is in [ssrf.md § vulnerable and protected](vulnerabilities/ssrf.md#ssrf-001-safe).
 
 The same pattern drives every scenario: find its request in the service's collection by the scenario ID, send it, and read the per-scenario write-up under [vulnerabilities/](vulnerabilities/index.md) for the counterpart and why it holds.
 
