@@ -87,6 +87,7 @@
           "minLength": 1
         },
         "documentation": {
+          "description": "The write-up of the scenario under docs/vulnerabilities/: a family page, or a per-scenario page in the family's folder.",
           "type": "string",
           "pattern": "^docs/vulnerabilities/([a-z0-9-]+|[a-z0-9-]+/[A-Z]+-[0-9]{3})\\.md$"
         },

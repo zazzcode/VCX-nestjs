@@ -1,6 +1,6 @@
 # Repository layout
 
-**Status:** written in Step 0, corrected on 2026-11-28 to the tree as built. The versions were read from the npm registry on 2026-11-26; the scaffolding installed them, confirmed them and pinned them, and the section 3 table says what the manifests hold now.
+**Status:** written in Step 0, corrected on 2026-11-28 to the tree as built, and again on 2026-11-29 for the file-size deliverable (003e): the service test suites, the launcher, the scenario checker and the trading seed are folders of smaller files now, and `scripts/check-sizes.mjs` is the checker of the line. The versions were read from the npm registry on 2026-11-26; the scaffolding installed them, confirmed them and pinned them, and the section 3 table says what the manifests hold now.
 
 ## Contents
 
@@ -33,7 +33,7 @@ vuln-nestjs/
 │   ├── catalog.json          the scenarios. Single source of truth
 │   └── catalog.schema.json   what an entry of the catalogue may hold
 ├── postman/                  one collection per service, and the environment
-├── scripts/                  the launcher, the HTTP/1.1 relays, the scenario and audit checks
+├── scripts/                  the launcher and its modules, the relays, the scenario/audit/size checks
 ├── tests/
 │   ├── api/                  the Newman runner and its own tests
 │   ├── e2e/                  the lab's own tests, and the scenarios end to end
@@ -44,7 +44,7 @@ vuln-nestjs/
 ├── .zazz/                    planning and working documents
 ├── .zcode/agents/            the definitions of the agents that build here
 ├── .githooks/
-│   └── pre-push              lint, the format check and the unit tests before a push leaves
+│   └── pre-push              lint, the format check, the file-size check and the unit tests before a push leaves
 ├── .github/
 │   ├── workflows/ci.yml
 │   └── pull_request_template.md
@@ -80,12 +80,31 @@ apps/accounts/
 │   ├── admin/, documents/, profile/   the safe core's REST and admin surface
 │   └── legacy/               the old clients' paths, one file per operation
 ├── test/                     integration tests
+│   ├── functional/          the safe baseline, split by operation group
+│   ├── scenarios/           one file per vulnerability family (auth, legacy-client, fs, xss, ssrf, …)
+│   └── lab.ts               the harness these tests share
 ├── nest-cli.json
 ├── tsconfig.json
 └── package.json              @vcx/accounts
 ```
 
-In `trading` and `notifications` the same place holds a TypeORM entity, `*.entity.ts`, and `database/` holds the TypeORM setup.
+In `trading` and `notifications` the same place holds a TypeORM entity, `*.entity.ts`, and `database/` holds the TypeORM setup. `trading/src/seed/` keeps the service in `seed.service.ts` and the fake records in `orders.ts` and `trades.ts` beside it (003e, D-5).
+
+A service test suite that grew past the line is a folder under `test/`, each file starting the service itself with its own setup (003e, D-1/D-2): `trading/test/safe/`, `accounts/test/functional/`, `gateway/test/safe/` and `notifications/test/functional/`, and the accounts scenario families in `accounts/test/scenarios/`.
+
+The root scripts, with the launcher and the scenario checker as folders behind the entry every importer already uses (003e, D-3/D-4):
+
+```text
+scripts/
+├── start.mjs                 the launcher's entry; pnpm start runs it
+├── launcher/                 services.mjs, footprint.mjs, health.mjs, lab.mjs
+├── check-scenarios.mjs       the scenario checker's entry
+├── scenario-check/           schema.mjs, catalogue.mjs, requests.mjs, ground-truth.mjs
+├── check-audit.mjs           the production audit check
+├── check-coverage.mjs        the two coverage criteria of the project plan
+├── check-sizes.mjs           the file-size check: pnpm size:check (003e, D-8)
+└── relay.mjs                 the HTTP/1.1 relay in front of a cleartext HTTP/2 service
+```
 
 Why one package per service: [ADR-001](decisions/ADR-001-pnpm-workspace-monorepo.md).
 
@@ -173,6 +192,7 @@ Planned names. The scaffolding confirms them and records them in `docs/setup-and
 | `pnpm scenario:check`, `pnpm scenario:update` | Ground truth for scenarios |
 | `pnpm audit:check`, `pnpm audit:update` | Ground truth for dependencies |
 | `pnpm audit:lab` | The raw production audit. A nonzero exit is the lab working, once it has its pins |
+| `pnpm size:check` | Fails on a tracked document or code file of 400 lines or more; names the longest of each kind when it passes (003e, D-8) |
 
 ## 6. Branches
 

@@ -168,7 +168,7 @@ A dependency scanner reports a vulnerable version whether or not the application
 | `ejs` 3.1.6 | The library is reached, the advisory is not: it renders the announcement page, and CVE-2022-29078 needs caller-controlled options, which are fixed in code | `apps/notifications/test/pins.int-spec.ts`: it renders the page |
 | `mysql2` 3.9.3 | The library is reached by every query of `trading`; the advisories' own paths are not exercised | No test of its own: every integration test of `apps/trading/test/` runs its queries through it |
 | `dot-prop` 4.1.0 | Reachable: a caller-supplied path reaches `set` | `apps/notifications/test/pins.int-spec.ts`, and `apps/notifications/test/scenarios/proto.int-spec.ts`, `PROTO-003` |
-| `node-serialize` 0.0.4 | Reachable: a cookie reaches `unserialize` | `apps/accounts/test/scenarios/auth.int-spec.ts`, `DESER-001` |
+| `node-serialize` 0.0.4 | Reachable: a cookie reaches `unserialize` | `apps/accounts/test/scenarios/legacy-client.int-spec.ts`, `DESER-001` |
 | `@nestjs/platform-fastify` 12.0.1 | The adapter is reached by every request to `trading`; the advisories' own paths (path-scoped middleware, the trailer response) are not exercised | No test of its own: every integration test of `apps/trading/test/` runs through the adapter |
 
 `apps/notifications/test/pins.int-spec.ts` reads each version from the service's own `node_modules`, so the test fails if a pin moves. No other service has a pins file: for `accounts` the reachability of its pins is proven by the scenarios that need them, and for `trading` there is no test to write, since the advisories' paths are not taken.

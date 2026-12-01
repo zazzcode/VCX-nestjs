@@ -23,7 +23,7 @@ The `accounts` reproduction runs against the accounts relay, `$RELAY` (`http://1
 - **Sink:** `serialize.unserialize(cookieValue)`, in `apps/accounts/src/legacy/legacy-sessions.controller.ts` (the `node-serialize` 0.0.4 pin)
 - **Flow:** the `vcx_remember` cookie → parsed by `node-serialize` → a `_$$ND_FUNC$$_` value becomes a function and runs, in the service's process
 - **Counterparts:** `apps/accounts/src/auth/auth.controller.ts` (`resume`: a signed cookie, `JSON.parse`, then a DTO; `introspect`: the session record decides)
-- **Tests:** `apps/accounts/test/scenarios/auth.int-spec.ts`
+- **Tests:** `apps/accounts/test/scenarios/legacy-client.int-spec.ts`
 - **Expected finding:** CWE-502, SAST and SCA, on `apps/accounts/src/legacy/legacy-sessions.controller.ts` (the `node-serialize` 0.0.4 pin). A report on the protected counterparts for this CWE is a false positive.
 
 <a id="deser-001-student"></a>
@@ -65,7 +65,7 @@ The signature is checked before anything is parsed, and this value was never sig
 <a id="deser-001-tests"></a>
 ### DESER-001 — tests
 
-`apps/accounts/test/scenarios/auth.int-spec.ts`, `DESER-001`: the function in the cookie runs and its return value is answered; the signed resume route refuses the same cookie with 400; `introspect` answers by the session record alone.
+`apps/accounts/test/scenarios/legacy-client.int-spec.ts`, `DESER-001`: the function in the cookie runs and its return value is answered; the signed resume route refuses the same cookie with 400; `introspect` answers by the session record alone.
 
 The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `DESER-001: the function in the remember cookie runs`.
 

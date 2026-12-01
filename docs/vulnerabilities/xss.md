@@ -117,7 +117,7 @@ The collection `postman/notifications/vuln-nestjs.notifications.postman_collecti
 - **Sink:** The stored bytes served inline with the content type the record carries, in `apps/accounts/src/legacy/legacy-documents.controller.ts`
 - **Flow:** the FS-003 upload (`marker.html`, `text/html`) → served inline as `text/html` → the script runs on the service's origin in the administrator's browser
 - **Counterparts:** `apps/accounts/src/documents/documents.controller.ts` (`:id/view`: an attachment with `nosniff`; `:id/image`: images only)
-- **Tests:** `apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts`
+- **Tests:** `apps/accounts/test/scenarios/xss.int-spec.ts`
 - **Expected finding:** CWE-79, SAST, on `apps/accounts/src/legacy/legacy-documents.controller.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="xss-002-student"></a>
@@ -162,7 +162,7 @@ $ curl -s -o /dev/null -w '%{http_code}\n' $RELAY/internal/documents/<id>/image 
 <a id="xss-002-tests"></a>
 ### XSS-002 — tests
 
-`apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts`, `XSS-002`: the view route answers `text/html` inline with the marker; by id the same document is an attachment with `nosniff`, and the image route refuses it.
+`apps/accounts/test/scenarios/xss.int-spec.ts`, `XSS-002`: the view route answers `text/html` inline with the marker; by id the same document is an attachment with `nosniff`, and the image route refuses it.
 
 The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `XSS-002: the stored upload served inline as text/html`.
 
@@ -271,7 +271,7 @@ why each was refused.
 - **Sink:** Stored display names concatenated into HTML unescaped, in `apps/accounts/src/legacy/admin-html.controller.ts`
 - **Flow:** a display name carrying `<script>` is stored (the raw-body profile route accepts it) → the console's page renders it as markup
 - **Counterparts:** `apps/accounts/src/admin/admin.controller.ts` (`GET /internal/admin/users`: JSON with `nosniff`; `GET /internal/admin/directory`: a fixed template, escaped, CSP)
-- **Tests:** `apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts`
+- **Tests:** `apps/accounts/test/scenarios/xss.int-spec.ts`
 - **Expected finding:** CWE-79, SAST, on `apps/accounts/src/legacy/admin-html.controller.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="xss-004-student"></a>
@@ -315,6 +315,6 @@ And the directory page's CSP allows nothing: `default-src 'none'; style-src 'non
 <a id="xss-004-tests"></a>
 ### XSS-004 — tests
 
-`apps/accounts/test/scenarios/fs-xss-ssrf.int-spec.ts`, `XSS-004`: the stored script renders raw on the page; the JSON route carries it as data with `nosniff`; the directory escapes it and its CSP allows nothing (the lab reset restores the name afterwards).
+`apps/accounts/test/scenarios/xss.int-spec.ts`, `XSS-004`: the stored script renders raw on the page; the JSON route carries it as data with `nosniff`; the directory escapes it and its CSP allows nothing (the lab reset restores the name afterwards).
 
 The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries four requests: `XSS-004: a stored display name rendered unescaped`, `XSS-004: the console page renders it`, `XSS-004: the directory page escapes it` and `XSS-004: the store back as it was`.

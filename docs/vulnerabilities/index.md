@@ -34,8 +34,8 @@ One deliberate weakness. Each has:
 | --- | --- | --- | --- | --- | --- |
 | `AUTH` | Authentication and sessions | 5 | A02, A07 | API2 | [auth.md](auth.md) |
 | `CRYPTO` | Weak hashing, weak randomness, hard-coded secrets | 3 | A02 | — | [crypto.md](crypto.md) |
-| `ACCESS` | Authorization: object, function and property level; trusted headers | 10 | A01 | API1, API3, API5, API10 | [access.md](access/README.md) |
-| `SQL` | SQL injection: template literals taken for prepared statements | 7 | A03 | API3 | [sql.md](sql/README.md) |
+| `ACCESS` | Authorization: object, function and property level; trusted headers | 10 | A01 | API1, API3, API5, API10 | [access/README.md](access/README.md) |
+| `SQL` | SQL injection: template literals taken for prepared statements | 7 | A03 | API3 | [sql/README.md](sql/README.md) |
 | `MONGO` | NoSQL operator injection | 6 | A03 | API3 | [mongo.md](mongo.md) |
 | `PROTO` | Prototype pollution | 3 | A08 | — | [proto.md](proto.md) |
 | `XSS` | Stored and reflected cross-site scripting | 4 | A03 | — | [xss.md](xss.md) |
@@ -43,8 +43,8 @@ One deliberate weakness. Each has:
 | `SSRF` | Server-side request forgery | 3 | A10 | API7 | [ssrf.md](ssrf.md) |
 | `OS` | Command and argument injection | 2 | A03 | — | [os.md](os.md) |
 | `DESER` | Unsafe deserialization, `eval`, template injection | 3 | A03, A08 | — | [deser.md](deser.md) |
-| `LOGIC` | Business logic: negative amounts, races, precision | 5 | A04 | API6 | [logic.md](logic/README.md) |
-| `GQL` | GraphQL itself | 7 | A01, A05, A07 | API1, API3, API4, API6, API8, API9 | [gql.md](gql/README.md) |
+| `LOGIC` | Business logic: negative amounts, races, precision | 5 | A04 | API6 | [logic/README.md](logic/README.md) |
+| `GQL` | GraphQL itself | 7 | A01, A05, A07 | API1, API3, API4, API6, API8, API9 | [gql/README.md](gql/README.md) |
 | `CONFIG` | Security misconfiguration | 4 | A05 | API8, API9 | [config.md](config.md) |
 | `COOKIE` | Cookie attributes and CSRF | 3 | A05 | — | [cookie.md](cookie.md) |
 | `REDIR` | Open redirect | 1 | A01 | — | [redir.md](redir.md) |
