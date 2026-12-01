@@ -41,6 +41,7 @@ The steps are defined in the [implementation plan](../project/implementation-pla
 | `003b-cleanup.md` | The cleanup after Step 2: dependencies nothing imports, the contracts' counts, SC10's lint rule | `phase-2-cleanup` | In implementation since 2026-11-28 |
 | `003c-package-scope.md` | The package scope: the ten workspace packages are `@vcx/*`, the lab's own name | `phase-3c-package-scope` | In implementation since 2026-11-28, [pull request 11](https://github.com/zazzcode/vuln-nestjs/pull/11) |
 | [`003d-documents-size.md`](003d-documents-size.md) | 3d — Documents under 400 lines: a folder with an index for the seven long ones, a table of contents for every other long document | `phase-3d-documents-size` | Built on 2026-11-28, in [pull request 12](https://github.com/zazzcode/vuln-nestjs/pull/12) as a draft |
+| [`003e-code-file-size.md`](003e-code-file-size.md) | The code files under 400 lines: the long files split by what they hold, and the check which keeps it so | `phase-3e-code-file-size-build` | Built on 2026-11-29, in [pull request 15](https://github.com/zazzcode/vuln-nestjs/pull/15) as a draft |
 | `004-dependencies.md` | 4 — The dependency pins | `phase-4-dependencies` | Planned |
 | `005-release.md` | 5 — Verification and release | `phase-5-release` | Planned |
 

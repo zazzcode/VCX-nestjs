@@ -21,7 +21,7 @@ The `accounts` reproductions run against the accounts relay, `$RELAY` (`http://1
 - **Sink:** `set-cookie` with the access token and no `HttpOnly`, in `apps/accounts/src/legacy/legacy-sessions.controller.ts`
 - **Flow:** sign-in → the token itself is the cookie's value, readable by any script on the page
 - **Counterparts:** `apps/accounts/src/auth/auth.controller.ts` (`typed` sets `HttpOnly`, `SameSite=Strict`; `signed` sets a signed, `HttpOnly`, `SameSite=Lax` cookie)
-- **Tests:** `apps/accounts/test/scenarios/auth.int-spec.ts`
+- **Tests:** `apps/accounts/test/scenarios/legacy-client.int-spec.ts`
 - **Expected finding:** CWE-1004, SAST, on `apps/accounts/src/legacy/legacy-sessions.controller.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="cookie-001-student"></a>
@@ -59,7 +59,7 @@ set-cookie: vcx_session=eyJ….KeqP3N+…; Path=/; HttpOnly; SameSite=Lax (signe
 <a id="cookie-001-tests"></a>
 ### COOKIE-001 — tests
 
-`apps/accounts/test/scenarios/auth.int-spec.ts`, `COOKIE-001`: the token route's cookie has no `HttpOnly`; both counterparts set it, with `SameSite` set too.
+`apps/accounts/test/scenarios/legacy-client.int-spec.ts`, `COOKIE-001`: the token route's cookie has no `HttpOnly`; both counterparts set it, with `SameSite` set too.
 
 The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `COOKIE-001: the token cookie has no HttpOnly`.
 
@@ -74,7 +74,7 @@ The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` c
 - **Sink:** `max-age` 30 days and no `SameSite`, in `apps/accounts/src/legacy/legacy-sessions.controller.ts`
 - **Flow:** the "remember me" sign-in sets a month-long cookie any site's request carries
 - **Counterparts:** `apps/accounts/src/auth/auth.controller.ts` (`typed`: `SameSite=Strict`, a session cookie; `signed`: `SameSite=Lax`)
-- **Tests:** `apps/accounts/test/scenarios/auth.int-spec.ts`
+- **Tests:** `apps/accounts/test/scenarios/legacy-client.int-spec.ts`
 - **Expected finding:** CWE-1275, SAST, on `apps/accounts/src/legacy/legacy-sessions.controller.ts`. A report on the protected counterparts for this CWE is a false positive.
 
 <a id="cookie-002-student"></a>
@@ -107,7 +107,7 @@ set-cookie: vcx_session=eyJhbGciOiJIUzI1NiIs…; Max-Age=2592000; Path=/
 <a id="cookie-002-tests"></a>
 ### COOKIE-002 — tests
 
-`apps/accounts/test/scenarios/auth.int-spec.ts`, `COOKIE-002`: the remember cookie matches `max-age=2592000` and carries no `SameSite`; both counterparts set `SameSite`.
+`apps/accounts/test/scenarios/legacy-client.int-spec.ts`, `COOKIE-002`: the remember cookie matches `max-age=2592000` and carries no `SameSite`; both counterparts set `SameSite`.
 
 The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `COOKIE-002: the remember cookie is thirty days with no SameSite`.
 
