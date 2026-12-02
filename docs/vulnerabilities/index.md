@@ -58,7 +58,17 @@ One deliberate weakness. Each has:
 
 ## Safe and vulnerable
 
-Every vulnerable operation has its protected counterpart, and the lab keeps about one and a half safe operations for every vulnerable one ([ADR-013](../../.zazz/architecture/decisions/ADR-013-counterpart-and-one-and-a-half-safe-per-vulnerable.md)). That ratio counts operations, and the catalogue registers counterpart files, not operations, so the count of safe operations is each service's to report and is not made here. What the catalogue verifies:
+Every vulnerable operation has its protected counterpart, and the lab keeps about one and a half safe operations for every vulnerable one ([ADR-013](../../.zazz/architecture/decisions/ADR-013-counterpart-and-one-and-a-half-safe-per-vulnerable.md)). That ratio counts operations, and the catalogue registers counterpart files, not operations, so the count of operations is each service specification's to record. The four, as built on 2026-12-01, in one place:
+
+| Service | Scenarios | Vulnerable operations | Safe operations built |
+| --- | --- | --- | --- |
+| `accounts` | 33 | 28 | 42: 40 protected counterparts and 2 others |
+| `trading` | 21 | 20 | 31: 29 protected counterparts and 2 others |
+| `notifications` | 10 | 9 | 22: 16 protected counterparts and 6 others |
+| `gateway` | 13 | 8 endpoints, and 5 settings with a hardened value instead of a counterpart | 14: 12 protected counterparts and 2 others |
+| The lab | 77 | 65 | 109, and the 5 hardened settings: 1.68 safe operations for every vulnerable operation |
+
+The gateway's pass-through routes are counted in the three service specifications. What the catalogue verifies:
 
 | Service | Scenarios | With a counterpart registered | Counterpart files registered |
 | --- | --- | --- | --- |
