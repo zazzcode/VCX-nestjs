@@ -84,7 +84,7 @@ One command runs all four collections under Newman against a fresh lab, with tha
 pnpm test:api
 ```
 
-It sends **19 requests**, each with its assertions, and exits `0` when they all hold ([setup-and-testing.md §6](setup-and-testing.md#6-run-the-tests)). This is the drift-free way to exercise every scenario's request: the same collection files Postman imports, read by Newman. To run one collection on its own against a lab you already started, point Newman at that file with the environment; the single-request example in [setup-and-testing.md §6, "Under Newman"](setup-and-testing.md#under-newman) shows the shape and the token variables a run supplies.
+It sends **every request the four collections hold — 152 when this was counted, on 2026-12-01** — and exits `0` when each goes through and every assertion in the collections holds ([setup-and-testing.md §6](setup-and-testing.md#6-run-the-tests)). This is the drift-free way to exercise every scenario's request: the same collection files Postman imports, read by Newman. To run one collection on its own against a lab you already started, point Newman at that file with the environment; the single-request example in [setup-and-testing.md §6, "Under Newman"](setup-and-testing.md#under-newman) shows the shape and the token variables a run supplies.
 
 ## 5. Drive one vulnerable operation and its counterpart
 

@@ -270,6 +270,7 @@ Shared run log: `.zazz/ephemeral/006-user-docs-run-log.md` in the worktree, untr
 ## 12. Implementation and review changes
 
 - 2026-12-01 — **The review's two findings, closed by the Lead Agent.** The sequence diagrams and the walkthrough named the gateway's GraphQL route `/api/v1/graphql`; the gateway serves `/graphql`, and the pages say so now. The vulnerable path drew a sibling answering `200` with the marker `zazzles-lab-marker`; that body is the stand-in listener's, in the reproduction of `ssrf.md`. The path is now the one the whole-lab test sends — a real sibling's own `404`, read back — and §5 of the walkthrough shows it with both counterparts beside it, from a run of 2026-12-01 on the port set 4600 to 4612, the lab stopped cleanly (exit 0, no listener left). The scope gains `docs/vulnerabilities/ssrf.md`, where the wrong route was written first.
+- 2026-12-01 — **One count corrected, found by the release's verification from a clean clone.** The walkthrough said `pnpm test:api` sends 19 requests, a figure cited from `setup-and-testing.md` that dated from the scaffolding. The four collections hold 152 requests (31 in the gateway's, 59 in `accounts`', 32 in `trading`'s, 30 in `notifications`'), and the runner asserts that every one of them is sent. The walkthrough says so now; the release pull request corrects the page the figure came from.
 
 ---
 
