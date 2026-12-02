@@ -161,6 +161,8 @@ Import `postman/local.postman_environment.json` and the four collections under `
 
 This was not done in the Postman application here. The files are in Collection format v2.1, the format Postman imports, and `pnpm test:api` has Newman read the same files.
 
+For a step-by-step walkthrough that goes from here to driving one vulnerable operation beside its protected counterpart, see [demonstrating-with-postman.md](demonstrating-with-postman.md).
+
 ### Under Newman
 
 ```sh
