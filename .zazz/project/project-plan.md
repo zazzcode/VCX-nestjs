@@ -65,7 +65,7 @@ The existing [vuln-nextjs](https://github.com/zazzcode/vuln-nextjs) lab covers N
 | SC2 | Every active scenario has an ID, a catalogue entry, documentation with a verified reproduction, a test proving the exploit, and — where meaningful — a counterpart asserted inert for the identical payload | `pnpm scenario:check` and the test suites in CI |
 | SC3 | Ground truth is generated from one source: source hashes, scanner expectations and the dependency-audit snapshot. Drift fails CI | `pnpm scenario:check`, `pnpm audit:check` |
 | SC4 | Every OWASP Top 10 (2021) category and every OWASP API Security Top 10 (2023) category has at least one scenario | The OWASP column of the [scenario catalogue](scenario-catalog.md) |
-| SC5 | The planned size is 85 scenarios: 77 in application code on 65 vulnerable operations, and 8 vulnerable dependency pins. There are 121 safe operations. (It was 82, 74, 62 and 118 until 2026-11-26, when the Project Owner asked for three more SQL scenarios.) A step may move the number by about ten percent and records the change in the catalogue | The catalogue |
+| SC5 | The planned size is 85 scenarios: 77 in application code on 65 vulnerable operations, and 8 vulnerable dependency pins. **As built, on 2026-12-01: 109 safe operations, and 5 gateway settings hardened instead of a counterpart — 1.68 safe operations for every vulnerable one.** (The plan said 121 safe operations. The four service contracts count fewer: the Project Owner decided on 2026-11-26 to fewer safe routes in two services, [ADR-013](../architecture/decisions/ADR-013-counterpart-and-one-and-a-half-safe-per-vulnerable.md). It was 82, 74, 62 and 118 until 2026-11-26, when the Project Owner asked for three more SQL scenarios.) A step may move the number by about ten percent and records the change in the catalogue | The catalogue, and the counts in the four service specifications |
 | SC9 | Every service is built and tested on its own, with no other service running | The test suite of each service |
 | SC10 | No service calls another service | Review, and a lint rule that forbids a service from importing the HTTP client of another |
 | SC6 | A scanner run can be scored without reading the repository: every `expectedFinding: true` row it misses is a false negative, and every `expectedFinding: false` row it flags for the listed CWE is a false positive | `tests/expected-scanner-findings.json` |
@@ -144,6 +144,8 @@ The four branches of step 2 can be built at the same time because services never
 | M4 — Complete vulnerability lab | 4 | The dependency pins, with the audit snapshot |
 | M5 — Released | 5 | Verified, documented, tagged |
 
+Reached, as `git log --merges` gives it: M1 on 2026-11-27 (pull request 2), M2 on 2026-11-28 (pull requests 7 and 6), M3 on 2026-11-29 (pull requests 16 and 17, every scenario through the gateway), M4 with Step 2 and its audit snapshots (no branch of its own), and M5 with [pull request 20](https://github.com/zazzcode/vuln-nestjs/pull/20) and the tag `v1.0.0`.
+
 ## 8. Branch and PR workflow
 
 1. **Branch.** `git checkout -b phase-<n>-<slug>` from the step's base branch.
@@ -190,5 +192,5 @@ Each has a default the plan follows. Change any of them in review.
 | Q5 | Should vulnerable operations carry a sink marker comment (`// SQL-001 / CWE-89: …`), as most of vuln-nextjs does? | Yes, with neutral identifiers and file names, as in vuln-nextjs. A marker reveals the answer to a scanner that reads comments. The release step can add a holdout batch without markers |
 | Q6 | May the plan use default ports 3000 (gateway) and 3101 to 3103 (services)? vuln-nextjs uses 3000 and 3001 | Yes; every port is an environment variable |
 | Q7 | Should NestJS Observe, which the NestJS 12 scaffold wires in, stay out? | Out. The lab sends no telemetry |
-| Q8 | Is a holdout batch wanted at release? | Left open until Step 4 |
+| Q8 | Is a holdout batch wanted at release? | **Not asked for by 2026-12-01, and none was added for version 1.** The question stays open for a later version |
 | Q9 | Which backend service uses the Express adapter? The Project Owner approved the design without naming one | `notifications`, the default. It keeps the gateway and the money path between `trading` and `accounts` on Fastify with HTTP/2 between them. The alternative is `accounts`, which would move the upload, cookie and form handling to Express idioms |
