@@ -2,7 +2,7 @@
 
 For everyone who uses the lab: what it is, how it is built, how to run it, and what each scenario is. The planning and working documents for people who *build* the lab are in [`.zazz/`](../.zazz/README.md).
 
-**Status:** the scaffolding is built. The lab installs, starts, answers and stops, and every test command in [setup-and-testing.md](setup-and-testing.md) runs. The scenarios are being built on top of it. This index says what exists now and which step adds the rest.
+**Status:** version 1 is built. All 77 scenarios are in the application code, each proven end to end through the gateway, and every test command in [setup-and-testing.md](setup-and-testing.md) runs from a clean clone. This index says what each document holds.
 
 ## Reference documents
 
@@ -16,7 +16,7 @@ For everyone who uses the lab: what it is, how it is built, how to run it, and w
 | [services/](services/README.md) | The per-service view: each service's vulnerable operations grouped by family, each beside its protected counterpart source(s). Derived from `catalog/catalog.json` | Written |
 | [vulnerabilities/dependencies.md](vulnerabilities/dependencies.md) | The vulnerable dependency pins and every advisory they carry, checked against the GitHub Advisory Database | Written |
 | `vulnerabilities/<family>.md` or `vulnerabilities/<family>/` | One module per family, or a folder with an index and one file per scenario — the same sections and anchors in both: the flaw explained, reproduction with curl, Postman and Burp, the protected counterparts, the tests | Written |
-| [setup-and-testing.md](setup-and-testing.md) | How to set up, test and exercise the lab: install, start, stop, every test command with what it proves, curl and Postman against each service, and why there are relays | Written for the scaffolding |
+| [setup-and-testing.md](setup-and-testing.md) | How to set up, test and exercise the lab: install, start, stop, every test command with what it proves and what it printed, curl and Postman against each service, the variables, and why there are relays | Written |
 
 ## The lab in one paragraph
 

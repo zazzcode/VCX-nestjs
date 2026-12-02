@@ -1,6 +1,6 @@
 # Verification and release — Deliverable Specification
 
-**Worktree / branch:** `vuln-nestjs-wt/release` / `phase-5-release`
+**Worktree / branch:** `vuln-nestjs-wt/release` / `phase-5-release-verify` (the first branch, `phase-5-release`, was merged in pull request 14 with this specification and the coverage check alone, and deleted)
 **Feature:** VCX, the deliberately vulnerable NestJS lab · **Milestone:** M5 — Released
 **Deliverable:** Step 5: a full verification from a clean clone, the finished documentation, and the tag
 **Project Owner / Deliverable Owner:** the Project Owner · **Drafted:** 2026-11-28 (drafted ahead of its base; committed as the first commit of the branch once `main` holds the steps before it)
@@ -17,6 +17,35 @@
 **The base.** `main` once #11 (the package scope), #12 (the documents) and the deliverable on code files are merged — and, before them, #6 to #10. The verification is of that `main` with this branch's commits on it; the clone is made from the branch's tip, which differs from `main` by documentation, by one script with its test and by the three files of D-3.
 
 ---
+
+## Contents
+
+- [0. Capability](#0-capability)
+- [1. Required reading](#1-required-reading)
+- [2. Invariants](#2-invariants)
+- [3. Scope](#3-scope)
+  - [Approved review shape](#approved-review-shape)
+  - [Strict scope constraint](#strict-scope-constraint)
+  - [In scope](#in-scope)
+  - [Out of scope](#out-of-scope)
+- [4. Decisions](#4-decisions)
+  - [D-1 — The clone is a clone, and its caches start cold](#d-1--the-clone-is-a-clone-and-its-caches-start-cold)
+  - [D-2 — Every success criterion has one command, and its output goes in the pull request as printed](#d-2--every-success-criterion-has-one-command-and-its-output-goes-in-the-pull-request-as-printed)
+  - [D-3 — Two criteria become a command](#d-3--two-criteria-become-a-command)
+  - [D-4 — The documentation is rewritten from the clone](#d-4--the-documentation-is-rewritten-from-the-clone)
+  - [D-5 — Step 4 is recorded as delivered where it is](#d-5--step-4-is-recorded-as-delivered-where-it-is)
+  - [D-6 — The tag follows the merge, by the Project Owner's hand](#d-6--the-tag-follows-the-merge-by-the-project-owners-hand)
+  - [D-7 — SC8's evidence is two records, and the second was made on purpose](#d-7--sc8s-evidence-is-two-records-and-the-second-was-made-on-purpose)
+  - [D-8 — The tools of the verification which are not files of the repository are brought to the clone](#d-8--the-tools-of-the-verification-which-are-not-files-of-the-repository-are-brought-to-the-clone)
+- [5. Agent implementation rules](#5-agent-implementation-rules)
+- [6. Acceptance criteria](#6-acceptance-criteria)
+- [7. Test strategy](#7-test-strategy)
+- [8. Execution sequence](#8-execution-sequence)
+- [9. Definition of done](#9-definition-of-done)
+- [10. Open questions](#10-open-questions)
+- [11. Run log protocol](#11-run-log-protocol)
+- [12. Agent implementation prompt](#12-agent-implementation-prompt)
+- [13. Implementation and review changes](#13-implementation-and-review-changes)
 
 ## 0. Capability
 
@@ -53,7 +82,7 @@ One pull request: the verification's evidence, the documentation it refreshes, t
 
 ### Strict scope constraint
 
-Every file this deliverable changes is under `docs/` or is the README at the root, `.zazz/project/implementation-plan.md`, `.zazz/project/project-plan.md`, `.zazz/specifications/README.md`, `.zazz/specifications/005-release.md`, `scripts/check-coverage.mjs` with its unit test, the root `package.json` under `scripts` alone (one line), `.github/workflows/ci.yml` (one step of the `ground-truth` job), or `AGENTS.md` (one row of its commands table). No other manifest line, no lockfile, no snapshot, no file under `apps/` or `libs/`.
+Every file this deliverable changes is under `docs/` or is the README at the root, `.zazz/project/implementation-plan.md`, `.zazz/project/project-plan.md`, `.zazz/project/scenario-catalog.md` (its ratio section alone), `.zazz/specifications/README.md`, `.zazz/specifications/005-release.md`, `scripts/check-coverage.mjs` with its unit test, the root `package.json` under `scripts` alone (one line), `.github/workflows/ci.yml` (one step of the `ground-truth` job), or `AGENTS.md` (one row of its commands table, and the sentence above it, which dates the rows). No other manifest line, no lockfile, no snapshot, no file under `apps/` or `libs/`.
 
 ### In scope
 
@@ -217,6 +246,8 @@ The Verifier Agents: after the gate, two `service-reviewer`s, one per axis of `p
 
 - 2026-11-28 — **The draft brought up to date before it is committed, by the Lead Agent.** Written ahead on the morning of 2026-11-28, when #8, #9 and #10 were still open, it named their merges as its base, the package scope as an open question, and six libraries for SC7. Since then: #11 resolved the scope (`@vcx/*`); #12 split the seven long documents and made the tables of contents; the deliverable on code files brings the checker of sizes and splits twelve files. The base gains all three; the scope gains the root manifest's `scripts` and CI's `ground-truth` job; D-3 counts A06 from the eight pins and names what the tree holds for SC7; D-7 records the pass which makes SC8's evidence whole — the builders' run logs of accounts and trading did not survive; D-8 brings the tools which a clone does not hold; AC8, AC11, AC13 and the new AC15 say so.
 - 2026-11-28 — **The command written ahead of the clone, by the Lead Agent, the day the specification was committed.** `scripts/check-coverage.mjs` with its test — ten cases: a category missing is named, A06 carried by the pins, a workspace link followed, a library at one version only not named, fewer than four named fails; the minimum broken once and two cases red by name — and its wiring, the script of the root manifest, the step of CI and the row of the commands table, are committed with the specification: it depends on no deliverable still open, and on the tree of the base it passes (10 of 10 and 10 of 10 categories; six libraries). The scope gains `AGENTS.md`, one row. The clone still runs it: AC4, AC7 and AC13 are verified there.
+- 2026-12-01 — **The specification brought to the branch that verifies it, by the Lead Agent, the day the verification begins.** The branch is `phase-5-release-verify` (the header says why). Its base is `main` once pull requests #15 (the code files under 400 lines) and #19 (the reader's diagrams and walkthrough) are merged, beyond the three this page named. Three things found or decided before the clone, recorded here so that the evidence and the page agree. **(a) AC8's record was 72 of 77:** the pass of 2026-11-28 did not reach five trading scenarios — SQL-001, INJECT-001, FS-004, RES-002, GQL-006 — and SQL-001's exploit test had stayed green with its flaw removed, a defect closed by #16's payload. On 2026-12-01 the five were proven in a scratch worktree at `main` with #15, and two of the pass were repeated (AUTH-001, ACCESS-008): the record is 77 of 77. **(b) AC5's counts, as built:** the four contracts sum to 77 scenarios on 65 vulnerable operations, 109 safe operations and 5 settings hardened instead of a counterpart; the plan's SC5 and the catalogue document say 121 safe operations. This branch states the counts per service in `index.md` and corrects the two. The scope gains the sentence above the commands table of `AGENTS.md`, which dates the rows and gains `pnpm size:check`'s.
+- 2026-12-01 — **The review's findings, closed by the Lead Agent.** One rock: the entry above says this branch corrects the catalogue document's count of 121 safe operations, and the branch had corrected the plan's alone. The scope gains `.zazz/project/scenario-catalog.md`, whose ratio section now states the counts as built; the scenario checker reads that document for the identifiers its table rows start with, and no such row changed. Four pebbles: two rows the index of specifications held twice are gone; milestone M5 is no longer written as tagged; the step table names the branch that verified; and the count of 152 Newman requests, which no kept output printed, is counted by a command the run log holds. The review also held the clone to its first run, which reported three lint warnings: the second run, on the tip with #21 in it, reports none.
 
 ---
 

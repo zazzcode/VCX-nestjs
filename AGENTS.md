@@ -35,7 +35,7 @@ Violating any of these is a bad change, however green the tests.
 
 ## Repository commands
 
-All from the root. Each was last run on 2026-11-26, the `git config` line on 2026-11-27, the `scenario:check` line and `pnpm coverage:check` on 2026-11-28.
+All from the root. Each was last run on 2026-12-01 in a clean clone of the release, except `pnpm scenario:update` and `pnpm audit:update`, which it had no reason to run ([005-release.md](.zazz/specifications/005-release.md)).
 
 | Command | What it does |
 | --- | --- |

@@ -14,11 +14,26 @@ This is the build order, from an empty repository to a complete lab. The design 
 | 2 Services | One sub-agent per service, all four in parallel | `phase-2a-accounts`, `phase-2b-trading`, `phase-2c-notifications`, `phase-2d-gateway` | Each service, complete against its specification, with its tests | Step 1 |
 | 3 Integration | The lead agent | `phase-3-integration` | End-to-end tests through the gateway, the complete Postman collection, the ground-truth checks green | Step 2, merged |
 | 4 Dependency pins | One agent | `phase-4-dependencies` | The eight pins, the audit snapshot, the reachability statements | Step 3, merged |
-| 5 Release | The lead agent | `phase-5-release` | A full verification from a clean clone, the finished documentation, the tag | Step 4, merged |
+| 5 Release | The lead agent | `phase-5-release-verify` (its first branch, `phase-5-release`, carried the specification alone) | A full verification from a clean clone, the finished documentation, the tag | Step 4, merged |
 
 Step 2 is parallel because the services never call each other. Each one is built, and tested, on its own.
 
 **Before Step 2 starts**, the Project Owner turns off Dependabot security updates for the repository. Three of the vulnerable pins are installed in Step 2, because their scenarios are not exploitable without them, and GitHub would otherwise open a pull request against each.
+
+### Where each step was delivered
+
+As `git log --merges` gives it on 2026-12-01. A step with one specification has one pull request; a service built in two has two.
+
+| Step | Delivered in | Merged |
+| --- | --- | --- |
+| 0 | [Pull request 1](https://github.com/zazzcode/vuln-nestjs/pull/1) | 2026-11-26 |
+| 1 | [Pull request 2](https://github.com/zazzcode/vuln-nestjs/pull/2) | 2026-11-27 |
+| 2 | `trading`: [3](https://github.com/zazzcode/vuln-nestjs/pull/3). `accounts`: [4](https://github.com/zazzcode/vuln-nestjs/pull/4). `notifications`: [5](https://github.com/zazzcode/vuln-nestjs/pull/5), then [7](https://github.com/zazzcode/vuln-nestjs/pull/7). `gateway`: [6](https://github.com/zazzcode/vuln-nestjs/pull/6) | 2026-11-27 and 2026-11-28 |
+| 3 | [Pull request 8](https://github.com/zazzcode/vuln-nestjs/pull/8); then [16](https://github.com/zazzcode/vuln-nestjs/pull/16), every one of the 77 scenarios attacked through the gateway and the same input refused by its counterpart, and [17](https://github.com/zazzcode/vuln-nestjs/pull/17), the end-to-end file of each in the catalogue | 2026-11-28 and 2026-11-29 |
+| 4 | No branch of its own: [section 5](#5-step-4--the-dependency-pins) | With Step 2 |
+| 5 | [Pull request 14](https://github.com/zazzcode/vuln-nestjs/pull/14), its specification and `pnpm coverage:check`; [pull request 20](https://github.com/zazzcode/vuln-nestjs/pull/20), its verification from a clean clone and the documentation it printed | 2026-11-29 and 2026-12 |
+
+Beside the steps, each with its own branch and pull request: the documentation pass over `docs/vulnerabilities/` ([9](https://github.com/zazzcode/vuln-nestjs/pull/9)), the cleanup after Step 2 ([10](https://github.com/zazzcode/vuln-nestjs/pull/10)), the package scope `@vcx/*` ([11](https://github.com/zazzcode/vuln-nestjs/pull/11)), documents under 400 lines ([12](https://github.com/zazzcode/vuln-nestjs/pull/12)), code files under 400 lines ([13](https://github.com/zazzcode/vuln-nestjs/pull/13), its specification; [15](https://github.com/zazzcode/vuln-nestjs/pull/15), its build), the project overview and the per-service pages ([18](https://github.com/zazzcode/vuln-nestjs/pull/18)), and the attack-path diagrams with the Postman walkthrough ([19](https://github.com/zazzcode/vuln-nestjs/pull/19)), and the three lint warnings that #15's build left ([21](https://github.com/zazzcode/vuln-nestjs/pull/21)).
 
 ## 2. Step 1 — scaffolding
 
@@ -83,13 +98,19 @@ Step 2 is committed and pushed before Step 3 starts, so that the safe baseline e
 - `pnpm scenario:check` and `pnpm audit:check` green in CI.
 - `docs/vulnerabilities/index.md` becomes the table of every scenario.
 
+**Delivered beyond it, 2026-11-29.** [Pull request 16](https://github.com/zazzcode/vuln-nestjs/pull/16) proves every one of the 77 scenarios through the gateway: the attack gains what its scenario says, and the same input is refused by the protected counterpart, also through the gateway. [Pull request 17](https://github.com/zazzcode/vuln-nestjs/pull/17) gives each catalogue entry the `e2e` file which proves it, and `pnpm scenario:check` fails on an entry without one.
+
 ## 5. Step 4 — the dependency pins
 
 The eight pins in [`docs/vulnerabilities/dependencies.md`](../../docs/vulnerabilities/dependencies.md), one workspace each, installed and confirmed. For each, a statement of whether a run-time path reaches the vulnerable function, and a test where one does. The audit snapshot is regenerated in the same commit as the pins.
 
+**Delivered without a branch of its own (2026-12-01).** The eight pins were installed with the services that reach them, in Step 2, because their scenarios are not exploitable without them; the audit snapshot was regenerated with each; and the reachability statements are in [`dependencies.md`](../../docs/vulnerabilities/dependencies.md), written in the documentation pass ([pull request 9](https://github.com/zazzcode/vuln-nestjs/pull/9)). No `phase-4-dependencies` branch was cut: the step names three things, and all three are on `main`.
+
 ## 6. Step 5 — release
 
 A fresh clone, installed, started, exercised and stopped, against every success criterion of the [project plan](project-plan.md#4-success-criteria). The evidence goes in the pull request. Then the tag `v1.0.0`.
+
+**As run (2026-12-01).** The specification is [`005-release.md`](../specifications/005-release.md), merged first with its coverage check ([pull request 14](https://github.com/zazzcode/vuln-nestjs/pull/14)). The verification runs on the branch `phase-5-release-verify`, in a clone made from its tip with the two database caches moved aside; [pull request 20](https://github.com/zazzcode/vuln-nestjs/pull/20) holds each criterion with its command and what the clone printed, and the documentation rewritten from it. The tag follows the merge, by the Project Owner's hand.
 
 ## 7. Conventions for every step
 

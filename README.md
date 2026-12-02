@@ -44,9 +44,9 @@ Five coins can be bought and sold for dollars: BTC, ETH, SOL, XRP and DOGE. Five
 
 The design and its reasoning are in [`docs/architecture.md`](docs/architecture.md) and in [`.zazz/architecture/`](.zazz/architecture/README.md). The API of each service is in its [specification](.zazz/project/services/README.md).
 
-## What it will cover
+## What it covers
 
-77 designed weaknesses across the OWASP Top 10 and the OWASP API Security Top 10, with SQL injection, NoSQL injection, prototype pollution and stored XSS among them. Plus 8 libraries pinned to vulnerable versions, one service at a time, so a scanner has to say which service is affected.
+77 weaknesses in application code, across the OWASP Top 10 and the OWASP API Security Top 10, with SQL injection, NoSQL injection, prototype pollution and stored XSS among them. Plus 8 libraries pinned to vulnerable versions, one service at a time, so a scanner has to say which service is affected.
 
 - **Injection** — SQL injection through TypeORM, NoSQL operator injection, command and argument injection, template injection, unsafe deserialization, `eval`, spreadsheet formulas, log lines.
 - **Prototype pollution** — a dotted path walked without checks, a parsed string deep-merged, a vulnerable library.
@@ -58,19 +58,19 @@ The design and its reasoning are in [`docs/architecture.md`](docs/architecture.m
 - **Request forgery and files** — webhook and avatar URLs, path traversal, unrestricted upload.
 - **Vulnerable dependencies** — eight pins with their advisories.
 
-The IDs are in [`.zazz/project/scenario-catalog.md`](.zazz/project/scenario-catalog.md). As scenarios are built, each gets a write-up in [`docs/vulnerabilities/`](docs/vulnerabilities/index.md).
+The IDs are in [`.zazz/project/scenario-catalog.md`](.zazz/project/scenario-catalog.md). Each scenario has a write-up in [`docs/vulnerabilities/`](docs/vulnerabilities/index.md), with a reproduction that was run.
 
 ## Status
 
-**The scaffolding is built; the scenarios are being built.** The application starts, loads its fake data, answers and stops cleanly. It holds none of its designed weaknesses yet: each arrives with the service it belongs to, in that service's pull request.
+**Version 1 is built, and verified from a clean clone.** All 77 scenarios are in the application code, each with its exploit test, its protected counterpart, its Postman request, its write-up and its catalogue entry, and each is proven end to end through the gateway. The eight dependency pins are installed, one service at a time. On 2026-12-01 a fresh clone was installed, started with the two database binaries downloaded from nothing, run against every success criterion of the plan, and stopped with nothing left ([pull request 20](https://github.com/zazzcode/vuln-nestjs/pull/20)). The tag is `v1.0.0`.
 
 | Milestone | Step | Status |
 | --- | --- | --- |
-| M1 Running skeleton | 1, the scaffolding | Built. Open as a draft for review: [pull request 2](https://github.com/zazzcode/vuln-nestjs/pull/2) |
-| M2 The services | 2, one sub-agent per service | In progress. One branch and one draft pull request per service |
-| M3 Measurable | 3, integration | Not started |
-| M4 Complete vulnerability lab | 4, the dependency pins | Not started |
-| M5 Released | 5 | Not started |
+| M1 Running skeleton | 1, the scaffolding | Built, 2026-11-27: [pull request 2](https://github.com/zazzcode/vuln-nestjs/pull/2) |
+| M2 The services | 2, one sub-agent per service | Built, 2026-11-27 and 28: pull requests 3 to 7 |
+| M3 Measurable | 3, integration | Built, 2026-11-28 and 29: [pull request 8](https://github.com/zazzcode/vuln-nestjs/pull/8), then [16](https://github.com/zazzcode/vuln-nestjs/pull/16), every scenario through the gateway, and [17](https://github.com/zazzcode/vuln-nestjs/pull/17) |
+| M4 Complete vulnerability lab | 4, the dependency pins | Delivered with the services that reach them: the eight pins and the audit snapshot |
+| M5 Released | 5 | Verified and documented, 2026-12-01: pull requests 14 and 20. The tag `v1.0.0` follows the merge |
 
 The build order is in [`.zazz/project/implementation-plan.md`](.zazz/project/implementation-plan.md).
 
@@ -78,9 +78,13 @@ The build order is in [`.zazz/project/implementation-plan.md`](.zazz/project/imp
 
 | Document | For |
 | --- | --- |
-| [`docs/README.md`](docs/README.md) | Everyone who uses the lab: architecture, vulnerabilities, setup and testing |
+| [`docs/README.md`](docs/README.md) | Everyone who uses the lab: architecture, overview, vulnerabilities, setup and testing |
+| [`docs/overview.md`](docs/overview.md) | What the lab is, how it is put together, and how an exploit pairs with its counterpart |
 | [`docs/architecture.md`](docs/architecture.md) | How the system is put together, and why |
-| [`docs/vulnerabilities/index.md`](docs/vulnerabilities/index.md) | The scenario families, and how each one will be documented |
+| [`docs/vulnerabilities/index.md`](docs/vulnerabilities/index.md) | Every scenario's write-up, by family |
+| [`docs/vulnerabilities/attack-paths.md`](docs/vulnerabilities/attack-paths.md) | One client call that ends in a request to a different service, drawn |
+| [`docs/demonstrating-with-postman.md`](docs/demonstrating-with-postman.md) | Start the lab, run the collections under Newman, drive one exploit beside its counterpart |
+| [`docs/setup-and-testing.md`](docs/setup-and-testing.md) | Every command, with what it printed |
 | [`docs/vulnerabilities/dependencies.md`](docs/vulnerabilities/dependencies.md) | The vulnerable dependency pins and their advisories |
 | [`.zazz/README.md`](.zazz/README.md) | Everyone who builds the lab: plan, architecture, specifications |
 | [`.zazz/project/services/`](.zazz/project/services/README.md) | A specification per service: its API, its designed weaknesses, their protected counterparts |
@@ -95,14 +99,14 @@ The build order is in [`.zazz/project/implementation-plan.md`](.zazz/project/imp
 │   ├── project/        orientation, plan, requirements, services/, scenario catalogue, notes
 │   ├── architecture/   system design and decision records
 │   └── specifications/ one deliverable specification per step
-├── .agents/skills/     the spec-builder and handoff skills, vendored from zazz-skills
-├── .github/            pull request template
+├── .agents/skills/     the skills of the workflow, vendored from zazz-skills
+├── .github/            the pull request template and the workflow
 ├── AGENTS.md
 ├── SECURITY.md
 └── LICENSE
 ```
 
-The layout the repository will have after the scaffolding is in [`.zazz/architecture/repository-layout.md`](.zazz/architecture/repository-layout.md).
+The layout is in [`.zazz/architecture/repository-layout.md`](.zazz/architecture/repository-layout.md).
 
 ## Setup and run
 
@@ -115,7 +119,7 @@ git config core.hooksPath .githooks
 pnpm start
 ```
 
-It needs Node 24.11 or later and pnpm 12.23.0. The `git config` line enables a pre-push hook that refuses a push failing lint, the format check or the unit tests. `pnpm start` starts the lab and stops it on Ctrl-C, leaving nothing behind. Every command, with what it printed, is in [`docs/setup-and-testing.md`](docs/setup-and-testing.md).
+It needs Node 24.11 or later and pnpm 12.23.0. The `git config` line enables a pre-push hook that refuses a push failing lint, the format check, the size check or the unit tests. `pnpm start` starts the lab and stops it on Ctrl-C, leaving nothing behind. Every command, with what it printed, is in [`docs/setup-and-testing.md`](docs/setup-and-testing.md).
 
 ## How the work is organized
 
