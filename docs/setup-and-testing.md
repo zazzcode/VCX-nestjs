@@ -244,6 +244,8 @@ All from the root of the repository. The counts are what the clean clone printed
 | `pnpm audit:check` | The production audit matches the committed snapshot | 0 |
 | `pnpm coverage:check` | Every OWASP Top 10 and API Security Top 10 category has a scenario, and four libraries at least are at a vulnerable version in one workspace and a patched one in another | 0 |
 
+The 152 requests are every item of the four collections that has a request: what the runner sends, and asserts that each went through (`requestsIn`, in `tests/api/collections.ts`). The suite prints its four collection tests, not the count; the count was taken in the clone from the four collection files.
+
 The end-to-end suite sends each of the 77 scenarios' attack through the gateway and asserts the gain; where the scenario has a protected counterpart, it sends the same input there and asserts the refusal. `pnpm test:e2e` and `pnpm test:api` use the lab's default ports, so two of them cannot run at once on one machine. [Section 8](#8-moving-the-lab-to-other-ports) says how to move one.
 
 ### What the end-to-end suite proves beyond the requests

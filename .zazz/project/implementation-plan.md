@@ -14,7 +14,7 @@ This is the build order, from an empty repository to a complete lab. The design 
 | 2 Services | One sub-agent per service, all four in parallel | `phase-2a-accounts`, `phase-2b-trading`, `phase-2c-notifications`, `phase-2d-gateway` | Each service, complete against its specification, with its tests | Step 1 |
 | 3 Integration | The lead agent | `phase-3-integration` | End-to-end tests through the gateway, the complete Postman collection, the ground-truth checks green | Step 2, merged |
 | 4 Dependency pins | One agent | `phase-4-dependencies` | The eight pins, the audit snapshot, the reachability statements | Step 3, merged |
-| 5 Release | The lead agent | `phase-5-release` | A full verification from a clean clone, the finished documentation, the tag | Step 4, merged |
+| 5 Release | The lead agent | `phase-5-release-verify` (its first branch, `phase-5-release`, carried the specification alone) | A full verification from a clean clone, the finished documentation, the tag | Step 4, merged |
 
 Step 2 is parallel because the services never call each other. Each one is built, and tested, on its own.
 

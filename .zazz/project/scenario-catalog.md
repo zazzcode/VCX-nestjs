@@ -23,7 +23,7 @@ IDs are final in the design. They become permanent when a scenario ships and get
 - [`GQL` — GraphQL itself](#gql--graphql-itself)
 - [`CONFIG`, `COOKIE`, `REDIR`, `INJECT`, `RE`, `RES`, `INFO`](#config-cookie-redir-inject-re-res-info)
 - [`SCA` — vulnerable dependencies](#sca--vulnerable-dependencies)
-- [What the ratio is, and where it falls short](#what-the-ratio-is-and-where-it-falls-short)
+- [What the ratio is](#what-the-ratio-is)
 - [Catalogue file schema](#catalogue-file-schema)
 
 ## Conventions
@@ -31,7 +31,7 @@ IDs are final in the design. They become permanent when a scenario ships and get
 - **ID:** `<FAMILY>-<number>`. One scenario can share an operation with another, when one operation carries two weaknesses.
 - **A scenario is an operation**: a GraphQL field, a REST endpoint, or a process-wide setting.
 - **Vulnerable and protected are separate operations.** A protected counterpart receives the identical payload and stays inert. Where a second technique exists, there is a second counterpart.
-- **About two safe operations for every vulnerable one.** 121 safe, 65 vulnerable.
+- **About one and a half safe operations for every vulnerable one.** As built on 2026-12-01: 109 safe operations, and 5 settings hardened instead of a counterpart, for 65 vulnerable operations — 1.68 ([what the ratio is](#what-the-ratio-is)).
 - **Scanner:** `SAST` for weaknesses in application code, `SCA` for vulnerable dependency versions.
 - **Names in code are neutral.** The specifications and this catalogue hold the answer. The vulnerable line carries a marker.
 - **OWASP column:** OWASP Top 10 (2021) and OWASP API Security Top 10 (2023), as `A03 · API3`.
@@ -221,17 +221,17 @@ Eight pins, one workspace each. The advisories, checked against the GitHub Advis
 | SCA-007 | `node-serialize` 0.0.4 | `apps/accounts` | A06 |
 | SCA-008 | `@nestjs/platform-fastify` 12.0.1, with `fastify` 5.12.1 | `apps/trading` | A06 |
 
-## What the ratio is, and where it falls short
+## What the ratio is
 
 | Service | Vulnerable operations | Safe operations | Safe per vulnerable |
 | --- | --- | --- | --- |
-| accounts | 28 | 41 | 1.5 |
-| trading | 20 | 38 | 1.9 |
-| notifications | 9 | 29 | 3.2 |
-| gateway | 8 | 13 | 1.6 |
-| **All** | **65** | **121** | **1.9** |
+| accounts | 28 | 42 | 1.5 |
+| trading | 20 | 31 | 1.55 |
+| notifications | 9 | 22 | 2.4 |
+| gateway | 8 | 14 | 1.75 |
+| **All** | **65** | **109** | **1.68** |
 
-The Project Owner asked for about two safe for every vulnerable one, or one to one if two is harder. The lab reaches 1.9. The gateway is where it falls short, because five of its weaknesses are settings a process cannot have twice.
+As built, on 2026-12-01, from the `**Counts.**` line of each service contract under [services/](services/README.md). The Project Owner asked for about one and a half safe operations for every vulnerable one, where two had been the first plan ([ADR-013](../architecture/decisions/ADR-013-counterpart-and-one-and-a-half-safe-per-vulnerable.md)); two services left safe routes out by that decision, and their contracts say which. The gateway's five settings have a hardened value instead of a counterpart, and are counted neither way. [The vulnerabilities index](../../docs/vulnerabilities/index.md#safe-and-vulnerable) states the same counts for a reader of the lab.
 
 ## Catalogue file schema
 

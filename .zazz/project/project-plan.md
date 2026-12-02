@@ -144,7 +144,7 @@ The four branches of step 2 can be built at the same time because services never
 | M4 — Complete vulnerability lab | 4 | The dependency pins, with the audit snapshot |
 | M5 — Released | 5 | Verified, documented, tagged |
 
-Reached, as `git log --merges` gives it: M1 on 2026-11-27 (pull request 2), M2 on 2026-11-28 (pull requests 7 and 6), M3 on 2026-11-29 (pull requests 16 and 17, every scenario through the gateway), M4 with Step 2 and its audit snapshots (no branch of its own), and M5 with [pull request 20](https://github.com/zazzcode/vuln-nestjs/pull/20) and the tag `v1.0.0`.
+Reached, as `git log --merges` gives it: M1 on 2026-11-27 (pull request 2), M2 on 2026-11-28 (pull requests 7 and 6), M3 on 2026-11-29 (pull requests 16 and 17, every scenario through the gateway), M4 with Step 2 and its audit snapshots (no branch of its own), and M5 with the verification of [pull request 20](https://github.com/zazzcode/vuln-nestjs/pull/20), whose merge the tag `v1.0.0` follows.
 
 ## 8. Branch and PR workflow
 
