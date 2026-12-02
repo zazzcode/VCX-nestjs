@@ -55,8 +55,8 @@ export function longestOf(files) {
 }
 
 /** The tracked files of the repository, read from the repository root. */
-export function trackedFiles(cwd = undefined) {
-  const listing = execSync('git ls-files', { cwd, encoding: 'utf8' });
+export function trackedFiles() {
+  const listing = execSync('git ls-files', { encoding: 'utf8' });
   const files = {};
   for (const file of listing.split('\n').filter(Boolean)) {
     files[file] = readFileSync(file, { encoding: 'utf8' });

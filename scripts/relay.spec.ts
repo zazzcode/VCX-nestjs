@@ -1,10 +1,9 @@
-import { createServer as createHttpServer } from 'node:http';
 import { createServer as createHttp2Server } from 'node:http2';
 import type { AddressInfo, Socket } from 'node:net';
 import { connect as connectSocket } from 'node:net';
 import { setTimeout as delay } from 'node:timers/promises';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
-import { answersOn, openRelay, type Relay } from './relay.mjs';
+import { openRelay, type Relay } from './relay.mjs';
 
 /** What the service behind the relay was asked, and over what. */
 interface Seen {
