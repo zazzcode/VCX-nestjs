@@ -14,7 +14,7 @@ Every scenario needs a protected counterpart that receives the identical payload
 3. Process-wide settings have no twin. They are changed in the options file that owns them, marked, and documented with the hardened value beside the weak one.
 4. **About two safe operations for every vulnerable one.** A vulnerable operation has one protected counterpart, and a second one wherever a second technique exists. In the design: 121 safe, 65 vulnerable.
 5. Names in code stay neutral. The catalogue holds the answer.
-6. The vulnerable line carries a sink marker, as in vuln-nextjs.
+6. The vulnerable line carries a sink marker.
 
 ## Options considered
 

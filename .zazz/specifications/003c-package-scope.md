@@ -1,6 +1,6 @@
 # The package scope — Deliverable Specification
 
-**Worktree / branch:** `vuln-nestjs-wt/scope` / `phase-3c-package-scope`
+**Worktree / branch:** `VCX-nestjs-wt/scope` / `phase-3c-package-scope`
 **Feature:** VCX, the deliberately vulnerable NestJS lab · **Milestone:** after Step 3 and the cleanup, before Step 5
 **Deliverable:** the ten workspace packages take the lab's own name — `@vcx/*` in place of `@zazzles/exchange-*` — in every manifest, import, alias, lint rule, test, script and page; the lockfile and the hash snapshot follow by command; the one reproduction that shows the old name is re-run; and `AGENTS.md` carries the rule of file size the Project Owner decided
 **Project Owner / Deliverable Owner:** the Project Owner · **Drafted:** 2026-11-28
@@ -91,7 +91,7 @@ Every file this deliverable changes is one of: the 235 files `git grep -l '@zazz
 | `.oxlintrc.json` | modified | The five names of SC10's rule (AC7) |
 | `pnpm-lock.yaml` | by command | The importers' names of workspace dependencies, and nothing else (AC3) |
 | `tests/expected-hashes.json` | by command | The SHA-256 of each registered file is of the whole file, so each which imports a workspace package moves (AC4) |
-| `postman/trading/vuln-nestjs.trading.postman_collection.json` | modified | FS-004's assertion, one line (D-5) |
+| `postman/trading/VCX-nestjs.trading.postman_collection.json` | modified | FS-004's assertion, one line (D-5) |
 | `docs/vulnerabilities/fs.md` | modified | FS-004's recorded output, re-run (AC8) |
 | `docs/setup-and-testing.md` | modified, by hand | One sentence that quotes a run of 2026-11-26, reworded to name no module (D-2) |
 | `.zazz/architecture/project.md`, `.zazz/architecture/repository-layout.md` | modified | The table and the tree as they are |
@@ -101,7 +101,7 @@ Every file this deliverable changes is one of: the 235 files `git grep -l '@zazz
 ### Out of scope
 
 - **The six specifications written before** (`001-foundation.md`, `002b-trading.md`, `002c-notifications.md`, `002d-gateway.md`, `003-integration.md`, `003b-cleanup.md`): records, they keep the names of their day (D-3).
-- The repository's own name, `vuln-nestjs`.
+- The repository's own name as it was then, `vuln-nestjs`.
 - The markers of scenarios — `zazzles-lab-marker`, `outside-zazzles.txt`, `window.__zazzles` — and the word Zazzles where it names the scanner or its skills repository: none is the package scope.
 - `tests/expected-scanner-findings.json` and `catalog/catalog.json`: neither names a package.
 - Every line of behaviour; every test's name, count and assertions.
@@ -156,7 +156,7 @@ Every file this deliverable changes is one of: the 235 files `git grep -l '@zazz
 
 ## 5. Agent implementation rules
 
-Commit and push to `phase-3c-package-scope` only; never merge, never touch another branch or worktree. Every command of the build runs in `/Users/michael/Dev/zazzcode/vuln-nestjs-wt/scope`; the scripts of the Lead Agent live under `.zazz/ephemeral/` of the root checkout and are given the worktree's path.
+Commit and push to `phase-3c-package-scope` only; never merge, never touch another branch or worktree. Every command of the build runs in `/Users/michael/Dev/zazzcode/VCX-nestjs-wt/scope`; the scripts of the Lead Agent live under `.zazz/ephemeral/` of the root checkout and are given the worktree's path.
 
 **The two shared changes by command, and only by command:** `pnpm install` after the manifests change; `pnpm scenario:update` after the rename. `tests/expected-hashes.json` is never opened for writing by hand.
 
@@ -247,8 +247,8 @@ for (const file of files) {
 ## 12. Agent implementation prompt
 
 ```text
-You are the Lead Agent of .zazz/specifications/003c-package-scope.md of vuln-nestjs, a deliberately vulnerable NestJS lab. The flaws are the product.
-Worktree: /Users/michael/Dev/zazzcode/vuln-nestjs-wt/scope — every command of the build runs there. Your scripts and run log are under .zazz/ephemeral/ of /Users/michael/Dev/zazzcode/vuln-nestjs.
+You are the Lead Agent of .zazz/specifications/003c-package-scope.md of VCX-nestjs, a deliberately vulnerable NestJS lab. The flaws are the product.
+Worktree: /Users/michael/Dev/zazzcode/VCX-nestjs-wt/scope — every command of the build runs there. Your scripts and run log are under .zazz/ephemeral/ of /Users/michael/Dev/zazzcode/VCX-nestjs.
 Branch: phase-3c-package-scope. Commit and push there only. Never merge, never touch another branch or worktree.
 Read AGENTS.md, then the specification whole. You work alone: no Contributor Agent.
 You change no line of behaviour and no assertion but by the name a package prints. The lockfile and tests/expected-hashes.json are written by pnpm install and pnpm scenario:update only.

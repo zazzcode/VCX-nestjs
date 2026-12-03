@@ -156,7 +156,7 @@ Commit and push only to `phase-2c-notifications`. Do not merge, to `phase-1-foun
 
 ### Command Working Directory
 
-Every command runs from the worktree, `/Users/michael/Dev/zazzcode/vuln-nestjs-wt/notifications`. Nothing is run in `/Users/michael/Dev/zazzcode/vuln-nestjs` or in the other three worktrees.
+Every command runs from the worktree, `/Users/michael/Dev/zazzcode/VCX-nestjs-wt/notifications`. Nothing is run in `/Users/michael/Dev/zazzcode/VCX-nestjs` or in the other three worktrees.
 
 ### Commit And Push
 

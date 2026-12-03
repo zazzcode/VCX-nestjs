@@ -19,7 +19,7 @@ The requirement is that nothing survives. Each store meets it in a different way
 
 The Project Owner chose the two packages by name, and their names say "memory", so one detail is worth recording. `mongodb-memory-server` used to start MongoDB with an in-memory storage engine, `ephemeralForTest`. MongoDB 7.0 removed that engine, so for any newer version the package falls back to the default engine and a temporary directory. The outcome is the same for the lab: nothing persists.
 
-Both packages download their server binary on first use: `mongod` from MongoDB's download service (in [vuln-nextjs](https://github.com/zazzcode/vuln-nextjs) the same package fetches MongoDB 8.2.6, about 80 MB) and `mysqld` from MySQL's CDN. The binaries are cached and reused, so the download happens once per machine. CI caches them too.
+Both packages download their server binary on first use: `mongod` from MongoDB's download service and `mysqld` from MySQL's CDN. The binaries are cached and reused, so the download happens once per machine. CI caches them too.
 
 `mysql-memory-server` 1.18.0 can download MySQL 8.4 for macOS arm64 (8.0.26 and later) and Linux arm64 (8.0.31 and later).
 

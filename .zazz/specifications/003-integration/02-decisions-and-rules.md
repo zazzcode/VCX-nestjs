@@ -64,7 +64,7 @@ Commit and push to `phase-3-integration` only. Never merge, never commit to anot
 
 ### Command working directory
 
-Every command runs in the worktree: `cd /Users/michael/Dev/zazzcode/vuln-nestjs-wt/integration`. Paths in file tools are under it.
+Every command runs in the worktree: `cd /Users/michael/Dev/zazzcode/VCX-nestjs-wt/integration`. Paths in file tools are under it.
 
 ### Commit and push
 

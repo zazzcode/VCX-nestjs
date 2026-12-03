@@ -326,7 +326,7 @@ describe('the ground truth made from the catalogue', () => {
   });
 
   test('hashes a file by its content', async () => {
-    const root = mkdtempSync(path.join(tmpdir(), 'vuln-nestjs-hash-'));
+    const root = mkdtempSync(path.join(tmpdir(), 'vcx-nestjs-hash-'));
     try {
       mkdirSync(path.join(root, 'a'), { recursive: true });
       writeFileSync(path.join(root, 'a/one.ts'), 'export const one = 1;\n');

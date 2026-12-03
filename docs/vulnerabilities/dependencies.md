@@ -29,7 +29,7 @@ The pins have no reproduction of their own beyond `pnpm audit:lab`, the raw prod
 - **One workspace per pin.** Each vulnerable version is declared in one service's `package.json`. Where the lab has a real use for the same library elsewhere, that service uses a patched version, and it is the control.
 - **A pin is never upgraded.** Every advisory below is a finding the dependency scanner must report. Retiring a pin is its own change, which names the advisory.
 - **No malware.** Vulnerable code is a scenario; malicious code is not.
-- **Libraries with a constant flow of new advisories are left out**, because each new advisory moves the snapshot. That is why `axios` and `handlebars` are absent, as in vuln-nextjs.
+- **Libraries with a constant flow of new advisories are left out**, because each new advisory moves the snapshot. That is why `axios` and `handlebars` are absent.
 - **A pin arrives together with its reachability statement, its tests and the new audit snapshot**, in the same change.
 
 ## The pins

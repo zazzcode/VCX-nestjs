@@ -24,7 +24,7 @@ Read this specification end to end first.
 
 ### 1.c Prior Specifications In This Delivery Effort
 
-N/A. This is the first deliverable specification. Step 0 was the plan and the [service specifications](../../project/services/README.md), merged in [pull request 1](https://github.com/zazzcode/vuln-nestjs/pull/1).
+N/A. This is the first deliverable specification. Step 0 was the plan and the [service specifications](../../project/services/README.md), merged in [pull request 1](https://github.com/zazzcode/VCX-nestjs/pull/1).
 
 ### 1.d Standards
 
@@ -34,10 +34,7 @@ This repository has no `standards/` directory and no `standards/index.yaml`. [AG
 
 ### 1.e Existing Code References
 
-Nothing in this repository can run yet. Two references are read from outside it:
-
-- `vuln-nextjs`, at commit `b97bfc7` on this machine's clone: `scripts/check-scenarios.mjs` and `scripts/check-audit.mjs` — the ground-truth design this lab carries over.
-- `vuln-nextjs`, `pnpm-workspace.yaml` — `saveExact` and `allowBuilds`.
+Nothing in this repository can run yet.
 
 ### 1.f Project Orientation
 

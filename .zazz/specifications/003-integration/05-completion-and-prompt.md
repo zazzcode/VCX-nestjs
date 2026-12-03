@@ -38,8 +38,8 @@
 For the Contributor Agent of the end-to-end suite (Phase 5):
 
 ```text
-You are building the end-to-end tests of Step 3 for vuln-nestjs, a deliberately vulnerable NestJS lab. The flaws are the product.
-Worktree: /Users/michael/Dev/zazzcode/vuln-nestjs-wt/integration — every command and file path is inside it.
+You are building the end-to-end tests of Step 3 for VCX-nestjs, a deliberately vulnerable NestJS lab. The flaws are the product.
+Worktree: /Users/michael/Dev/zazzcode/VCX-nestjs-wt/integration — every command and file path is inside it.
 Branch: phase-3-integration. Commit and push there only. Never merge, never touch another branch or worktree.
 Specification: .zazz/specifications/003-integration.md. Read AGENTS.md, then its sections 1, 2, 3, 5, 6 and 7, then tests/e2e/lab.ts and tests/e2e/scenarios-graphql.e2e-spec.ts.
 You write only: tests/e2e/scenarios-graphql.e2e-spec.ts (GQL-001 to GQL-004; GQL-007 is written), tests/e2e/scenarios-config.e2e-spec.ts, tests/e2e/scenarios-edge.e2e-spec.ts, tests/e2e/scenarios-ssrf.e2e-spec.ts, tests/e2e/scenarios.ts, and your run log under .zazz/ephemeral/.
@@ -55,8 +55,8 @@ Your final report starts with the sentence of your own instructions that begins 
 The Verifier Agent's prompt, sent by the Lead Agent after Phase 6's gate:
 
 ```text
-You review branch phase-3-integration of vuln-nestjs at <tip> along the <Standards|Spec> axis of the pr-review skill, and change nothing.
-Worktree: /Users/michael/Dev/zazzcode/vuln-nestjs-wt/integration. Read-only commands only; the lead starts nothing for you and you start nothing.
+You review branch phase-3-integration of VCX-nestjs at <tip> along the <Standards|Spec> axis of the pr-review skill, and change nothing.
+Worktree: /Users/michael/Dev/zazzcode/VCX-nestjs-wt/integration. Read-only commands only; the lead starts nothing for you and you start nothing.
 Read .agents/skills/pr-review/shared-rules.md and <axis>-axis.md first, as part of this brief; then AGENTS.md and .zazz/specifications/003-integration.md.
 The scope of the step is git diff abead16..<tip> --name-only.
 A vulnerable operation being exploitable is not a finding. Invariant 1 is: a test that proves a flaw stopped being exploitable.

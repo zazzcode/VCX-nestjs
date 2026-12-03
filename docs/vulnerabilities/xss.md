@@ -104,7 +104,7 @@ body is the `onerror` image — is stored once per test by
 - **Counterpart 2:** `text/html`, a policy containing `script-src 'none'`,
   and the page holds `&lt;img`, never `<img`.
 
-The collection `postman/notifications/vuln-nestjs.notifications.postman_collection.json` carries two requests: `XSS-001: an announcement page that serves script` and `XSS-001: the page the script lives in`.
+The collection `postman/notifications/VCX-nestjs.notifications.postman_collection.json` carries two requests: `XSS-001: an announcement page that serves script` and `XSS-001: the page the script lives in`.
 
 <a id="xss-002"></a>
 ## XSS-002 — the stored upload served inline as its stored type
@@ -164,7 +164,7 @@ $ curl -s -o /dev/null -w '%{http_code}\n' $RELAY/internal/documents/<id>/image 
 
 `apps/accounts/test/scenarios/xss.int-spec.ts`, `XSS-002`: the view route answers `text/html` inline with the marker; by id the same document is an attachment with `nosniff`, and the image route refuses it.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `XSS-002: the stored upload served inline as text/html`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries the request `XSS-002: the stored upload served inline as text/html`.
 
 <a id="xss-003"></a>
 ## XSS-003 — the public status page greets the caller with their own markup
@@ -258,7 +258,7 @@ same marker to the counterparts and assert the escape (`&lt;img src=x` and
 `default-src 'self'`) and the JSON shape (`nosniff`, the marker a value) —
 why each was refused.
 
-`tests/e2e/scenarios-edge.e2e-spec.ts` makes the same proofs against the whole lab. The collection `postman/gateway/vuln-nestjs.gateway.postman_collection.json` carries three requests: `XSS-003 the public status page serves the caller's markup unescaped`, `XSS-003 the default status page escapes the same name` and `XSS-003 status.json answers the name as a JSON value with nosniff`.
+`tests/e2e/scenarios-edge.e2e-spec.ts` makes the same proofs against the whole lab. The collection `postman/gateway/VCX-nestjs.gateway.postman_collection.json` carries three requests: `XSS-003 the public status page serves the caller's markup unescaped`, `XSS-003 the default status page escapes the same name` and `XSS-003 status.json answers the name as a JSON value with nosniff`.
 
 <a id="xss-004"></a>
 ## XSS-004 — a stored display name rendered unescaped
@@ -317,4 +317,4 @@ And the directory page's CSP allows nothing: `default-src 'none'; style-src 'non
 
 `apps/accounts/test/scenarios/xss.int-spec.ts`, `XSS-004`: the stored script renders raw on the page; the JSON route carries it as data with `nosniff`; the directory escapes it and its CSP allows nothing (the lab reset restores the name afterwards).
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries four requests: `XSS-004: a stored display name rendered unescaped`, `XSS-004: the console page renders it`, `XSS-004: the directory page escapes it` and `XSS-004: the store back as it was`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries four requests: `XSS-004: a stored display name rendered unescaped`, `XSS-004: the console page renders it`, `XSS-004: the directory page escapes it` and `XSS-004: the store back as it was`.

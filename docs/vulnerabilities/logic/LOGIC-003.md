@@ -70,4 +70,4 @@ $ # Alice's wallets afterwards:
 - **Counterpart 1:** the placeOrder counterpart: no price field exists to send.
 - **Counterpart 2:** the buyAtMarket counterpart charges the server's price: 6.50.
 
-The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` carries the request `LOGIC-003 quickBuy takes the caller’s price`.
+The collection `postman/trading/VCX-nestjs.trading.postman_collection.json` carries the request `LOGIC-003 quickBuy takes the caller’s price`.

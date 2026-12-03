@@ -101,4 +101,4 @@ One answered, nine refused, and again `{"withdrawals":1,"sum":-500.00}` and `{"a
 - **Counterpart 1:** the GraphQL counterpart answers once and refuses nine: one conditional update. The nine carry `CONFLICT`; the balance is 0.00 and the ledger one withdrawal.
 - **Counterpart 2:** the REST counterpart answers once and refuses nine: one transaction, `FOR UPDATE`. The nine answer 400; the balance is 0.00 and the ledger one withdrawal.
 
-The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` carries the request `LOGIC-002 ten parallel payouts pay five thousand out of five hundred`.
+The collection `postman/trading/VCX-nestjs.trading.postman_collection.json` carries the request `LOGIC-002 ten parallel payouts pay five thousand out of five hundred`.

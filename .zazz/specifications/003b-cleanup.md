@@ -1,6 +1,6 @@
 # The cleanup after Step 2 — Deliverable Specification
 
-**Worktree / branch:** `vuln-nestjs-wt/cleanup` / `phase-2-cleanup`
+**Worktree / branch:** `VCX-nestjs-wt/cleanup` / `phase-2-cleanup`
 **Feature:** VCX, the deliberately vulnerable NestJS lab · **Milestone:** after Step 2, beside Step 3
 **Deliverable:** what the build of the four services left untrue or unused: documents that describe the scaffolding as it was, contracts whose counts predate a decision, scaffold dependencies nothing imports, and two rules the builder's definition does not carry
 **Project Owner / Deliverable Owner:** the Project Owner · **Drafted:** 2026-11-28
@@ -157,7 +157,7 @@ No assertion, no fixture and no line of code changes.
 
 ## 5. Agent implementation rules
 
-Commit and push to `phase-2-cleanup` only; never merge, never touch another branch or worktree. Every command runs in `/Users/michael/Dev/zazzcode/vuln-nestjs-wt/cleanup`. The two shared changes a sub-agent makes by command are here the work itself: `pnpm install --frozen-lockfile` first, in the fresh worktree, and `pnpm build` before the first push; after a manifest changes, `pnpm install` (never `--frozen-lockfile`, which refuses) and `pnpm audit:check`.
+Commit and push to `phase-2-cleanup` only; never merge, never touch another branch or worktree. Every command runs in `/Users/michael/Dev/zazzcode/VCX-nestjs-wt/cleanup`. The two shared changes a sub-agent makes by command are here the work itself: `pnpm install --frozen-lockfile` first, in the fresh worktree, and `pnpm build` before the first push; after a manifest changes, `pnpm install` (never `--frozen-lockfile`, which refuses) and `pnpm audit:check`.
 
 **The lab's ports.** A service's `test:int` takes that service's port, and another agent's suites take them all until the Lead Agent says otherwise. The agent does everything that needs no port first, and runs the four `test:int` only when the Lead Agent says the machine is its own.
 
@@ -233,8 +233,8 @@ No new test of the repository: the rule of AC3 is the linter's, proven by breaki
 ## 12. Agent implementation prompt
 
 ```text
-You are the Contributor Agent of .zazz/specifications/003b-cleanup.md of vuln-nestjs, a deliberately vulnerable NestJS lab. The flaws are the product.
-Worktree: /Users/michael/Dev/zazzcode/vuln-nestjs-wt/cleanup — every command and file path is inside it.
+You are the Contributor Agent of .zazz/specifications/003b-cleanup.md of VCX-nestjs, a deliberately vulnerable NestJS lab. The flaws are the product.
+Worktree: /Users/michael/Dev/zazzcode/VCX-nestjs-wt/cleanup — every command and file path is inside it.
 Branch: phase-2-cleanup. Commit and push there only. Never merge, never touch another branch or worktree.
 Specification: .zazz/specifications/003b-cleanup.md. Read AGENTS.md, then the specification whole.
 You change no file of a service's code or tests but the two test names of D-6; no pin, no snapshot by hand; the one library file you change is libs/testing/src/graphql.ts, with its test.

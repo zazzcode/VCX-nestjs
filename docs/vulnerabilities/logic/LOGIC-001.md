@@ -59,4 +59,4 @@ Alice withdrew minus five hundred dollars and gained five hundred: 10000.00 beca
 - **Counterpart 1:** the GraphQL counterpart refuses it: below the minimum, `BAD_USER_INPUT`.
 - **Counterpart 2:** the REST counterpart refuses it: 400, the amount must be above zero.
 
-The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` carries the request `LOGIC-001 payout of a negative amount credits the wallet`.
+The collection `postman/trading/VCX-nestjs.trading.postman_collection.json` carries the request `LOGIC-001 payout of a negative amount credits the wallet`.

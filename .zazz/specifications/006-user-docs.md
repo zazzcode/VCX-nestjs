@@ -1,7 +1,7 @@
 # The user-facing diagrams and Postman walkthrough — Deliverable Specification
 
 **Worktree / branch:** `.claude/worktrees/keen-meninsky-9f482c` / `phase-6b-user-docs`
-**Feature:** VCX, the deliberately vulnerable NestJS lab · **Milestone:** the documentation pass, after the per-service docs (phase-6-service-docs, [pull request 18](https://github.com/zazzcode/vuln-nestjs/pull/18))
+**Feature:** VCX, the deliberately vulnerable NestJS lab · **Milestone:** the documentation pass, after the per-service docs (phase-6-service-docs, [pull request 18](https://github.com/zazzcode/VCX-nestjs/pull/18))
 **Deliverable:** two user-facing additions to `docs/` — a visual topology and cross-service **attack-path** view (Mermaid), and a single consolidated **"demonstrating vulnerabilities with Postman"** walkthrough
 **Project Owner / Deliverable Owner:** the Project Owner · **Drafted:** 2026-11-29
 **Delivery topology:** single-deliverable branch · **Review artifact:** one draft pull request to `main`
@@ -15,7 +15,7 @@
 
 **Greenlight.** Requested 2026-11-29: a visual cross-service attack diagram and a consolidated Postman demonstration guide, as the two remaining gaps after the overview and per-service docs merged. Both are genuine gaps — `docs/` holds no diagrams today, and Postman usage is scattered across `setup-and-testing.md` and the per-scenario write-ups.
 
-**The base of the branch.** Cut from `b5c909d` on `origin/main` (the merge of [pull request 18](https://github.com/zazzcode/vuln-nestjs/pull/18)). The scope of this deliverable is `git diff main --name-only`.
+**The base of the branch.** Cut from `b5c909d` on `origin/main` (the merge of [pull request 18](https://github.com/zazzcode/VCX-nestjs/pull/18)). The scope of this deliverable is `git diff main --name-only`.
 
 ---
 
@@ -166,7 +166,7 @@ Commit and push only to `phase-6b-user-docs`. Never commit to `main`. Integratio
 
 ### Command working directory
 
-All commands from the worktree root `/Users/michael/Dev/zazzcode/vuln-nestjs/.claude/worktrees/keen-meninsky-9f482c`. Do not `cd` into the main checkout or another worktree.
+All commands from the worktree root `/Users/michael/Dev/zazzcode/VCX-nestjs/.claude/worktrees/keen-meninsky-9f482c`. Do not `cd` into the main checkout or another worktree.
 
 ### Commit and push
 

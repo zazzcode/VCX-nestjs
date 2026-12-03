@@ -1,6 +1,6 @@
 # The `trading` service — Deliverable Specification
 
-**Worktree / branch:** `vuln-nestjs-wt/trading` / `phase-2b-trading`
+**Worktree / branch:** `VCX-nestjs-wt/trading` / `phase-2b-trading`
 **Feature:** the services of VCX · **Milestone:** Step 2 of the implementation plan
 **Deliverable:** the `trading` service, finished: 21 scenarios, each built, with its test passing
 **Project Owner / Deliverable Owner:** the Project Owner · **Drafted:** 2026-11-27
@@ -69,7 +69,7 @@ The ten invariants of `AGENTS.md`, verbatim. Those this deliverable touches most
 | `apps/trading/test/**` | modified, new | The service's tests |
 | `apps/trading/package.json` | modified, by command | The three pins |
 | `apps/trading/reports/files/` | generated at a run, ignored | Where the report files of a run are written. Removed on stop |
-| `postman/trading/vuln-nestjs.trading.postman_collection.json` | modified | One request per scenario |
+| `postman/trading/VCX-nestjs.trading.postman_collection.json` | modified | One request per scenario |
 | `docs/vulnerabilities/trading-{sql,access,logic,inject,fs,res,gql}.md` | new | One module per family, this service's scenarios only |
 | `.zazz/ephemeral/002b-trading-catalogue.json` | new, ignored | The 21 catalogue entries, for the lead agent |
 
@@ -185,15 +185,15 @@ None. The service specification settles the contract; where it is silent the dec
 ## 12. Agent implementation prompt
 
 ```text
-You are building the trading service of vuln-nestjs, a deliberately vulnerable NestJS lab.
-Worktree: /Users/michael/Dev/zazzcode/vuln-nestjs-wt/trading — every command and file path is inside it.
+You are building the trading service of VCX-nestjs, a deliberately vulnerable NestJS lab.
+Worktree: /Users/michael/Dev/zazzcode/VCX-nestjs-wt/trading — every command and file path is inside it.
 Branch: phase-2b-trading. Commit and push there only. Never merge.
 Specification: .zazz/specifications/002b-trading.md. Read it, then its section 1, and nothing else whole.
 Tracking: none. Keep .zazz/ephemeral/002b-trading-report.md current; it is your final report.
 Work alone. Run only this service's tests, and pnpm lint, build, format:check.
 Halt on: a change outside section 3; the service's tests that cannot pass.
 Order: section 9. Verify each AC with what it cites. Then run the verifier prompt below and write the report.
-VERIFIER: "You are verifying the trading service in /Users/michael/Dev/zazzcode/vuln-nestjs-wt/trading.
+VERIFIER: "You are verifying the trading service in /Users/michael/Dev/zazzcode/VCX-nestjs-wt/trading.
 Read .zazz/specifications/002b-trading.md. For each AC, run what it cites. Do not modify code.
 Return PASS/FAIL per AC with evidence."
 ```

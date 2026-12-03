@@ -61,7 +61,7 @@ set-cookie: vcx_session=eyJ….KeqP3N+…; Path=/; HttpOnly; SameSite=Lax (signe
 
 `apps/accounts/test/scenarios/legacy-client.int-spec.ts`, `COOKIE-001`: the token route's cookie has no `HttpOnly`; both counterparts set it, with `SameSite` set too.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `COOKIE-001: the token cookie has no HttpOnly`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries the request `COOKIE-001: the token cookie has no HttpOnly`.
 
 <a id="cookie-002"></a>
 ## COOKIE-002 — the remember cookie lives thirty days with no `SameSite`
@@ -109,7 +109,7 @@ set-cookie: vcx_session=eyJhbGciOiJIUzI1NiIs…; Max-Age=2592000; Path=/
 
 `apps/accounts/test/scenarios/legacy-client.int-spec.ts`, `COOKIE-002`: the remember cookie matches `max-age=2592000` and carries no `SameSite`; both counterparts set `SameSite`.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `COOKIE-002: the remember cookie is thirty days with no SameSite`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries the request `COOKIE-002: the remember cookie is thirty days with no SameSite`.
 
 <a id="cookie-003"></a>
 ## COOKIE-003 — a preference change a cross-site form can submit
@@ -207,4 +207,4 @@ header but the form body (415); one test posts it to `preferences/csrf` and
 asserts the 403 and that nothing more reached the service — why each was
 refused.
 
-`tests/e2e/scenarios-edge.e2e-spec.ts` makes the same proofs against the whole lab. The collection `postman/gateway/vuln-nestjs.gateway.postman_collection.json` carries four requests: `COOKIE-003 a form post with the session cookie changes the profile`, `COOKIE-003 preferences/json refuses the form without a bearer header`, `COOKIE-003 preferences/json refuses a form body even with one` and `COOKIE-003 preferences/csrf refuses the same post without its token`.
+`tests/e2e/scenarios-edge.e2e-spec.ts` makes the same proofs against the whole lab. The collection `postman/gateway/VCX-nestjs.gateway.postman_collection.json` carries four requests: `COOKIE-003 a form post with the session cookie changes the profile`, `COOKIE-003 preferences/json refuses the form without a bearer header`, `COOKIE-003 preferences/json refuses a form body even with one` and `COOKIE-003 preferences/csrf refuses the same post without its token`.

@@ -67,7 +67,7 @@ The signature is checked before anything is parsed, and this value was never sig
 
 `apps/accounts/test/scenarios/legacy-client.int-spec.ts`, `DESER-001`: the function in the cookie runs and its return value is answered; the signed resume route refuses the same cookie with 400; `introspect` answers by the session record alone.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `DESER-001: the function in the remember cookie runs`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries the request `DESER-001: the function in the remember cookie runs`.
 
 <a id="deser-002"></a>
 ## DESER-002 — an alert expression that is code
@@ -164,7 +164,7 @@ followed by `evaluateAlerts` with a price no structured rule crosses:
   and a rule carrying an `expression` property is refused at input
   coercion, by name.
 
-The collection `postman/notifications/vuln-nestjs.notifications.postman_collection.json` carries three requests: `DESER-002: an alert expression that is code`, `DESER-002: the prices arrive` and `DESER-002: the row the expression rewrote`.
+The collection `postman/notifications/VCX-nestjs.notifications.postman_collection.json` carries three requests: `DESER-002: an alert expression that is code`, `DESER-002: the prices arrive` and `DESER-002: the row the expression rewrote`.
 
 <a id="deser-003"></a>
 ## DESER-003 — an announcement body that is a template
@@ -251,4 +251,4 @@ ending in `<%= 7*7 %>` — is sent to all three operations:
 - **Counterpart 2:** the receiver on 4010 was sent the notice with
   `<%= 7*7 %>` in it, as text.
 
-The collection `postman/notifications/vuln-nestjs.notifications.postman_collection.json` carries the request `DESER-003: an announcement body that is a template`.
+The collection `postman/notifications/VCX-nestjs.notifications.postman_collection.json` carries the request `DESER-003: an announcement body that is a template`.

@@ -60,4 +60,4 @@ Alice gained Erin's six balances, her 500.00 dollars among them.
 - **Counterpart 1:** the own-data counterparts have no `userId` argument to give: Alice's own.
 - **Counterpart 2:** the admin counterpart refuses a user: `FORBIDDEN`.
 
-The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` carries the request `ACCESS-008 walletOf reads another user’s balances`.
+The collection `postman/trading/VCX-nestjs.trading.postman_collection.json` carries the request `ACCESS-008 walletOf reads another user’s balances`.

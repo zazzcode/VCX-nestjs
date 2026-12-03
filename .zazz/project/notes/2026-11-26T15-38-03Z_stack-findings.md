@@ -41,7 +41,7 @@ What was measured on 2026-11-26 while planning, so that no phase has to rediscov
 
 ## Stores
 
-- **`mongodb-memory-server` is not in memory with current MongoDB.** In `mongodb-memory-server-core` 11.4.0, `getStorageEngine` returns `wiredTiger` for MongoDB 7.0 and later and `ephemeralForTest` only for older versions. MongoDB 7.0 removed `ephemeralForTest`. The server runs against a temporary directory, which is removed on stop. The same is true of the MongoDB in vuln-nextjs, whose README describes it as a real in-memory MongoDB.
+- **`mongodb-memory-server` is not in memory with current MongoDB.** In `mongodb-memory-server-core` 11.4.0, `getStorageEngine` returns `wiredTiger` for MongoDB 7.0 and later and `ephemeralForTest` only for older versions. MongoDB 7.0 removed `ephemeralForTest`. The server runs against a temporary directory, which is removed on stop.
 - `mysql-memory-server` 1.18.0: `createDB({ version, dbName, port, … })` resolves to `{ port, username, dbName, stop }`, the user's password is empty, and the binary comes from `cdn.mysql.com`. It is ephemeral in the same way: a real engine, a temporary directory.
 - TypeORM: 1.1.3 needs Node `^20.19.0 || ^22.13.0 || >=24.11.0`. The 0.3 line is still maintained (0.3.31, 2026-07-13). Its documentation says it has "basic MongoDB support" with driver v7 or later.
 

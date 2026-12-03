@@ -26,7 +26,7 @@ describe('FS-001: the file name is the path', () => {
     // gained: a file outside anything the service owns — the repository's
     // own manifest, read through a document route
     expect(response.status).toBe(200);
-    expect(manifest.name).toBe('vuln-nestjs');
+    expect(manifest.name).toBe('vcx-nestjs');
   });
 
   test('the id route serves the record the database names, not the caller', async () => {

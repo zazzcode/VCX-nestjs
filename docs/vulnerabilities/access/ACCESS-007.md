@@ -68,4 +68,4 @@ One whole bitcoin for one dollar: the price a market fills at moved on a user's 
 - **Counterpart 1:** the GraphQL counterpart refuses a user: `FORBIDDEN`, needs `ADMIN`.
 - **Counterpart 2:** the REST counterpart refuses a user: 403, the roles guard.
 
-The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` carries the request `ACCESS-007 setReferencePrice moves a market, then a bitcoin costs a dollar`.
+The collection `postman/trading/VCX-nestjs.trading.postman_collection.json` carries the request `ACCESS-007 setReferencePrice moves a market, then a bitcoin costs a dollar`.

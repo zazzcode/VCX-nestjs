@@ -1,6 +1,6 @@
 # ADR-012 — An HTTP/1.1 relay in front of each service on HTTP/2
 
-**Status:** Proposed by the lead agent on 2026-11-26, at the Project Owner's request. The Project Owner chose the name "relay" the same day. Open for review in [pull request 2](https://github.com/zazzcode/vuln-nestjs/pull/2).
+**Status:** Proposed by the lead agent on 2026-11-26, at the Project Owner's request. The Project Owner chose the name "relay" the same day. Open for review in [pull request 2](https://github.com/zazzcode/VCX-nestjs/pull/2).
 **Date:** 2026-11-26
 
 ## Context

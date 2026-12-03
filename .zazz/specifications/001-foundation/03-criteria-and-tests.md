@@ -81,7 +81,7 @@ Each of the three backend files also proves the stop: the database footprint is 
 
 ### Newman (`pnpm test:api`)
 
-`postman/vuln-nestjs.postman_collection.json` holds the requests of the Step 1 surface: health, reset, one query through the gateway. Each carries a test script that asserts its marker. Later steps add a folder per service and a request per scenario.
+`postman/VCX-nestjs.postman_collection.json` holds the requests of the Step 1 surface: health, reset, one query through the gateway. Each carries a test script that asserts its marker. Later steps add a folder per service and a request per scenario.
 
 ### Manual verification
 

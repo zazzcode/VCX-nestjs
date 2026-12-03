@@ -97,4 +97,4 @@ in Alice's requests:
 - **Counterpart 2:** `User.alerts` answers `FORBIDDEN` for Alice on Bob's
   representation, and answers Bob's own token and an administrator's.
 
-The collection `postman/notifications/vuln-nestjs.notifications.postman_collection.json` carries four requests: `ACCESS-006: another user's alerts by id`, `ACCESS-006: the caller's own list`, `ACCESS-006: the entity field refuses Alice on Bob's representation` and `ACCESS-006: Bob's own representation answers Bob`.
+The collection `postman/notifications/VCX-nestjs.notifications.postman_collection.json` carries four requests: `ACCESS-006: another user's alerts by id`, `ACCESS-006: the caller's own list`, `ACCESS-006: the entity field refuses Alice on Bob's representation` and `ACCESS-006: Bob's own representation answers Bob`.

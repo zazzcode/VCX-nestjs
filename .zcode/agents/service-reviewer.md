@@ -1,6 +1,6 @@
 ---
 name: service-reviewer
-description: Reviews one service of vuln-nestjs along a single axis of the pr-review skill, Standards or Spec, and reports findings with the file and line behind each. It reads and runs read-only commands; it changes nothing. One reviewer per axis, sent by the lead.
+description: Reviews one service of VCX-nestjs along a single axis of the pr-review skill, Standards or Spec, and reports findings with the file and line behind each. It reads and runs read-only commands; it changes nothing. One reviewer per axis, sent by the lead.
 color: purple
 model: account:zai-individual-coding-plan/GLM-5.3
 thoughtLevel: max

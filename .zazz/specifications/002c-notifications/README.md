@@ -1,6 +1,6 @@
 # The `notifications` service — Deliverable Specification
 
-**Worktree / branch:** `/Users/michael/Dev/zazzcode/vuln-nestjs-wt/notifications` / `phase-2c-notifications`
+**Worktree / branch:** `/Users/michael/Dev/zazzcode/VCX-nestjs-wt/notifications` / `phase-2c-notifications`
 **Feature:** VCX, the deliberately vulnerable NestJS lab
 **Milestone:** M2 — The services
 **Deliverable:** Step 2c, the `notifications` service: price alerts, webhook deliveries and announcements

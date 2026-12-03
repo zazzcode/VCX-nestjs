@@ -120,7 +120,7 @@ The branch was cut at `421d2a4`. Scope is checked from there, not from the tip o
 | `apps/notifications/scripts/notify.js` | New | The notifier command the sends run |
 | `apps/notifications/views/` | New | The fixed templates |
 | `apps/notifications/test/` | New, Modified | The suites of [§7](03-criteria-and-tests.md#7-test-strategy) |
-| `postman/notifications/vuln-nestjs.notifications.postman_collection.json` | Modified | One request per scenario |
+| `postman/notifications/VCX-nestjs.notifications.postman_collection.json` | Modified | One request per scenario |
 | `docs/vulnerabilities/<scenario>.md`, ten files; `sca-003.md`, `sca-004.md`, `sca-006.md` | New | One module per scenario, and one per pin |
 | `pnpm-lock.yaml` | Modified, by `pnpm add` | The pins |
 | `tests/expected-audit.json` | Rewritten, by `pnpm audit:update` | The four advisories |

@@ -46,4 +46,4 @@ Alice's own record says she is an administrator, and the answer said so. The sam
 
 `apps/accounts/test/scenarios/crypto-access.int-spec.ts`, `ACCESS-004`: the PATCH writes `role: ADMIN` and the store agrees (then the lab reset restores Alice); both counterparts refuse the same body.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `ACCESS-004: the PATCH body writes the role`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries the request `ACCESS-004: the PATCH body writes the role`.

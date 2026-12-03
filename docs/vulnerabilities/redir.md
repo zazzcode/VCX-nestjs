@@ -83,4 +83,4 @@ makes every redirect safe; only that this unlisted target is not followed.
 the same `next` to the counterparts and assert both answer 302 to
 `/api/v1/status` and never to `4010` — why each was refused.
 
-`tests/e2e/scenarios-edge.e2e-spec.ts` makes the same three proofs against the whole lab. The collection `postman/gateway/vuln-nestjs.gateway.postman_collection.json` carries three requests: `REDIR-001 the redirect follows next wherever it points`, `REDIR-001 continue redirects to a fixed relative path` and `REDIR-001 continue-allowlisted does not follow an unlisted origin`.
+`tests/e2e/scenarios-edge.e2e-spec.ts` makes the same three proofs against the whole lab. The collection `postman/gateway/VCX-nestjs.gateway.postman_collection.json` carries three requests: `REDIR-001 the redirect follows next wherever it points`, `REDIR-001 continue redirects to a fixed relative path` and `REDIR-001 continue-allowlisted does not follow an unlisted origin`.
