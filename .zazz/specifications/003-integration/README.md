@@ -1,6 +1,6 @@
 # Integration — Deliverable Specification
 
-**Worktree / branch:** `vuln-nestjs-wt/integration` / `phase-3-integration`
+**Worktree / branch:** `VCX-nestjs-wt/integration` / `phase-3-integration`
 **Feature:** VCX, the deliberately vulnerable NestJS lab · **Milestone:** the lab built, Steps 1 to 5 of the implementation plan
 **Deliverable:** Step 3, integration: the lab as four processes, proven end to end
 **Project Owner / Deliverable Owner:** the Project Owner · **Drafted:** 2026-11-28

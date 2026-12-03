@@ -1,6 +1,6 @@
 # Code files under 400 lines — Deliverable Specification
 
-**Worktree / branch:** `vuln-nestjs-wt/codefilesize` / `phase-3e-code-file-size`
+**Worktree / branch:** `VCX-nestjs-wt/codefilesize` / `phase-3e-code-file-size`
 **Feature:** VCX, the deliberately vulnerable NestJS lab · **Milestone:** after the package scope and the documents, before Step 5
 **Deliverable:** every code file of the repository stays under about 400 lines and is organized by what it holds: the twelve files over the line are split — six test files of the services, the launcher and the scenario checker behind entries which keep their names, three specifications of scripts, and the trading seed's data — and a check of the repository fails from now on a document or a code file of 400 lines or more
 **Project Owner / Deliverable Owner:** the Project Owner · **Drafted:** 2026-11-28
@@ -177,7 +177,7 @@ Every file this deliverable changes, adds or removes is under `apps/<service>/te
 
 ## 5. Agent implementation rules
 
-Commit and push to `phase-3e-code-file-size` only; never merge, never touch another branch or worktree. Every command runs in `/Users/michael/Dev/zazzcode/vuln-nestjs-wt/codefilesize`; scripts and records live under its `.zazz/ephemeral/`.
+Commit and push to `phase-3e-code-file-size` only; never merge, never touch another branch or worktree. Every command runs in `/Users/michael/Dev/zazzcode/VCX-nestjs-wt/codefilesize`; scripts and records live under its `.zazz/ephemeral/`.
 
 **What is yours, by section 3:** the six test files and their folders, the seed's folder, `scripts/`, the catalogue's `test` values by script, this specification and its row, the layout page, and — for the checker — the four shared files section 3 names, each by one line. Anything else shared: stop and end the turn with what you need and why.
 
@@ -277,8 +277,8 @@ export function oversized(files, limit = LIMIT) {
 ## 12. Agent implementation prompt
 
 ```text
-You are the Contributor Agent of .zazz/specifications/003e-code-file-size.md of vuln-nestjs, a deliberately vulnerable NestJS lab. The flaws are the product: you never fix one.
-Worktree: /Users/michael/Dev/zazzcode/vuln-nestjs-wt/codefilesize — every command and file path is inside it.
+You are the Contributor Agent of .zazz/specifications/003e-code-file-size.md of VCX-nestjs, a deliberately vulnerable NestJS lab. The flaws are the product: you never fix one.
+Worktree: /Users/michael/Dev/zazzcode/VCX-nestjs-wt/codefilesize — every command and file path is inside it.
 Branch: phase-3e-code-file-size. Commit and push there only. Never merge, never touch another branch or worktree.
 Read AGENTS.md, then the specification whole. What is yours is section 3's, and nothing else: for a shared file it does not name, end your turn with what you need and why.
 A test moves whole, its full name unchanged; no assertion changes. The catalogue's test values change by script; no snapshot and no lockfile by hand.

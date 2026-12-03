@@ -1,6 +1,6 @@
 # The `gateway` service — Deliverable Specification
 
-**Worktree / branch:** `vuln-nestjs-wt/gateway` / `phase-2d-gateway`
+**Worktree / branch:** `VCX-nestjs-wt/gateway` / `phase-2d-gateway`
 **Feature:** the services of VCX · **Milestone:** Step 2 of the implementation plan
 **Deliverable:** the `gateway` service, finished: 13 scenarios, each built, with its test passing
 **Project Owner / Deliverable Owner:** the Project Owner · **Drafted:** 2026-11-27
@@ -63,7 +63,7 @@ The ten invariants of `AGENTS.md`, verbatim. Those this deliverable touches most
 | --- | --- | --- |
 | `apps/gateway/src/**` | modified, new | The edge, the own endpoints, the pass-through, the graph's settings |
 | `apps/gateway/test/**` | modified, new | The stand-ins and the service's tests |
-| `postman/gateway/vuln-nestjs.gateway.postman_collection.json` | modified | One request per scenario, after the four skeleton requests |
+| `postman/gateway/VCX-nestjs.gateway.postman_collection.json` | modified | One request per scenario, after the four skeleton requests |
 | `docs/vulnerabilities/{gql,config,redir,xss,cookie,info}.md` | new | One module per family, this service's scenarios only. Named by family, not by service: `docs/vulnerabilities/index.md` fixes the model |
 | `.zazz/ephemeral/002d-gateway-catalogue.json` | new, ignored | The 13 catalogue entries, for the lead agent |
 
@@ -146,8 +146,8 @@ None. The service specification settles the contract; where it is silent the dec
 ## 12. Agent implementation prompt
 
 ```text
-You are building the gateway service of vuln-nestjs, a deliberately vulnerable NestJS lab.
-Worktree: /Users/michael/Dev/zazzcode/vuln-nestjs-wt/gateway — every command and file path is inside it.
+You are building the gateway service of VCX-nestjs, a deliberately vulnerable NestJS lab.
+Worktree: /Users/michael/Dev/zazzcode/VCX-nestjs-wt/gateway — every command and file path is inside it.
 Branch: phase-2d-gateway. Commit and push there only. Never merge.
 Specification: .zazz/specifications/002d-gateway.md. Read it, then its section 1, and nothing else whole.
 Tracking: none. Keep .zazz/ephemeral/002d-gateway-run-log.md current; .zazz/ephemeral/002d-gateway-report.md is your final report.

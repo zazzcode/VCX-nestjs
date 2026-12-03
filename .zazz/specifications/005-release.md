@@ -1,6 +1,6 @@
 # Verification and release — Deliverable Specification
 
-**Worktree / branch:** `vuln-nestjs-wt/release` / `phase-5-release-verify` (the first branch, `phase-5-release`, was merged in pull request 14 with this specification and the coverage check alone, and deleted)
+**Worktree / branch:** `VCX-nestjs-wt/release` / `phase-5-release-verify` (the first branch, `phase-5-release`, was merged in pull request 14 with this specification and the coverage check alone, and deleted)
 **Feature:** VCX, the deliberately vulnerable NestJS lab · **Milestone:** M5 — Released
 **Deliverable:** Step 5: a full verification from a clean clone, the finished documentation, and the tag
 **Project Owner / Deliverable Owner:** the Project Owner · **Drafted:** 2026-11-28 (drafted ahead of its base; committed as the first commit of the branch once `main` holds the steps before it)
@@ -229,8 +229,8 @@ No automated test of the application: the clone runs the repository's own suites
 ## 12. Agent implementation prompt
 
 ```text
-You run Step 5 of vuln-nestjs: the verification from a clean clone and the release documentation.
-Worktree: /Users/michael/Dev/zazzcode/vuln-nestjs-wt/release. Branch: phase-5-release. Commit and push there only.
+You run Step 5 of VCX-nestjs: the verification from a clean clone and the release documentation.
+Worktree: /Users/michael/Dev/zazzcode/VCX-nestjs-wt/release. Branch: phase-5-release. Commit and push there only.
 Specification: .zazz/specifications/005-release.md. Read AGENTS.md, then the specification whole.
 The verification runs in a fresh clone of the branch, outside every worktree, with the two database caches moved aside first and put back after.
 Nothing else runs on the lab's ports while the clone's suites run.

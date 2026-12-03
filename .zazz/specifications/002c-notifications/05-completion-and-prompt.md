@@ -54,8 +54,8 @@ Session start protocol:
 Paste this into a fresh implementation session:
 
 ```text
-You are continuing in the worktree at /Users/michael/Dev/zazzcode/vuln-nestjs-wt/notifications, on
-branch phase-2c-notifications. Your task is to deliver the notifications service of vuln-nestjs.
+You are continuing in the worktree at /Users/michael/Dev/zazzcode/VCX-nestjs-wt/notifications, on
+branch phase-2c-notifications. Your task is to deliver the notifications service of VCX-nestjs.
 
 Specification: .zazz/specifications/002c-notifications.md
 Run log: .zazz/ephemeral/002c-notifications-run-log.md (local only)
@@ -97,7 +97,7 @@ VERIFIER
 After the DoD checklist is green, dispatch a fresh sub-agent if the harness allows it:
 
   "You are verifying Step 2c, the notifications service, in
-  /Users/michael/Dev/zazzcode/vuln-nestjs-wt/notifications. Read the specification at
+  /Users/michael/Dev/zazzcode/VCX-nestjs-wt/notifications. Read the specification at
   .zazz/specifications/002c-notifications.md and the run log beside it. For each acceptance
   criterion AC1 to AC17, verify it by running the cited test or command. Confirm with
   git diff --stat 421d2a4..HEAD that the change matches §3. Check each invariant of AGENTS.md

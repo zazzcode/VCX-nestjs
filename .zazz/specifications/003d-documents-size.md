@@ -1,6 +1,6 @@
 # Documents under 400 lines — Deliverable Specification
 
-**Worktree / branch:** `vuln-nestjs-wt/docsize` / `phase-3d-documents-size`
+**Worktree / branch:** `VCX-nestjs-wt/docsize` / `phase-3d-documents-size`
 **Feature:** VCX, the deliberately vulnerable NestJS lab · **Milestone:** after the package scope, before the code files and Step 5
 **Deliverable:** every document of the repository stays under about 400 lines and is organized to be found: the four family modules and the three specifications over the line become a folder each — an index with a table of contents, and files holding the sections whole — and every other document of about 150 lines or more gains a table of contents at its top; every link follows
 **Project Owner / Deliverable Owner:** the Project Owner · **Drafted:** 2026-11-28
@@ -193,7 +193,7 @@ Every file this deliverable changes, adds or removes is Markdown under `docs/` o
 
 ## 5. Agent implementation rules
 
-Commit and push to `phase-3d-documents-size` only; never merge, never touch another branch or worktree. Every command runs in `/Users/michael/Dev/zazzcode/vuln-nestjs-wt/docsize`; scripts and records live under its `.zazz/ephemeral/`.
+Commit and push to `phase-3d-documents-size` only; never merge, never touch another branch or worktree. Every command runs in `/Users/michael/Dev/zazzcode/VCX-nestjs-wt/docsize`; scripts and records live under its `.zazz/ephemeral/`.
 
 **No port of the lab is needed.** Nothing is started, nothing is re-run: invariant 9 is kept by carrying every line.
 
@@ -294,8 +294,8 @@ The shape of a file of a scenario:
 ## 12. Agent implementation prompt
 
 ```text
-You are the Contributor Agent of .zazz/specifications/003d-documents-size.md of vuln-nestjs, a deliberately vulnerable NestJS lab.
-Worktree: /Users/michael/Dev/zazzcode/vuln-nestjs-wt/docsize — every command and file path is inside it.
+You are the Contributor Agent of .zazz/specifications/003d-documents-size.md of VCX-nestjs, a deliberately vulnerable NestJS lab.
+Worktree: /Users/michael/Dev/zazzcode/VCX-nestjs-wt/docsize — every command and file path is inside it.
 Branch: phase-3d-documents-size. Commit and push there only. Never merge, never touch another branch or worktree.
 Read AGENTS.md, then the specification whole, then its section 1. You work by script: nothing is moved or written by hand, and every script lives under .zazz/ephemeral/ of the worktree.
 You start nothing: no lab, no service, no test which takes a port. No sentence, command or output of a scenario changes.

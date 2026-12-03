@@ -24,7 +24,7 @@ Read this specification end to end first.
 
 ### 1.c Prior Specifications In This Delivery Effort
 
-N/A. This is the first deliverable specification. Step 0 was the plan and the [service specifications](../../project/services/README.md), merged in [pull request 1](https://github.com/zazzcode/vuln-nestjs/pull/1).
+N/A. This is the first deliverable specification. Step 0 was the plan and the [service specifications](../../project/services/README.md), merged in [pull request 1](https://github.com/zazzcode/VCX-nestjs/pull/1).
 
 ### 1.d Standards
 
