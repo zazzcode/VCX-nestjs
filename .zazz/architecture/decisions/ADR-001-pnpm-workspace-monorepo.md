@@ -20,7 +20,7 @@ One repository with a pnpm workspace. Each service is its own package under `app
 | --- | --- |
 | The NestJS CLI's monorepo mode: one root `package.json`, one dependency tree, several projects in `nest-cli.json` | One dependency tree cannot attribute a finding to a service. The same library cannot be at two versions in two services. It defeats the reason for the split |
 | Four repositories | A schema change is four pull requests in four repositories. Nothing can start the whole lab from one checkout. Reviewing one deliverable means reviewing across repositories |
-| npm or yarn workspaces | Equivalent in shape. pnpm is chosen because [vuln-nextjs](https://github.com/zazzcode/vuln-nextjs) uses it, so the two labs are installed and maintained the same way |
+| npm or yarn workspaces | Equivalent in shape. pnpm is a given of the plan, not a choice of this decision (A2 in the [project plan](../../project/project-plan.md#5-constraints-and-assumptions)) |
 
 ## Consequences
 

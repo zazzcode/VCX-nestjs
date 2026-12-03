@@ -171,7 +171,7 @@ Three facts about these versions that the table alone does not show:
 | Strictness | `strict: true`. `strictPropertyInitialization: false`, because DTOs and models are declared and then filled |
 | Lint and format | oxlint with type-aware rules, and Prettier with single quotes and trailing commas: the NestJS 12 scaffold's settings |
 | Versions | Exact, in every `package.json`. No carets. `saveExact: true` in `pnpm-workspace.yaml` |
-| Install scripts | Off for everything, as in vuln-nextjs. The two database packages download at first use, not at install. pnpm 12 stops the install until the build scripts of `protobufjs` and `@apollo/protobufjs` are denied under `allowBuilds` in `pnpm-workspace.yaml` |
+| Install scripts | Off for everything. The two database packages download at first use, not at install. pnpm 12 stops the install until the build scripts of `protobufjs` and `@apollo/protobufjs` are denied under `allowBuilds` in `pnpm-workspace.yaml` |
 | Test names | `*.spec.ts` beside the code for unit tests. `*.int-spec.ts` in `test/` for integration. `*.e2e-spec.ts` under `tests/e2e/` |
 | Mocks | Vitest's `vi.fn()`. Jest is not installed |
 | Identifiers | Neutral names in code. No `vuln`, `unsafe` or `safe` in an identifier or a path |

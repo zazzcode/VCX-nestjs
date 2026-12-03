@@ -127,7 +127,6 @@ Each step is one feature branch and one pull request, opened as a draft with its
 
 ## Related
 
-- [vuln-nextjs](https://github.com/zazzcode/vuln-nextjs): the same approach for Next.js. This lab carries over its conventions: stable IDs, protected counterparts, generated ground truth.
 - [NestJS documentation](https://docs.nestjs.com/) and [NestJS on GitHub](https://github.com/nestjs).
 - [NestJS GraphQL federation sample](https://github.com/nestjs/nest/tree/master/sample/31-graphql-federation-code-first) and [GraphQL API example](https://github.com/nestjs/example-graphql-api): the code-first patterns this lab follows.
 - [Zazz methodology](https://github.com/zazzcode/zazz-skills): the process `.zazz/` follows, adapted.

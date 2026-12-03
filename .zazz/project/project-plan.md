@@ -34,7 +34,7 @@ We are building a tool that scans web applications and microservices for securit
 - **The weaknesses are deliberate and known.** A finding can be compared with an expected finding, so a miss is a false negative and a report against clean code is a false positive.
 - **The application uses the stack we care about.** NestJS with the Fastify adapter, GraphQL federation, HTTP/2 between services, TypeORM, MongoDB and MySQL.
 
-The existing [vuln-nextjs](https://github.com/zazzcode/vuln-nextjs) lab covers Next.js. This repository covers the NestJS microservice shape.
+This repository covers the NestJS microservice shape.
 
 ## 3. Goals and non-goals
 
@@ -95,7 +95,7 @@ The existing [vuln-nextjs](https://github.com/zazzcode/vuln-nextjs) lab covers N
 | ID | Assumption | If wrong |
 | --- | --- | --- |
 | A1 | The methodology referred to is the [Zazz methodology](https://github.com/zazz-skills). The link was missing from the request. **Confirmed by the Project Owner on 2026-11-26** | — |
-| A2 | pnpm and Node 24 are used, as in vuln-nextjs | Minor: the workspace and script names change |
+| A2 | pnpm and Node 24 are used | Minor: the workspace and script names change |
 | A3 | The third backend service is `notifications` (price alerts and webhooks). It is the natural home for request forgery, template injection and command injection | It is dropped with its scenarios; the gateway and two services still meet the constraints |
 | A4 | The NestJS 12 line stays current for the life of this lab | Versions are re-pinned per phase; exact pins are kept |
 | A5 | Deliberate flaws are added *after* the functional baseline of their service, as twin operations in separate files | The functional work would have to carry the flaws; more rework per review |
@@ -176,7 +176,7 @@ Rules:
 | R8 | The catalogue is large. One review may be too big to absorb | Medium | One sub-agent per service keeps each review to one service. A service that is still too large is split: its safe operations in one pull request, its vulnerable ones in the next |
 | R12 | Four sub-agents work at the same time and could edit the same file | Medium | Each writes only inside its own service directory. Everything shared belongs to the lead agent. A sub-agent that needs a shared change stops and asks |
 | R9 | Several scenarios can execute code on the host that runs the lab (deserialization, `eval`, command injection) | Certain, by design | Loopback only, fake data, no real secrets on the machine that runs it, a warning in README and SECURITY.md |
-| R10 | GitHub flags the vulnerable pins through Dependabot security alerts and automated pull requests | High | The Project Owner turns off Dependabot security updates for this repository, as in vuln-nextjs |
+| R10 | GitHub flags the vulnerable pins through Dependabot security alerts and automated pull requests | High | The Project Owner turns off Dependabot security updates for this repository |
 | R11 | Killing the lab instead of stopping it can leave a temporary data directory behind | Low | The launcher stops the database engines on every exit it can intercept, and the documentation says to stop the lab as a whole |
 
 ## 10. Open questions
@@ -189,8 +189,8 @@ Each has a default the plan follows. Change any of them in review.
 | Q2 | Is the third backend service wanted, or should the lab stay at two? | `notifications`, because it gives request forgery, template injection and command injection a real home |
 | Q3 | Should the specification be reviewed on its own before implementation, in a separate pull request? | One pull request per deliverable: the specification is its first commit, and the PR opens as a draft until it is approved |
 | Q4 | Which authentication and validation patterns should the baseline use? | The established ones: `@nestjs/jwt` with custom guards, and class-validator DTOs. NestJS 12 also teaches `@nestjs/authentication` and Zod schemas; they are an optional later variant. See [../architecture/decisions/ADR-007-auth-and-validation-patterns.md](../architecture/decisions/ADR-007-auth-and-validation-patterns.md) |
-| Q5 | Should vulnerable operations carry a sink marker comment (`// SQL-001 / CWE-89: …`), as most of vuln-nextjs does? | Yes, with neutral identifiers and file names, as in vuln-nextjs. A marker reveals the answer to a scanner that reads comments. The release step can add a holdout batch without markers |
-| Q6 | May the plan use default ports 3000 (gateway) and 3101 to 3103 (services)? vuln-nextjs uses 3000 and 3001 | Yes; every port is an environment variable |
+| Q5 | Should vulnerable operations carry a sink marker comment (`// SQL-001 / CWE-89: …`)? | Yes, with neutral identifiers and file names. A marker reveals the answer to a scanner that reads comments. The release step can add a holdout batch without markers |
+| Q6 | May the plan use default ports 3000 (gateway) and 3101 to 3103 (services)? | Yes; every port is an environment variable |
 | Q7 | Should NestJS Observe, which the NestJS 12 scaffold wires in, stay out? | Out. The lab sends no telemetry |
 | Q8 | Is a holdout batch wanted at release? | **Not asked for by 2026-12-01, and none was added for version 1.** The question stays open for a later version |
 | Q9 | Which backend service uses the Express adapter? The Project Owner approved the design without naming one | `notifications`, the default. It keeps the gateway and the money path between `trading` and `accounts` on Fastify with HTTP/2 between them. The alternative is `accounts`, which would move the upload, cookie and form handling to Express idioms |

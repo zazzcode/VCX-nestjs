@@ -34,10 +34,7 @@ This repository has no `standards/` directory and no `standards/index.yaml`. [AG
 
 ### 1.e Existing Code References
 
-Nothing in this repository can run yet. Two references are read from outside it:
-
-- `vuln-nextjs`, at commit `b97bfc7` on this machine's clone: `scripts/check-scenarios.mjs` and `scripts/check-audit.mjs` — the ground-truth design this lab carries over.
-- `vuln-nextjs`, `pnpm-workspace.yaml` — `saveExact` and `allowBuilds`.
+Nothing in this repository can run yet.
 
 ### 1.f Project Orientation
 

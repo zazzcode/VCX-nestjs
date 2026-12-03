@@ -23,13 +23,13 @@ The list, with every advisory, is in [`docs/vulnerabilities/dependencies.md`](..
 | --- | --- |
 | An old version of NestJS itself | Two framework generations in one repository do not mix: NestJS 12 is ESM-only and NestJS 11 is not. Shared libraries would have to be built twice |
 | The same vulnerable version in every workspace | The scanner finds it, but there is nothing to attribute and no control |
-| Libraries with a steady stream of new advisories, such as `axios` and `handlebars` | Each new advisory moves the snapshot. vuln-nextjs leaves them out for that reason, and so does this lab |
+| Libraries with a steady stream of new advisories, such as `axios` and `handlebars` | Each new advisory moves the snapshot. This lab leaves them out for that reason |
 | Any release that is malware | Vulnerable code is a scenario. Malicious code is not |
 
 ## Consequences
 
 - The audit snapshot changes over time as new advisories appear for pinned versions. Adding them is routine; removing one is not.
-- GitHub will flag the pins. Dependabot security updates are turned off for this repository, as in vuln-nextjs (risk R10 in the [project plan](../../project/project-plan.md#9-risks-and-mitigations)).
+- GitHub will flag the pins. Dependabot security updates are turned off for this repository (risk R10 in the [project plan](../../project/project-plan.md#9-risks-and-mitigations)).
 - Each pin is validated when it is installed, in Step 4. A pin that does not install or breaks its service is replaced by a candidate from the dependency document.
 - Two pins have no control workspace, because only one service uses that library (`ejs`, `mysql2`), and one has no corrected version at all (`node-serialize`).
 
