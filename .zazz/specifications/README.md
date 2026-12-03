@@ -47,8 +47,11 @@ The steps are defined in the [implementation plan](../project/implementation-pla
 | [`006-user-docs.md`](006-user-docs.md) | The user-facing diagrams and the consolidated Postman walkthrough, beside the documentation pass | `phase-6b-user-docs` | Merged on 2026-12-01 in [pull request 19](https://github.com/zazzcode/VCX-nestjs/pull/19) |
 | — none: the lead's own commits | The project overview and the per-service pages, derived from the catalogue | `phase-6-service-docs` | Merged on 2026-11-29 in [pull request 18](https://github.com/zazzcode/VCX-nestjs/pull/18) |
 | — none: the lead's own commits | The three lint warnings that #15's build left, found by the release's verification | `phase-3h-lint-warnings` | Merged on 2026-12-01 in [pull request 21](https://github.com/zazzcode/VCX-nestjs/pull/21) |
+| — none: the lead's own commits | The repository's name, `VCX-nestjs` since 2026-12-03, in every document and in what is named after it; and no document referring to another lab | `phase-6c-repo-name` | Opened as a draft on 2026-12-03: [pull request 22](https://github.com/zazzcode/VCX-nestjs/pull/22) |
 
 The specifications up to `003b-cleanup.md` name the workspace packages as they were until [pull request 11](https://github.com/zazzcode/VCX-nestjs/pull/11): `@zazzles/exchange-*`, since `@vcx/*`.
+
+The repository was named `vuln-nestjs` until 2026-12-03, when it became `VCX-nestjs` in [pull request 22](https://github.com/zazzcode/VCX-nestjs/pull/22). Every document follows the new name, the completed specifications included. One line keeps the old one on purpose: the list of what [`003c-package-scope.md`](003c-package-scope.md) left alone names the repository as it was called then.
 
 ## What every deliverable specification cites
 
