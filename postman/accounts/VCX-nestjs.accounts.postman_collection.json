@@ -1660,7 +1660,7 @@
                 "exec": [
                   "pm.test('the repository manifest answers through a document route', () => {",
                   "  pm.response.to.have.status(200);",
-                  "  pm.expect(pm.response.json().name).to.eql('vuln-nestjs');",
+                  "  pm.expect(pm.response.json().name).to.eql('vcx-nestjs');",
                   "});"
                 ]
               }

@@ -154,7 +154,7 @@ describe('what needs building first', () => {
 
   beforeAll(() => {
     // A repository with nothing built in it.
-    root = mkdtempSync(path.join(tmpdir(), 'vuln-nestjs-start-spec-'));
+    root = mkdtempSync(path.join(tmpdir(), 'vcx-nestjs-start-spec-'));
   });
 
   afterAll(() => {
@@ -260,7 +260,7 @@ describe('what a run can leave behind', () => {
   });
 
   test('counts a mongod data directory, a mysqld one, and nothing else under the temporary folder', () => {
-    const base = mkdtempSync(path.join(tmpdir(), 'vuln-nestjs-temp-'));
+    const base = mkdtempSync(path.join(tmpdir(), 'vcx-nestjs-temp-'));
     try {
       mkdirSync(path.join(base, 'mongo-mem-abc123'));
       mkdirSync(path.join(base, 'mysqlmsn', 'dbs', '7f0e'), {

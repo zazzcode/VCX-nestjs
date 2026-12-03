@@ -67,7 +67,7 @@ And `signIn` with the same values as variables: `BAD_USER_INPUT` — the argumen
 
 `apps/accounts/test/scenarios/mongo.int-spec.ts`, `MONGO-001`: the operator body signs in as `u-admin`; `signIn` refuses it as `BAD_USER_INPUT`; the typed route answers 400.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `MONGO-001: the operator body signs in as the administrator`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries the request `MONGO-001: the operator body signs in as the administrator`.
 
 <a id="mongo-002"></a>
 ## MONGO-002 — a JSON filter forwarded to `find`
@@ -116,7 +116,7 @@ An ordinary user's token. The same value as the enum argument of `users`: `BAD_U
 
 `apps/accounts/test/scenarios/mongo.int-spec.ts`, `MONGO-002`: the operator filter answers the administrator's document with its hash; both counterparts refuse the same value.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `MONGO-002: findUsers with an operator as the filter`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries the request `MONGO-002: findUsers with an operator as the filter`.
 
 <a id="mongo-003"></a>
 ## MONGO-003 — the bracketed query string is the filter
@@ -171,7 +171,7 @@ And on the search route, through its DTO: 400 as well.
 
 `apps/accounts/test/scenarios/mongo.int-spec.ts`, `MONGO-003`: the bracketed operator answers the administrators with hashes; both flat routes answer 400.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `MONGO-003: the bracketed filter route`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries the request `MONGO-003: the bracketed filter route`.
 
 <a id="mongo-004"></a>
 ## MONGO-004 — text interpolated into `$regex`
@@ -227,7 +227,7 @@ No user is named `.*`: the text is a literal to match. `searchUsers` answers `[]
 
 `apps/accounts/test/scenarios/mongo.int-spec.ts`, `MONGO-004`: `".*"` returns six users through the pattern; both counterparts return none for the same text.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `MONGO-004: findUsersByName with a pattern`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries the request `MONGO-004: findUsersByName with a pattern`.
 
 <a id="mongo-005"></a>
 ## MONGO-005 — the caller names the sort and the projection
@@ -277,7 +277,7 @@ Six rows, one key each. The same intent through the enum: `users(orderBy: PASSWO
 
 `apps/accounts/test/scenarios/mongo.int-spec.ts`, `MONGO-005`: the caller-named projection answers six hash-only rows ordered by hash; the enum counterpart is refused by the schema; the search counterpart answers its fixed order.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `MONGO-005: the caller names the projection and the sort`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries the request `MONGO-005: the caller names the projection and the sort`.
 
 <a id="mongo-006"></a>
 ## MONGO-006 — the preferences document is the `$set`
@@ -325,4 +325,4 @@ Bob is an administrator now, and the same mutation said so. The same document to
 
 `apps/accounts/test/scenarios/mongo.int-spec.ts`, `MONGO-006`: the role write lands and the answer says `ADMIN`; both counterparts refuse the same document (then the lab reset restores Bob).
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `MONGO-006: the preferences document is the $set`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries the request `MONGO-006: the preferences document is the $set`.

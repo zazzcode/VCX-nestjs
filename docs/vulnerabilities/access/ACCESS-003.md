@@ -46,4 +46,4 @@ The same input on Bob's token to `createUser`: `FORBIDDEN`. To `POST /internal/a
 
 `apps/accounts/test/scenarios/crypto-access.int-spec.ts`, `ACCESS-003`: the marker account is created `ADMIN` on Bob's token and the counts say so; both counterparts refuse the same input.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `ACCESS-003: Bob's token opens an administrator's account`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries the request `ACCESS-003: Bob's token opens an administrator's account`.

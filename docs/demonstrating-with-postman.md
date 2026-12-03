@@ -69,10 +69,10 @@ In Postman, import `postman/local.postman_environment.json` and the four collect
 
 | File | Calls |
 | --- | --- |
-| `postman/gateway/vuln-nestjs.gateway.postman_collection.json` | the gateway (`{{gatewayUrl}}`) |
-| `postman/accounts/vuln-nestjs.accounts.postman_collection.json` | `accounts` through its relay (`{{accountsUrl}}`) |
-| `postman/trading/vuln-nestjs.trading.postman_collection.json` | `trading` through its relay (`{{tradingUrl}}`) |
-| `postman/notifications/vuln-nestjs.notifications.postman_collection.json` | `notifications` directly (`{{notificationsUrl}}`) |
+| `postman/gateway/VCX-nestjs.gateway.postman_collection.json` | the gateway (`{{gatewayUrl}}`) |
+| `postman/accounts/VCX-nestjs.accounts.postman_collection.json` | `accounts` through its relay (`{{accountsUrl}}`) |
+| `postman/trading/VCX-nestjs.trading.postman_collection.json` | `trading` through its relay (`{{tradingUrl}}`) |
+| `postman/notifications/VCX-nestjs.notifications.postman_collection.json` | `notifications` directly (`{{notificationsUrl}}`) |
 
 The environment gives the addresses — `accountsUrl` and `tradingUrl` already point at the relays — and four token variables, `accessToken` (Alice), `adminToken`, `bobToken` and `internalToken` (the service token). They ship **empty**: each run of the lab signs its own tokens with a secret made fresh at start and printed nowhere, so no usable token is committed. Fill them with a session of your own from the sign-in requests in the `accounts` collection, or run the whole set under Newman, which injects the run's tokens for you (next section).
 

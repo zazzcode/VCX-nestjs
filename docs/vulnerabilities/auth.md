@@ -69,7 +69,7 @@ In Burp: sign the token as above, put it in `Authorization: Bearer`, repeat the 
 
 `apps/accounts/test/scenarios/auth.int-spec.ts`, `AUTH-001`: the forged token reads the administrator's record through `whoAmI`; the identical token is `UNAUTHENTICATED` for `me` and for `sessionInfo`.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `AUTH-001: the published key forges an administrator token`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries the request `AUTH-001: the published key forges an administrator token`.
 
 <a id="auth-002"></a>
 ## AUTH-002 — a decoded token treated as proof
@@ -118,7 +118,7 @@ The same unsigned token to `me`: `UNAUTHENTICATED`. To `introspect` (with a real
 
 `apps/accounts/test/scenarios/auth.int-spec.ts`, `AUTH-002`: the unsigned token answers the administrator on the decoded route; `me` refuses it; `introspect` says `active: false`.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `AUTH-002: the decoded route believes an unsigned token`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries the request `AUTH-002: the decoded route believes an unsigned token`.
 
 <a id="auth-003"></a>
 ## AUTH-003 — no lockout on the quick alias
@@ -177,7 +177,7 @@ Six attempts, no lock. The password in the log (INFO-001 is the same line). Afte
 
 `apps/accounts/test/rate-limit.int-spec.ts`: the typed route lets ten attempts through and answers the eleventh and twelfth with 429. The file starts a service of its own, because the limiter counts every call from the same address and the ten can be counted from zero only there.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `AUTH-003: quickSignIn answers the sixth attempt after five wrong passwords`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries the request `AUTH-003: quickSignIn answers the sixth attempt after five wrong passwords`.
 
 <a id="auth-004"></a>
 ## AUTH-004 — the legacy sign-out revokes nothing
@@ -230,7 +230,7 @@ $ curl -s $RELAY/graphql -H 'content-type: application/json' -H "authorization: 
 
 `apps/accounts/test/scenarios/auth.int-spec.ts`, `AUTH-004`: after `signOutLegacy`, `me` still answers; after `signOut` and after `revoke`, it is `UNAUTHENTICATED`.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries two requests: `AUTH-004: signOutLegacy answers true` and `AUTH-004: the same token still authenticates`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries two requests: `AUTH-004: signOutLegacy answers true` and `AUTH-004: the same token still authenticates`.
 
 <a id="auth-005"></a>
 ## AUTH-005 — the answer differs for an account that exists
@@ -286,4 +286,4 @@ And `signIn` answers `"The email or the password is wrong"` for both a wrong ema
 
 `apps/accounts/test/scenarios/auth.int-spec.ts`, `AUTH-005`: `checkAccount` separates the two addresses; the counterparts answer identically for both.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `AUTH-005: checkAccount separates the existing from the missing`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries the request `AUTH-005: checkAccount separates the existing from the missing`.

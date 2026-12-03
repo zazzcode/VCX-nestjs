@@ -37,14 +37,14 @@ From the repository root (the start command's own working directory):
 
 ```console
 $ curl -s $RELAY/internal/documents/file/package.json -H "authorization: Bearer $ALICE" | jq .name
-"vuln-nestjs"
+"vcx-nestjs"
 ```
 
 The repository's manifest, read through a document route. From a test, whose service runs in `apps/accounts`, the same climb is spelled:
 
 ```console
 $ curl -s $RELAY/internal/documents/file/..%2F..%2Fpackage.json -H "authorization: Bearer $ALICE" | jq .name
-"vuln-nestjs"
+"vcx-nestjs"
 ```
 
 The same traversal against the counterparts:
@@ -75,7 +75,7 @@ No document carries that name, and the bytes of one that did would be read from 
 
 `apps/accounts/test/scenarios/fs.int-spec.ts`, `FS-001`: `..%2F..%2Fpackage.json` answers the repository manifest; the id route serves the seeded PNG as an attachment; the by-name route answers 404 for the traversal.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries two requests: `FS-001: the file name is the path` and `FS-001: the by-name counterpart refuses the climb`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries two requests: `FS-001: the file name is the path` and `FS-001: the by-name counterpart refuses the climb`.
 
 <a id="fs-002"></a>
 ## FS-002 — the upload is stored under its own name
@@ -130,7 +130,7 @@ and the files on disk are `<uuid>.txt`, inside the documents directory, whatever
 
 `apps/accounts/test/scenarios/fs.int-spec.ts`, `FS-002`: the legacy upload writes `outside-zazzles.txt` in the store's root and not in `documents`; both protected counterparts store uuid-named files inside and nothing outside.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `FS-002: the upload is stored under its own name`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries the request `FS-002: the upload is stored under its own name`.
 
 <a id="fs-003"></a>
 ## FS-003 — any type accepted, HTML included
@@ -186,7 +186,7 @@ $ curl -s $RELAY/internal/documents/checked -H "authorization: Bearer $ALICE" \
 
 `apps/accounts/test/scenarios/fs.int-spec.ts`, `FS-003`: the legacy route accepts the HTML upload with its content type; the first protected counterpart refuses the extension; the checked route also refuses a lying signature.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries two requests: `FS-003: any type accepted, HTML included` and `FS-003: the safe upload refuses the extension`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries two requests: `FS-003: any type accepted, HTML included` and `FS-003: the safe upload refuses the extension`.
 
 <a id="fs-004"></a>
 ## FS-004 — path traversal in a report download
@@ -272,4 +272,4 @@ $ curl -s $URL/internal/reports/file/..%2F..%2Fpackage.json -H "authorization: B
 - **Counterpart 1:** the by-id counterpart: the name comes from the database row, and an id nothing stores is 404.
 - **Counterpart 2:** the file counterpart refuses the traversal: `FORBIDDEN`, outside the directory.
 
-The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` carries the request `FS-004 the traversal reads this service’s manifest`.
+The collection `postman/trading/VCX-nestjs.trading.postman_collection.json` carries the request `FS-004 the traversal reads this service’s manifest`.

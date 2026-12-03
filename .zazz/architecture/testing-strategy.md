@@ -71,7 +71,7 @@ The Project Owner asked for Postman and Newman or another recommended tool, and 
 
 | Piece | Path | Notes |
 | --- | --- | --- |
-| Collections | `postman/<service>/vuln-nestjs.<service>.postman_collection.json` | One per microservice, calling that service on its own address, and one for the gateway. Each service's builder owns its folder. A GraphQL request is a `POST` with a JSON body of `query` and `variables` |
+| Collections | `postman/<service>/VCX-nestjs.<service>.postman_collection.json` | One per microservice, calling that service on its own address, and one for the gateway. Each service's builder owns its folder. A GraphQL request is a `POST` with a JSON body of `query` and `variables` |
 | Environment | `postman/local.postman_environment.json` | The addresses on the lab's default ports, and four token variables left empty |
 | Requests | one per scenario | With a test script that asserts what was gained, or why it was refused |
 | Runner | `pnpm test:api` | Starts the lab through the launcher's own code, gives Newman the addresses of the run and tokens it makes for three fake users, in memory and written nowhere, runs every collection to the end, and stops the lab under the end-to-end suite's checks |

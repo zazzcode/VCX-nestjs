@@ -71,4 +71,4 @@ $ curl -s $URL/graphql -H 'content-type: application/json' -H "authorization: Be
 - **Counterpart 1:** the convertExact counterpart: a decimal library, half up, 8.20.
 - **Counterpart 2:** the placeOrder counterpart carries 8.2 as integer minor units.
 
-The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` carries the request `LOGIC-004 convert loses a minor unit to the float`.
+The collection `postman/trading/VCX-nestjs.trading.postman_collection.json` carries the request `LOGIC-004 convert loses a minor unit to the float`.

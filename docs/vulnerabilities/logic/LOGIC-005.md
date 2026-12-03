@@ -113,4 +113,4 @@ Both calls answer `FILLED`, and nothing is credited twice: the same two readings
 - **Counterpart 1:** the tickPrices counterpart, twice in parallel: filled once, one trade.
 - **Counterpart 2:** the settleOrder counterpart, the same tick twice: one trade, the unique key.
 
-The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` carries the request `LOGIC-005 matchOrder fills an open order`.
+The collection `postman/trading/VCX-nestjs.trading.postman_collection.json` carries the request `LOGIC-005 matchOrder fills an open order`.

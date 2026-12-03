@@ -66,7 +66,7 @@ One digest for both accounts. The same password through `createUser` or `POST /i
 
 `apps/accounts/test/scenarios/legacy-client.int-spec.ts`, `CRYPTO-001`: two sign-ups store one identical `$sha1$` hash; `createUser` and the admin route store two different scrypt hashes for the same password.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries three requests: `CRYPTO-001: the first sign-up with the shared password`, `CRYPTO-001: the second sign-up, the same password` and `CRYPTO-001: both accounts hold one unsalted hash`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries three requests: `CRYPTO-001: the first sign-up with the shared password`, `CRYPTO-001: the second sign-up, the same password` and `CRYPTO-001: both accounts hold one unsalted hash`.
 
 <a id="crypto-002"></a>
 ## CRYPTO-002 — the recovery code of the old client comes from `Math.random()`
@@ -120,7 +120,7 @@ $ curl -s $RELAY/graphql -H 'content-type: application/json' \
 
 `apps/accounts/test/scenarios/legacy-client.int-spec.ts`, `CRYPTO-002`: with `Math.random` stubbed to `0.42` the code is the predicted one; `requestPasswordReset` answers the same for both cases and returns no code; `resetPassword` hands out random bytes.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `CRYPTO-002: recoverPassword answers the code itself`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries the request `CRYPTO-002: recoverPassword answers the code itself`.
 
 <a id="crypto-003"></a>
 ## CRYPTO-003 — the committed fallback secret verifies tokens
@@ -171,4 +171,4 @@ The same token against `me`: `UNAUTHENTICATED` — the guard of the protected co
 
 `apps/accounts/test/scenarios/legacy-client.int-spec.ts`, `CRYPTO-003`: a token signed with `LEGACY_FALLBACK_SECRET` reads the administrator through `whoAmI`; `me` and `sessionInfo` refuse the same token.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `CRYPTO-003: whoAmI for a token signed with the committed secret`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries the request `CRYPTO-003: whoAmI for a token signed with the committed secret`.

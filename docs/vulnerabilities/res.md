@@ -59,7 +59,7 @@ $ curl -s -o /dev/null -w '%{http_code}\n' "$RELAY/internal/users/search?q=&limi
 
 `apps/accounts/test/scenarios/proto-re-res.int-spec.ts`, `RES-001`: `usersAll` accepts a hundred thousand and answers every user; `users` and the search route refuse the same number.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries two requests: `RES-001: usersAll accepts a hundred thousand` and `RES-001: the capped counterpart refuses the same limit`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries two requests: `RES-001: usersAll accepts a hundred thousand` and `RES-001: the capped counterpart refuses the same limit`.
 
 <a id="res-002"></a>
 ## RES-002 — no cap on `limit`
@@ -123,4 +123,4 @@ The same limit through the counterparts. `trades(symbol, orderBy, limit, offset)
 - **Counterpart 1:** the trades counterpart caps the same limit at 200.
 - **Counterpart 2:** the tradesNamed counterpart pages at most 200.
 
-The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` carries the request `RES-002 allTrades answers an unbounded limit`.
+The collection `postman/trading/VCX-nestjs.trading.postman_collection.json` carries the request `RES-002 allTrades answers an unbounded limit`.

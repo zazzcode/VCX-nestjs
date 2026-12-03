@@ -70,7 +70,7 @@ And `setPreference(name: THEME, …)` writes the caller's own theme and nothing 
 
 `apps/accounts/test/scenarios/proto-re-res.int-spec.ts`, `PROTO-001` (the last describe of the file): the path write pollutes and the omitted theme gains the marker; the enum mutation writes only its own key; the allowlisted walk refuses `__proto__`.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries three requests: `PROTO-001: the dotted path is walked as written`, `PROTO-001: a cookie that names no theme gains one` and `PROTO-001: the allowlisted walk refuses the path`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries three requests: `PROTO-001: the dotted path is walked as written`, `PROTO-001: a cookie that names no theme gains one` and `PROTO-001: the allowlisted walk refuses the path`.
 
 <a id="proto-002"></a>
 ## PROTO-002 — the settings string is parsed and deep-merged
@@ -125,7 +125,7 @@ The user came from the prototype. The same document as `updatePreferences` input
 
 `apps/accounts/test/scenarios/proto-re-res.int-spec.ts`, `PROTO-002`: the merge pollutes and the omitted userId gains `u-admin`; the typed input cannot be handed the document; `importSettings` leaves the preferences as they were.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries two requests: `PROTO-002: the settings string is merged` and `PROTO-002: a cookie that names no user gains one`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries two requests: `PROTO-002: the settings string is merged` and `PROTO-002: a cookie that names no user gains one`.
 
 <a id="proto-003"></a>
 ## PROTO-003 — a path that reaches every object
@@ -228,4 +228,4 @@ property again before the next one runs:
 - **Counterpart 2:** the input refuses both properties (`BAD_USER_INPUT`)
   and nothing is polluted.
 
-The collection `postman/notifications/vuln-nestjs.notifications.postman_collection.json` carries four requests: `PROTO-003: the channel is off first`, `PROTO-003: a path that reaches every object`, `PROTO-003: the enum refuses the same value` and `PROTO-003: the typed input refuses both properties`.
+The collection `postman/notifications/VCX-nestjs.notifications.postman_collection.json` carries four requests: `PROTO-003: the channel is off first`, `PROTO-003: a path that reaches every object`, `PROTO-003: the enum refuses the same value` and `PROTO-003: the typed input refuses both properties`.

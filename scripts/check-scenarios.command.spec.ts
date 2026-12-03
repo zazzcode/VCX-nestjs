@@ -82,7 +82,7 @@ describe('the command', () => {
       withoutRequestFor = '',
     } = {},
   ): string {
-    const root = mkdtempSync(path.join(tmpdir(), 'vuln-nestjs-catalogue-'));
+    const root = mkdtempSync(path.join(tmpdir(), 'vcx-nestjs-catalogue-'));
     roots.push(root);
     const write = (file: string, content: string) => {
       mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
@@ -102,7 +102,7 @@ describe('the command', () => {
     }
     const idOf = (scenario: { id: string }) => scenario.id;
     write(
-      `${POSTMAN_IN}/lab/vuln-nestjs.lab.postman_collection.json`,
+      `${POSTMAN_IN}/lab/VCX-nestjs.lab.postman_collection.json`,
       JSON.stringify({
         item: [
           {
@@ -267,7 +267,7 @@ describe('a request per scenario', () => {
   });
 
   test('collects the IDs the requests are named after, through the folders, and nothing else', async () => {
-    const root = mkdtempSync(path.join(tmpdir(), 'vuln-nestjs-postman-'));
+    const root = mkdtempSync(path.join(tmpdir(), 'vcx-nestjs-postman-'));
     roots.push(root);
     const collection = {
       item: [
@@ -289,11 +289,7 @@ describe('a request per scenario', () => {
     };
     mkdirSync(path.join(root, POSTMAN_IN, 'lab'), { recursive: true });
     writeFileSync(
-      path.join(
-        root,
-        POSTMAN_IN,
-        'lab/vuln-nestjs.lab.postman_collection.json',
-      ),
+      path.join(root, POSTMAN_IN, 'lab/VCX-nestjs.lab.postman_collection.json'),
       JSON.stringify(collection),
     );
     writeFileSync(
@@ -307,7 +303,7 @@ describe('a request per scenario', () => {
   });
 
   test('is nobody, where there is no collection at all', async () => {
-    const root = mkdtempSync(path.join(tmpdir(), 'vuln-nestjs-postman-'));
+    const root = mkdtempSync(path.join(tmpdir(), 'vcx-nestjs-postman-'));
     roots.push(root);
 
     expect(await requestedIds(root)).toEqual(new Set());

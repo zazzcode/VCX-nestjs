@@ -106,7 +106,7 @@ hidden in its quote — is sent to all three operations:
   the record holds the receiver's answer (`{"received":true}`), and no line
   is the marker.
 
-The collection `postman/notifications/vuln-nestjs.notifications.postman_collection.json` carries the request `OS-001: a title that reaches a shell`.
+The collection `postman/notifications/VCX-nestjs.notifications.postman_collection.json` carries the request `OS-001: a title that reaches a shell`.
 
 <a id="os-002"></a>
 ## OS-002 — an option where a URL was expected
@@ -209,4 +209,4 @@ file the test creates under its own temporary directory holding
 The temporary directory is removed in `afterAll`: nothing of the test
 remains.
 
-The collection `postman/notifications/vuln-nestjs.notifications.postman_collection.json` carries two requests: `OS-002: an option where a URL was expected` and `OS-002: what curl printed, read back from the record`.
+The collection `postman/notifications/VCX-nestjs.notifications.postman_collection.json` carries two requests: `OS-002: an option where a URL was expected` and `OS-002: what curl printed, read back from the record`.

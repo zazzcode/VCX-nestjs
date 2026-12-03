@@ -56,4 +56,4 @@ $ curl -s -o /dev/null -w '%{http_code}\n' "$RELAY/internal/users/lookup?email=a
 
 `apps/accounts/test/scenarios/crypto-access.int-spec.ts`, `ACCESS-005`: the header alone answers the administrator's profile; both counterparts answer 401 to the same headers.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `ACCESS-005: a header believed as identity`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries the request `ACCESS-005: a header believed as identity`.

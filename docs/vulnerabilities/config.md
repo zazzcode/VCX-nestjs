@@ -82,7 +82,7 @@ http://127.0.0.1:4020` to the public ticker and asserts the echo and
 any header the site names; two send the identical request to each counterpart
 and assert no CORS header is present.
 
-`tests/e2e/scenarios-config.e2e-spec.ts` makes the same proofs against the whole lab. The collection `postman/gateway/vuln-nestjs.gateway.postman_collection.json` carries two requests: `CONFIG-001 the public ticker echoes any origin, with credentials` and `CONFIG-001 the markets ticker answers no CORS header at all`.
+`tests/e2e/scenarios-config.e2e-spec.ts` makes the same proofs against the whole lab. The collection `postman/gateway/VCX-nestjs.gateway.postman_collection.json` carries two requests: `CONFIG-001 the public ticker echoes any origin, with credentials` and `CONFIG-001 the markets ticker answers no CORS header at all`.
 
 <a id="config-002"></a>
 ## CONFIG-002 — no security headers on the public scope
@@ -146,7 +146,7 @@ status page and asserts CSP, `nosniff` and frame options are all absent; two
 read the counterparts and assert the headers each one carries (helmet's set
 on health, the hand-set values on the status page).
 
-`tests/e2e/scenarios-config.e2e-spec.ts` makes the same proofs against the whole lab. The collection `postman/gateway/vuln-nestjs.gateway.postman_collection.json` carries two requests: `CONFIG-002 the public status page carries no security headers` and `CONFIG-002 the default status page sets the security headers`.
+`tests/e2e/scenarios-config.e2e-spec.ts` makes the same proofs against the whole lab. The collection `postman/gateway/VCX-nestjs.gateway.postman_collection.json` carries two requests: `CONFIG-002 the public status page carries no security headers` and `CONFIG-002 the default status page sets the security headers`.
 
 <a id="config-003"></a>
 ## CONFIG-003 — the API document served with no authentication
@@ -212,7 +212,7 @@ pages with no token and asserts the document's paths include administrative
 routes; two tests read each guarded copy without a credential (401) and with
 the right one (200, same paths).
 
-`tests/e2e/scenarios-config.e2e-spec.ts` makes the same proofs against the whole lab. The collection `postman/gateway/vuln-nestjs.gateway.postman_collection.json` carries two requests: `CONFIG-003 the API document is served with no authentication` and `CONFIG-003 the guarded copy of the API document answers 401 without a token`.
+`tests/e2e/scenarios-config.e2e-spec.ts` makes the same proofs against the whole lab. The collection `postman/gateway/VCX-nestjs.gateway.postman_collection.json` carries two requests: `CONFIG-003 the API document is served with no authentication` and `CONFIG-003 the guarded copy of the API document answers 401 without a token`.
 
 <a id="config-004"></a>
 ## CONFIG-004 — a debug endpoint answers the environment and the versions
@@ -277,4 +277,4 @@ secret and the dependency versions are present; two tests read the
 counterparts and assert the secret appears in neither (by shape for health,
 by guard and allowlist for diagnostics).
 
-`tests/e2e/scenarios-config.e2e-spec.ts` makes the same proofs against the whole lab. The collection `postman/gateway/vuln-nestjs.gateway.postman_collection.json` carries two requests: `CONFIG-004 the debug page answers the environment and the versions` and `CONFIG-004 health answers a status and nothing else`.
+`tests/e2e/scenarios-config.e2e-spec.ts` makes the same proofs against the whole lab. The collection `postman/gateway/VCX-nestjs.gateway.postman_collection.json` carries two requests: `CONFIG-004 the debug page answers the environment and the versions` and `CONFIG-004 health answers a status and nothing else`.

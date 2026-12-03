@@ -1,6 +1,6 @@
 # ADR-013 — A protected counterpart for every vulnerable operation, and one and a half safe operations for every vulnerable one
 
-**Status:** Decided by the Project Owner, in two steps: on 2026-11-26 to reduce the number of safe routes so the lab is finished sooner, and on 2026-11-27 to fix the ratio at 1.5 to 1. The rule that settles a disagreement between the two parts is the lead agent's, open to the owner's review in [pull request 2](https://github.com/zazzcode/vuln-nestjs/pull/2).
+**Status:** Decided by the Project Owner, in two steps: on 2026-11-26 to reduce the number of safe routes so the lab is finished sooner, and on 2026-11-27 to fix the ratio at 1.5 to 1. The rule that settles a disagreement between the two parts is the lead agent's, open to the owner's review in [pull request 2](https://github.com/zazzcode/VCX-nestjs/pull/2).
 **Date:** 2026-11-27
 
 ## Context

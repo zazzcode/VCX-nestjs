@@ -60,4 +60,4 @@ $ curl -s $RELAY/graphql -H 'content-type: application/json' -H "authorization: 
 
 `apps/accounts/test/scenarios/proto-re-res.int-spec.ts`, `RE-001`: the vulnerable mutation takes seconds for the name (asserted ≥ 1s); both counterparts answer the same refusal in milliseconds.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries two requests: `RE-001: the display-name pattern takes seconds to refuse` and `RE-001: the linear counterpart refuses the same name`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries two requests: `RE-001: the display-name pattern takes seconds to refuse` and `RE-001: the linear counterpart refuses the same name`.

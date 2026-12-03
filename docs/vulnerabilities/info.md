@@ -67,7 +67,7 @@ The email, and no more: `signIn` logs the identity, and the typed route's interc
 
 `apps/accounts/test/scenarios/auth.int-spec.ts`, `INFO-001`: the token route's log contains the password and the token; `signIn`'s contains neither; the typed route's contains the email and not the password.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `INFO-001: the password and the token reach the log`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries the request `INFO-001: the password and the token reach the log`.
 
 <a id="info-002"></a>
 ## INFO-002 — the public diagnostics page answers a failure in full
@@ -159,4 +159,4 @@ test reads `partner/ticker` and asserts the sentence and a well-formed
 request id, nothing of the failure in the answer, and the stack captured in
 the server's log — why each was refused.
 
-`tests/e2e/scenarios-edge.e2e-spec.ts` makes the same proofs against the whole lab, with trading stopped. The collection `postman/gateway/vuln-nestjs.gateway.postman_collection.json` carries three requests: `INFO-002 the public diagnostics page answers the dependency as it was seen`, `INFO-002 the markets ticker answers one shape, with no room for a failure in it` and `INFO-002 the partner ticker answers a request id with every answer`.
+`tests/e2e/scenarios-edge.e2e-spec.ts` makes the same proofs against the whole lab, with trading stopped. The collection `postman/gateway/VCX-nestjs.gateway.postman_collection.json` carries three requests: `INFO-002 the public diagnostics page answers the dependency as it was seen`, `INFO-002 the markets ticker answers one shape, with no room for a failure in it` and `INFO-002 the partner ticker answers a request id with every answer`.

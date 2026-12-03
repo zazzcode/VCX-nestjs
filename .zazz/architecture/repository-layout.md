@@ -16,7 +16,7 @@
 One repository, a pnpm workspace, one package per service.
 
 ```text
-vuln-nestjs/
+VCX-nestjs/
 ├── apps/
 │   ├── gateway/              Fastify, HTTP/1.1 at the edge, Apollo gateway
 │   ├── accounts/             Fastify, HTTP/2, MongoDB, Apollo subgraph

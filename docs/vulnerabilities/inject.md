@@ -90,7 +90,7 @@ The memo is still the same string — as data, not as a cell.
 - **Counterpart 1:** the CSV writes the same memo as text, an apostrophe first.
 - **Counterpart 2:** the JSON export answers `application/json`, as an attachment, with the memo as it was sent.
 
-The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` carries the request `INJECT-001 the raw export writes the memo as a formula`.
+The collection `postman/trading/VCX-nestjs.trading.postman_collection.json` carries the request `INJECT-001 the raw export writes the memo as a formula`.
 
 <a id="inject-002"></a>
 ## INJECT-002 — a label that forges a log line
@@ -195,4 +195,4 @@ the counterpart, with the logger spied where the service runs:
 - **Counterpart 2:** one structured record, on one line, in which `label`
   is a field whose value is the payload.
 
-The collection `postman/notifications/vuln-nestjs.notifications.postman_collection.json` carries two requests: `INJECT-002: a label that forges a log line` and `INJECT-002: the counterpart carries the same label as data`.
+The collection `postman/notifications/VCX-nestjs.notifications.postman_collection.json` carries two requests: `INJECT-002: a label that forges a log line` and `INJECT-002: the counterpart carries the same label as data`.

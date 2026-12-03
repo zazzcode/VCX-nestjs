@@ -35,7 +35,7 @@ describe('FS-001 — the file name is the path', () => {
     });
     expect(response.status).toBe(200);
     expect((await response.json()) as { name: string }).toMatchObject({
-      name: 'vuln-nestjs',
+      name: 'vcx-nestjs',
     });
   });
 

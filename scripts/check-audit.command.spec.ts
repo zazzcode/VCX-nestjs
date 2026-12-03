@@ -78,7 +78,7 @@ describe('the command', () => {
 
   /** A repository holding a snapshot, or none. */
   function repositoryWith(snapshot?: unknown): string {
-    const root = mkdtempSync(path.join(tmpdir(), 'vuln-nestjs-audit-'));
+    const root = mkdtempSync(path.join(tmpdir(), 'vcx-nestjs-audit-'));
     roots.push(root);
     if (snapshot !== undefined) {
       mkdirSync(path.join(root, 'tests'), { recursive: true });

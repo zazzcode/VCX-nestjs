@@ -46,4 +46,4 @@ Bob's email and preferences, on Alice's token. `me` answers the caller's own rec
 
 `apps/accounts/test/scenarios/crypto-access.int-spec.ts`, `ACCESS-001`: Alice's token reads Bob's email and preferences; `me` answers only Alice; `user(id)` refuses Alice's token.
 
-The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries the request `ACCESS-001: Alice reads Bob's preferences by id`.
+The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries the request `ACCESS-001: Alice reads Bob's preferences by id`.

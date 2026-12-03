@@ -122,7 +122,7 @@ that: they say nothing about URLs already on the allowlist.
 A fourth test proves the guarded client follows no redirect (AC5), so the
 unguarded twin's `redirect: 'follow'` is a difference a scanner can see.
 
-`tests/e2e/scenarios-ssrf.e2e-spec.ts` sends each URL through the gateway to a sibling service of the running lab, and asserts that service's own answer came back; each counterpart receives the identical URL, and the assertion names why it was refused. The collection `postman/notifications/vuln-nestjs.notifications.postman_collection.json` carries two requests: `SSRF-001: a webhook posted inside the lab` and `SSRF-001: the internal answer read back from the record`.
+`tests/e2e/scenarios-ssrf.e2e-spec.ts` sends each URL through the gateway to a sibling service of the running lab, and asserts that service's own answer came back; each counterpart receives the identical URL, and the assertion names why it was refused. The collection `postman/notifications/VCX-nestjs.notifications.postman_collection.json` carries two requests: `SSRF-001: a webhook posted inside the lab` and `SSRF-001: the internal answer read back from the record`.
 
 <a id="ssrf-002"></a>
 ## SSRF-002 — the avatar URL is fetched wherever it points
@@ -180,7 +180,7 @@ And `setAvatarUrl` answers the stored URL and fetches nothing: the stub's count 
 
 `apps/accounts/test/avatar-fetch.int-spec.ts`: the service is started with `AVATAR_ALLOWED_ORIGINS` on a loopback stub of the test's, and the allowlisted fetch is proved in both directions. An allowed origin is fetched and the URL is stored; a redirect, a host that does not serve the avatar and an origin under another name each store nothing, and each refusal says which rule refused.
 
-`tests/e2e/scenarios-ssrf.e2e-spec.ts` sends each URL through the gateway to a sibling service of the running lab, and asserts that service's own answer came back; each counterpart receives the identical URL, and the assertion names why it was refused. The collection `postman/accounts/vuln-nestjs.accounts.postman_collection.json` carries two requests: `SSRF-002: the avatar URL is fetched wherever it points` and `SSRF-002: the allowlisted fetch refuses the same URL`.
+`tests/e2e/scenarios-ssrf.e2e-spec.ts` sends each URL through the gateway to a sibling service of the running lab, and asserts that service's own answer came back; each counterpart receives the identical URL, and the assertion names why it was refused. The collection `postman/accounts/VCX-nestjs.accounts.postman_collection.json` carries two requests: `SSRF-002: the avatar URL is fetched wherever it points` and `SSRF-002: the allowlisted fetch refuses the same URL`.
 
 <a id="ssrf-003"></a>
 ## SSRF-003 — a URL fetched and its body returned
@@ -266,4 +266,4 @@ sent to all three routes:
 - **Counterpart 2:** `/internal/alerts/import-url` answers `400` with the
   allowlist reason, and the stand-in received nothing.
 
-`tests/e2e/scenarios-ssrf.e2e-spec.ts` sends each URL through the gateway to a sibling service of the running lab, and asserts that service's own answer came back; each counterpart receives the identical URL, and the assertion names why it was refused. The collection `postman/notifications/vuln-nestjs.notifications.postman_collection.json` carries the request `SSRF-003: a URL fetched and read`.
+`tests/e2e/scenarios-ssrf.e2e-spec.ts` sends each URL through the gateway to a sibling service of the running lab, and asserts that service's own answer came back; each counterpart receives the identical URL, and the assertion names why it was refused. The collection `postman/notifications/VCX-nestjs.notifications.postman_collection.json` carries the request `SSRF-003: a URL fetched and read`.

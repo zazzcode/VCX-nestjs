@@ -1,8 +1,8 @@
-# vuln-nestjs
+# VCX-nestjs
 
 A deliberately vulnerable NestJS application for testing the tools that find security weaknesses in source code and in running web applications (SAST, SCA and DAST). The application is **VCX (Vulnerable Crypto Exchange)**, a small fake cryptocurrency exchange built as NestJS microservices: one gateway that serves a federated GraphQL schema, and three backend services for accounts, trading and notifications.
 
-VCX is the application's name, whatever it is written in. This repository, `vuln-nestjs`, is its NestJS implementation.
+VCX is the application's name, whatever it is written in. This repository, `VCX-nestjs`, is its NestJS implementation. It was named `vuln-nestjs` until 2026-12-03; the old address still redirects here.
 
 > ⚠️ **This application is intentionally vulnerable.** It is a sample that is started, preloaded with fake data, exercised, and shut down. Run it only on a machine you control, on `127.0.0.1`, and stop it afterwards. Never deploy it or expose it on a network.
 
@@ -62,13 +62,13 @@ The IDs are in [`.zazz/project/scenario-catalog.md`](.zazz/project/scenario-cata
 
 ## Status
 
-**Version 1 is built, and verified from a clean clone.** All 77 scenarios are in the application code, each with its exploit test, its protected counterpart, its Postman request, its write-up and its catalogue entry, and each is proven end to end through the gateway. The eight dependency pins are installed, one service at a time. On 2026-12-01 a fresh clone was installed, started with the two database binaries downloaded from nothing, run against every success criterion of the plan, and stopped with nothing left ([pull request 20](https://github.com/zazzcode/vuln-nestjs/pull/20)). The tag is `v1.0.0`.
+**Version 1 is built, and verified from a clean clone.** All 77 scenarios are in the application code, each with its exploit test, its protected counterpart, its Postman request, its write-up and its catalogue entry, and each is proven end to end through the gateway. The eight dependency pins are installed, one service at a time. On 2026-12-01 a fresh clone was installed, started with the two database binaries downloaded from nothing, run against every success criterion of the plan, and stopped with nothing left ([pull request 20](https://github.com/zazzcode/VCX-nestjs/pull/20)). The tag is `v1.0.0`.
 
 | Milestone | Step | Status |
 | --- | --- | --- |
-| M1 Running skeleton | 1, the scaffolding | Built, 2026-11-27: [pull request 2](https://github.com/zazzcode/vuln-nestjs/pull/2) |
+| M1 Running skeleton | 1, the scaffolding | Built, 2026-11-27: [pull request 2](https://github.com/zazzcode/VCX-nestjs/pull/2) |
 | M2 The services | 2, one sub-agent per service | Built, 2026-11-27 and 28: pull requests 3 to 7 |
-| M3 Measurable | 3, integration | Built, 2026-11-28 and 29: [pull request 8](https://github.com/zazzcode/vuln-nestjs/pull/8), then [16](https://github.com/zazzcode/vuln-nestjs/pull/16), every scenario through the gateway, and [17](https://github.com/zazzcode/vuln-nestjs/pull/17) |
+| M3 Measurable | 3, integration | Built, 2026-11-28 and 29: [pull request 8](https://github.com/zazzcode/VCX-nestjs/pull/8), then [16](https://github.com/zazzcode/VCX-nestjs/pull/16), every scenario through the gateway, and [17](https://github.com/zazzcode/VCX-nestjs/pull/17) |
 | M4 Complete vulnerability lab | 4, the dependency pins | Delivered with the services that reach them: the eight pins and the audit snapshot |
 | M5 Released | 5 | Verified and documented, 2026-12-01: pull requests 14 and 20. The tag `v1.0.0` follows the merge |
 
@@ -111,8 +111,8 @@ The layout is in [`.zazz/architecture/repository-layout.md`](.zazz/architecture/
 ## Setup and run
 
 ```bash
-git clone https://github.com/zazzcode/vuln-nestjs.git
-cd vuln-nestjs
+git clone https://github.com/zazzcode/VCX-nestjs.git
+cd VCX-nestjs
 pnpm install --frozen-lockfile
 pnpm build
 git config core.hooksPath .githooks

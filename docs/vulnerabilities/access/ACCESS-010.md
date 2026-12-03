@@ -77,4 +77,4 @@ And the same read-back answers `{"data":{"orderDetails":{"id":"1","userId":"u-al
 - **Counterpart 1:** the input counterpart refuses it: `UpdateOrderInput` has memo alone.
 - **Counterpart 2:** the PUT counterpart writes the memo alone: `OPEN` and `u-alice` stay.
 
-The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` carries the request `ACCESS-010 PATCH writes status and userId from the body`.
+The collection `postman/trading/VCX-nestjs.trading.postman_collection.json` carries the request `ACCESS-010 PATCH writes status and userId from the body`.

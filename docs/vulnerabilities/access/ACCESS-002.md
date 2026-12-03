@@ -58,4 +58,4 @@ Alice gained Bob's order: its id, his note, the price he named.
 - **Counterpart 1:** the repository counterpart refuses it: `FORBIDDEN`, read by who placed it.
 - **Counterpart 2:** the entity counterpart refuses it: `FORBIDDEN`, no identifier to change.
 
-The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` carries the request `ACCESS-002 orderDetails reads Bob’s order`.
+The collection `postman/trading/VCX-nestjs.trading.postman_collection.json` carries the request `ACCESS-002 orderDetails reads Bob’s order`.

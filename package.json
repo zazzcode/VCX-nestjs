@@ -1,5 +1,5 @@
 {
-  "name": "vuln-nestjs",
+  "name": "vcx-nestjs",
   "version": "0.0.0",
   "private": true,
   "description": "A deliberately vulnerable NestJS application for testing SAST, SCA and DAST tools: VCX, a fake cryptocurrency exchange built as microservices.",

@@ -59,4 +59,4 @@ Alice credited herself five hundred dollars on her own token.
 - **Counterpart 1:** the GraphQL counterpart refuses a user: `FORBIDDEN`, needs `ADMIN`.
 - **Counterpart 2:** the REST counterpart refuses a user: 403, the roles guard.
 
-The collection `postman/trading/vuln-nestjs.trading.postman_collection.json` carries the request `ACCESS-009 creditWallet credits the caller`.
+The collection `postman/trading/VCX-nestjs.trading.postman_collection.json` carries the request `ACCESS-009 creditWallet credits the caller`.
