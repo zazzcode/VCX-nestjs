@@ -21,6 +21,7 @@ import {
   leftovers,
   missingBuilds,
   portOf,
+  startLab,
   temporaryDirectories,
   waitForHealth,
 } from './start.mjs';
@@ -280,4 +281,29 @@ describe('what a run can leave behind', () => {
       rmSync(base, { recursive: true, force: true });
     }
   });
+});
+
+test('reports a service exit immediately while waiting for startup', async () => {
+  const cwd = mkdtempSync(path.join(tmpdir(), 'vcx-startup-exit-'));
+  const dist = path.join(cwd, 'apps', 'accounts', 'dist');
+  mkdirSync(dist, { recursive: true });
+  writeFileSync(path.join(dist, 'main.js'), 'process.exit(7);\n');
+
+  try {
+    await expect(
+      startLab({
+        cwd,
+        environment: {
+          ...process.env,
+          ACCOUNTS_PORT: '0',
+          TRADING_PORT: '0',
+          ACCOUNTS_RELAY_PORT: '0',
+          TRADING_RELAY_PORT: '0',
+        },
+        log: () => {},
+      }),
+    ).rejects.toThrow('accounts exited during startup (7)');
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
 });

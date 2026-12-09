@@ -46,8 +46,10 @@ jobs:
       - name: Build
         run: pnpm build
 
-      - name: Lint, with every workspace's typecheck
-        run: pnpm lint
+      - name: Lint and typecheck
+        run: |
+          pnpm exec oxlint --type-aware --quiet .
+          pnpm -r typecheck
 
       - name: Format
         run: pnpm format:check

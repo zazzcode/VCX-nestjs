@@ -80,19 +80,20 @@ async function main() {
 
   /** Ends the process once everything has stopped. 0 when the lab stopped as asked. */
   const finish = (exitCode) => (outcome) => {
+    const { processes, directories } = outcome.leftBehind;
     if (outcome.forced.length > 0) {
       console.log(
         `\nThe lab did not stop cleanly: ${outcome.forced.join(', ')} had to be killed.`,
       );
+    }
+    const incomplete =
+      outcome.forced.length || processes.length || directories.length;
+    if (incomplete) {
       console.log(
-        `What was left behind afterwards: ${JSON.stringify(outcome.leftBehind)}`,
+        `New database resources observed after shutdown: ${JSON.stringify(outcome.leftBehind)}`,
       );
     }
-    process.exit(
-      outcome.forced.length > 0 || outcome.leftBehind.processes.length > 0
-        ? exitCode
-        : 0,
-    );
+    process.exit(incomplete ? exitCode : 0);
   };
 
   // A second interrupt while the lab is stopping changes nothing: the stop that began is the one that finishes.

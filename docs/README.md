@@ -22,4 +22,6 @@ pnpm test:e2e
 pnpm test:api
 ```
 
-Run the last three commands serially with the lab stopped. The API suite runs the four Postman collections with Newman. Each collection also works in Postman with the environment in `postman/`.
+Run the last three commands serially with the lab stopped. Use `pnpm test:api` for a complete collection run. It starts the lab, supplies the credentials for that run, and executes all four collections with Newman.
+
+You can import the collections and environment from `postman/` to inspect the requests in Postman. The exported environment provides local addresses and empty credential fields.

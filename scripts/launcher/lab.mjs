@@ -1,6 +1,5 @@
 // Starting the lab as four processes and stopping it again, cleanly.
 import { spawn } from 'node:child_process';
-import { rmSync } from 'node:fs';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { openRelay } from '../relay.mjs';
@@ -24,7 +23,7 @@ import {
  * @typedef {object} StopOutcome
  * @property {string[]} forced The services that had to be killed instead of stopping.
  * @property {{ processes: { pid: number, name: string }[], directories: string[] }} leftBehind Engine processes
- *   and temporary directories that exist now and did not when the lab started.
+ *   and temporary directories observed since startup. The snapshot does not establish ownership.
  */
 
 /**
@@ -70,19 +69,24 @@ export async function startLab({
   const relays = [];
   const forced = [];
   const printed = [];
+  const startupFailure = new AbortController();
+  const readinessSignal = signal
+    ? AbortSignal.any([signal, startupFailure.signal])
+    : startupFailure.signal;
+  const startupWatchers = [];
 
   const stopOne = async (service) => {
     const child = children.get(service.name);
-    if (!child || child.exitCode !== null || child.signalCode !== null) {
+    if (!child?.pid || child.exitCode !== null || child.signalCode !== null) {
       return;
     }
     // Nest closes the application on this signal: every store's engine is stopped first.
-    child.kill('SIGINT');
     const exited = new Promise((resolve) => child.once('exit', resolve));
+    child.kill('SIGINT');
     if (
       !(await Promise.race([
         exited.then(() => true),
-        delay(STOP_GRACE_MS).then(() => false),
+        delay(STOP_GRACE_MS, undefined, { ref: false }).then(() => false),
       ]))
     ) {
       log(
@@ -94,7 +98,7 @@ export async function startLab({
     }
   };
 
-  const stop = async () => {
+  const stopLab = async () => {
     // The relays first, then the gateway: each is a caller of the services.
     await Promise.all(relays.map((relay) => relay.close()));
     // The gateway first: it is the one that talks to the others.
@@ -103,33 +107,25 @@ export async function startLab({
       const child = children.get(service.name);
       // A service killed without stopping has nothing more to say; one that stopped reports as it exits.
       if (child && !forced.includes(service.name)) {
-        await Promise.race([drained(child), delay(STOP_GRACE_MS)]);
+        await Promise.race([
+          drained(child),
+          delay(STOP_GRACE_MS, undefined, { ref: false }),
+        ]);
       }
     }
-    // A service that had to be killed could not stop its engine or remove its directory.
-    const left = leftovers(before);
-    if (forced.length > 0) {
-      for (const { pid, name } of left.processes) {
-        log(`Stopping ${name} (${pid}), left running by ${forced.join(', ')}.`);
-        try {
-          process.kill(pid, 'SIGTERM');
-        } catch {
-          // It ended on its own in the meantime.
-        }
-      }
-      for (const directory of left.directories) {
-        log(`Removing ${directory}, left behind by ${forced.join(', ')}.`);
-        rmSync(directory, { recursive: true, force: true });
-      }
-    }
+    // A machine-wide snapshot supports diagnostics only. Other local jobs may own these resources.
     return { forced, leftBehind: leftovers(before) };
   };
+  let stopInProgress;
+  const stop = () => (stopInProgress ??= stopLab());
 
   /** Resolves when nothing more will come from a service: it has exited and its output has been read to the end. */
   const drained = (child) =>
     Promise.all(
       [child.stdout, child.stderr]
-        .filter((stream) => !stream.readableEnded)
+        .filter(
+          (stream) => stream && !stream.readableEnded && !stream.destroyed,
+        )
         .map((stream) => new Promise((resolve) => stream.once('end', resolve))),
     );
 
@@ -139,22 +135,24 @@ export async function startLab({
   try {
     // A relay is open before its service is, and carries a request to a service that is not up as a 502.
     for (const service of SERVICES_WITH_A_RELAY) {
+      readinessSignal.throwIfAborted();
       log(
         `${service.name}: a relay on 127.0.0.1:${relayPortOf(service, environment)}, speaking HTTP/1.1`,
       );
-      relays.push(
-        await openRelay({
-          service: service.name,
-          port: relayPortOf(service, environment),
-          target: `http://127.0.0.1:${portOf(service, environment)}`,
-        }),
-      );
+      const relay = await openRelay({
+        service: service.name,
+        port: relayPortOf(service, environment),
+        target: `http://127.0.0.1:${portOf(service, environment)}`,
+      });
+      if (readinessSignal.aborted) {
+        await relay.close();
+        readinessSignal.throwIfAborted();
+      }
+      relays.push(relay);
     }
     for (const service of START_ORDER) {
       // Interrupted while coming up: nothing more is started.
-      if (signal?.aborted) {
-        throw new Error('Interrupted before the lab was up.');
-      }
+      readinessSignal.throwIfAborted();
       log(
         `${service.name}: starting on 127.0.0.1:${portOf(service, environment)}`,
       );
@@ -168,6 +166,21 @@ export async function startLab({
         },
       );
       children.set(service.name, child);
+      const onExit = (code, childSignal) =>
+        startupFailure.abort(
+          new Error(
+            `${service.name} exited during startup (${childSignal ?? code}).`,
+          ),
+        );
+      const onError = (error) =>
+        startupFailure.abort(
+          new Error(`Could not start ${service.name}: ${error.message}`, {
+            cause: error,
+          }),
+        );
+      child.once('exit', onExit);
+      child.once('error', onError);
+      startupWatchers.push({ child, onExit, onError });
       // Each line a service prints is passed on with its name in front, and kept.
       for (const [stream, write] of [
         [child.stdout, output.write.bind(output)],
@@ -188,14 +201,24 @@ export async function startLab({
           }
         });
       }
-      await waitForHealth(service, { environment, log, signal });
+      await waitForHealth(service, {
+        environment,
+        log,
+        signal: readinessSignal,
+      });
     }
+    readinessSignal.throwIfAborted();
   } catch (error) {
     // Interrupted: whoever aborted the signal stops the services, once. For any other failure, they are stopped here.
     if (!signal?.aborted) {
       await stop();
     }
     throw error;
+  } finally {
+    for (const { child, onExit, onError } of startupWatchers) {
+      child.off('exit', onExit);
+      child.off('error', onError);
+    }
   }
   return {
     url: `http://127.0.0.1:${portOf(START_ORDER.at(-1), environment)}`,
