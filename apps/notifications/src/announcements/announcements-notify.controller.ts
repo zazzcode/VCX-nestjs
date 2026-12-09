@@ -1,0 +1,36 @@
+import { Body, Controller, HttpCode, Post } from '@nestjs/common';
+import { CurrentUser, Roles, type TokenPayload } from '@vcx/internal-auth';
+import { AnnouncementInput } from './announcement.input.js';
+import { plainNotice } from './notice.service.js';
+import { AnnouncementsService } from './announcements.service.js';
+import { DeliveryService } from '../webhooks/delivery.service.js';
+import { WebhookClientService } from '../webhooks/webhook-client.service.js';
+
+@Controller('internal/announcements')
+export class AnnouncementsNotifyController {
+  constructor(
+    private readonly announcements: AnnouncementsService,
+    private readonly deliveries: DeliveryService,
+    private readonly client: WebhookClientService,
+  ) {}
+
+  @Roles('ADMIN')
+  @Post('notify')
+  @HttpCode(201)
+  async notify(
+    @CurrentUser() caller: TokenPayload,
+    @Body() input: AnnouncementInput,
+  ) {
+    const announcement = await this.announcements.create(caller.sub, input);
+    const records = await this.deliveries.toRecipients(
+      async (_settings, url) => {
+        const attempt = await this.client.post(url, {
+          title: input.title,
+          notice: plainNotice(input),
+        });
+        return { url, ...WebhookClientService.outcomeOf(attempt) };
+      },
+    );
+    return { announcement, deliveries: records };
+  }
+}

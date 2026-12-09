@@ -1,0 +1,19 @@
+import { CurrentUser, type TokenPayload } from '@vcx/internal-auth';
+import { Parent, ResolveField, Resolver } from '@nestjs/graphql';
+import { requireOwnUser } from './require-own-user.js';
+import { User } from './user.model.js';
+import { UserSettingsService } from '../settings/user-settings.service.js';
+
+@Resolver(() => User)
+export class UserWebhookUrlResolver {
+  constructor(private readonly settings: UserSettingsService) {}
+
+  @ResolveField(() => String, { nullable: true })
+  async webhookUrl(
+    @Parent() user: User,
+    @CurrentUser() caller: TokenPayload | undefined,
+  ): Promise<string | null> {
+    requireOwnUser(caller, user.id);
+    return (await this.settings.of(user.id)).webhookUrl;
+  }
+}
