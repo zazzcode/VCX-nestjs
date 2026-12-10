@@ -1,0 +1,48 @@
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { Args, Mutation, Resolver } from '@nestjs/graphql';
+import { UserId } from '@vcx/internal-auth';
+import { Delivery, toDelivery } from './delivery.model.js';
+import { DeliveryService } from './delivery.service.js';
+
+const runFile = promisify(execFile);
+
+@Resolver()
+export class PingWebhookResolver {
+  constructor(private readonly deliveries: DeliveryService) {}
+
+  @Mutation(() => Delivery, { name: 'pingWebhook' })
+  async ping(
+    @UserId() caller: string,
+    @Args('url', { type: () => String }) url: string,
+  ): Promise<Delivery> {
+    try {
+      const { stdout } = await runFile('curl', [url]);
+      return toDelivery(
+        await this.deliveries.record({
+          alertId: null,
+          userId: caller,
+          url,
+          status: 'DELIVERED',
+          lastError: null,
+          responseBody: stdout,
+          deliveredAt: new Date(),
+        }),
+      );
+    } catch (error) {
+      const failure = error as { stderr?: string; message?: string };
+      return toDelivery(
+        await this.deliveries.record({
+          alertId: null,
+          userId: caller,
+          url,
+          status: 'FAILED',
+          lastError:
+            failure.stderr ?? failure.message ?? 'the command could not run',
+          responseBody: null,
+          deliveredAt: null,
+        }),
+      );
+    }
+  }
+}

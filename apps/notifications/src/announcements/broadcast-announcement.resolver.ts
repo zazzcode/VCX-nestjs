@@ -1,0 +1,30 @@
+import { Args, Mutation, Resolver } from '@nestjs/graphql';
+import { CurrentUser, Roles, type TokenPayload } from '@vcx/internal-auth';
+import { AnnouncementInput } from './announcement.input.js';
+import { Announcement } from './announcement.model.js';
+import { AnnouncementsService } from './announcements.service.js';
+import { NotifierService } from './notifier.service.js';
+import { DeliveryService } from '../webhooks/delivery.service.js';
+
+@Resolver()
+export class BroadcastAnnouncementResolver {
+  constructor(
+    private readonly announcements: AnnouncementsService,
+    private readonly notifier: NotifierService,
+    private readonly deliveries: DeliveryService,
+  ) {}
+
+  @Roles('ADMIN')
+  @Mutation(() => Announcement, { name: 'broadcastAnnouncement' })
+  async broadcast(
+    @CurrentUser() caller: TokenPayload,
+    @Args('input', { type: () => AnnouncementInput }) input: AnnouncementInput,
+  ): Promise<Announcement> {
+    const announcement = await this.announcements.create(caller.sub, input);
+    await this.deliveries.toRecipients(async (_settings, url) => ({
+      url,
+      ...(await this.notifier.sendWithVector(input, url)),
+    }));
+    return announcement;
+  }
+}

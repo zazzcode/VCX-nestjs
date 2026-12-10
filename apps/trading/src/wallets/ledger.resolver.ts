@@ -1,0 +1,21 @@
+import { Args, Int, Query, Resolver } from '@nestjs/graphql';
+import { UserId } from '@vcx/internal-auth';
+import { clampLimit } from '@vcx/graphql';
+import { Asset } from '../money/money.js';
+import { LedgerEntry } from './ledger-entry.model.js';
+import { WalletsService } from './wallets.service.js';
+
+@Resolver()
+export class LedgerResolver {
+  constructor(private readonly wallets: WalletsService) {}
+
+  @Query(() => [LedgerEntry], { name: 'ledger' })
+  async own(
+    @UserId() caller: string,
+    @Args('asset', { type: () => Asset, nullable: true }) asset?: Asset,
+    @Args('limit', { type: () => Int, nullable: true }) limit?: number,
+    @Args('offset', { type: () => Int, nullable: true }) offset?: number,
+  ): Promise<LedgerEntry[]> {
+    return this.wallets.ledgerOf(caller, asset, clampLimit(limit), offset ?? 0);
+  }
+}

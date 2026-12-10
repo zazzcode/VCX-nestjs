@@ -1,0 +1,32 @@
+import { Args, Query, Resolver } from '@nestjs/graphql';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Public } from '@vcx/internal-auth';
+import { Repository } from 'typeorm';
+import { TradeEntity } from './trade.entity.js';
+import { Trade } from './trade.model.js';
+import { toTrade } from './trades.service.js';
+
+@Resolver()
+export class TradesSortedResolver {
+  constructor(
+    @InjectRepository(TradeEntity)
+    private readonly rows: Repository<TradeEntity>,
+  ) {}
+
+  @Public()
+  @Query(() => [Trade])
+  async tradesSorted(
+    @Args('symbol', { type: () => String }) symbol: string,
+    @Args('sortBy', { type: () => String }) sortBy: string,
+    @Args('sortDir', { type: () => String }) sortDir: string,
+  ): Promise<Trade[]> {
+    const direction = sortDir.trim().toUpperCase() === 'DESC' ? 'DESC' : 'ASC';
+
+    const found = await this.rows
+      .createQueryBuilder('t')
+      .where({ symbol })
+      .orderBy(`t.${sortBy}`, direction)
+      .getMany();
+    return found.map(toTrade);
+  }
+}
